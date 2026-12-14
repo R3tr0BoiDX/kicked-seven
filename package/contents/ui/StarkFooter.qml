@@ -41,26 +41,10 @@ PlasmaExtras.PlasmoidHeading {
 
         Item { Layout.fillWidth: true }
 
-        RowLayout {
+        PowerButtons {
             id: powerRow
             visible: !kickoff.allPrograms
             Layout.preferredWidth: root.sideBarWidth - root.rightPadding
-            spacing: 0
-            PC3.Button {
-                Layout.fillWidth: true
-                text: i18n("Shut Down")
-                icon.name: "system-shutdown"
-            }
-            PC3.Button {
-                icon.name: "system-lock-screen"
-                display: PC3.AbstractButton.IconOnly
-                text: i18n("Lock")
-            }
-            PC3.Button {
-                icon.name: "arrow-right"
-                display: PC3.AbstractButton.IconOnly
-                text: i18n("More")
-            }
         }
     }
 }

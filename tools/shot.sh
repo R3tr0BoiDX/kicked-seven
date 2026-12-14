@@ -28,5 +28,5 @@ EOS
 chmod +x "$tmp/run.sh"
 w=${size%x*}; h=${size#*x}
 timeout 40 dbus-run-session -- kwin_wayland --virtual --no-lockscreen --width $((w+80)) --height $((h+120)) --socket "ks-$$" --exit-with-session "$tmp/run.sh" >/dev/null 2>&1 || true
-grep -E "package/contents|ReferenceError|TypeError: .*kickoff" "$tmp/pv.log" | grep -v desktopcontainment || true
+grep -E "package\/contents|ReferenceError|TypeError: .*kickoff|qml: SHOT" "$tmp/pv.log" | grep -v desktopcontainment || true
 [ -s "$out" ] && echo "shot: $out"
