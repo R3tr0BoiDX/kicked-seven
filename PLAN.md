@@ -130,6 +130,8 @@ At the end of MS2, Kickoff files we don't need get deleted, not carried along an
 
 ## Risks
 
+- **Switching from Kickoff via "Alternatives"** copies Kickoff's saved settings into Kicked Seven. A saved `systemFavorites` overrides our Lock + Shut Down default, as happened on the main screen on 2026-12-14. MS2: decide whether to reset the footer keys on first load or keep the user's Kickoff choice.
+
 - **Private API**: the kicker plugin has no stability promise. Pin to the installed version and retest after every Plasma update; a major break triggers the C++ plugin path.
 - **Popup resizing while open** (the All Programs widen) may jump or flicker. Fallback: a fixed wide popup, with the sidebar area showing categories.
 - **Kickoff's QML is tightly coupled** (KickoffSingleton, focus chains). Unused files stay until the end of MS2, so check that nothing still-loaded depends on them before deleting.
