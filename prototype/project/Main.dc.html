@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stark Kickoff menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 960px; height: 740px; position: relative; overflow: hidden; background: #1b2a41; font-family: 'Noto Sans', sans-serif; font-size: 14px; color: #fcfcfc">
+  <div style="position: absolute; right: 24px; top: {{capTop}}; bottom: {{capBottom}}; width: 340px; color: #c9d6e8; font-size: 14px; line-height: 1.5; text-align: right">{{caption}}</div>
+
+  <div style="position: absolute; left: 8px; top: {{popTop}}; bottom: {{popBottom}}; height: 580px; display: flex; flex-direction: column; background: #2a2e32; border: 1px solid #4d5257; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid #3e4349">
+      <button onClick="{{pinToggle}}" aria-label="Keep open" title="Keep open" aria-pressed="{{pinned}}" style="width: 34px; height: 34px; flex: none; border-radius: 4px; border: 1px solid {{pinBd}}; background: {{pinBg}}; display: grid; place-items: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7"></path></svg></button>
+      <button aria-label="Configure" title="Configure (MS1: opens the config file)" style="width: 34px; height: 34px; flex: none; border-radius: 4px; border: 1px solid transparent; background: transparent; display: grid; place-items: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></button>
+      <label style="flex: 0 1 300px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border: 1px solid #4d5257; border-radius: 4px; background: #1b1e20">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a1a9b1" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+        <input onChange="{{onQ}}" aria-label="Search" placeholder="Search…" style="flex: 1; width: 100%; border: 0; outline: 0; font: inherit; font-size: 16px; background: transparent; color: inherit">
+      </label>
+      <span style="flex: 1"></span>
+      <span style="white-space: nowrap">User</span>
+      <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #3daee9; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+    </div>
+    <div style="flex: 1; min-height: 0; display: flex">
+
+
+    <div style="width: {{leftW}}px; display: flex; flex-direction: {{leftDir}}; gap: 6px; padding: 8px; box-sizing: border-box">
+
+
+
+      <sc-if value="{{showRes}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1px; overflow: auto">
+          <div style="padding: 6px 8px 4px; font-size: 13px; font-weight: 600; color: #a1a9b1">Applications</div>
+          <sc-for list="{{res}}" as="a" hint-placeholder-count="4">
+            <button onMouseEnter="{{a.enter}}" onMouseLeave="{{a.leave}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border: 1px solid {{a.bd}}; border-radius: 4px; background: {{a.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+              <span style="width: 28px; height: 28px; flex: none; border-radius: 6px; background: {{a.c}}; color: #fff; display: grid; place-items: center; font-weight: 600">{{a.l}}</span>
+              <span style="display: flex; flex-direction: column"><span>{{a.n}}</span><span style="font-size: 13px; color: #a1a9b1">{{a.g}}</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showFav}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px; overflow: auto">
+          <sc-for list="{{favs}}" as="f" hint-placeholder-count="8">
+            <button onMouseEnter="{{f.enter}}" onMouseLeave="{{f.leave}}" style="display: flex; align-items: center; gap: 10px; min-height: {{favRow}}px; padding: 0 10px; border: 1px solid {{f.bd}}; border-radius: 4px; background: {{f.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+              <span style="width: {{favIco}}px; height: {{favIco}}px; flex: none; border-radius: 7px; background: {{f.c}}; color: #fff; display: grid; place-items: center; font-weight: 600">{{f.l}}</span>
+              <span style="display: flex; flex-direction: column"><span>{{f.n}}</span><sc-if value="{{favDesc}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #a1a9b1">{{f.g}}</span></sc-if></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showSplit}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; min-height: 0; display: flex; gap: 6px">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 1px; overflow: auto">
+            <sc-for list="{{apps}}" as="a" hint-placeholder-count="10">
+              <button onMouseEnter="{{a.enter}}" onMouseLeave="{{a.leave}}" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; border: 1px solid {{a.bd}}; border-radius: 4px; background: {{a.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+                <span style="width: 22px; height: 22px; flex: none; border-radius: 5px; background: {{a.c}}; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600">{{a.l}}</span>{{a.n}}
+              </button>
+            </sc-for>
+          </div>
+          <div style="width: 200px; flex: none; display: flex; flex-direction: column; gap: 1px; padding-left: 6px; border-left: 1px solid #3e4349; overflow: auto">
+            <sc-for list="{{cats}}" as="c" hint-placeholder-count="10">
+              <button onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}" style="display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 8px; border: 1px solid {{c.bd}}; border-radius: 4px; background: {{c.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+                <span style="width: 22px; height: 22px; flex: none; border-radius: 5px; background: #5b6b7d; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600">{{c.l}}</span>{{c.n}}
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showCList}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1px; overflow: auto">
+          <sc-for list="{{cats}}" as="c" hint-placeholder-count="10">
+            <button onClick="{{c.pick}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px; border: 1px solid {{c.bd}}; border-radius: 4px; background: {{c.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+              <span style="width: 22px; height: 22px; flex: none; border-radius: 5px; background: #5b6b7d; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600">{{c.l}}</span>
+              <span style="flex: 1">{{c.n}}</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a1a9b1" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showCApps}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1px; overflow: auto">
+          <button onClick="{{back}}" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px; border: 0; border-bottom: 1px solid #3e4349; background: transparent; font: inherit; font-weight: 600; color: inherit; cursor: pointer">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fcfcfc" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>{{catName}}
+          </button>
+          <sc-for list="{{apps}}" as="a" hint-placeholder-count="8">
+            <button onMouseEnter="{{a.enter}}" onMouseLeave="{{a.leave}}" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; border: 1px solid {{a.bd}}; border-radius: 4px; background: {{a.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+              <span style="width: 22px; height: 22px; flex: none; border-radius: 5px; background: {{a.c}}; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600">{{a.l}}</span>{{a.n}}
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <div style="height: 1px; background: #3e4349"></div>
+      <button onClick="{{toggle}}" disabled="{{hasQ}}" onMouseEnter="{{allBtn.enter}}" onMouseLeave="{{allBtn.leave}}" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border: 1px solid {{allBtn.bd}}; border-radius: 4px; background: {{allBtn.bg}}; font: inherit; font-weight: 600; color: inherit; cursor: pointer">
+        <sc-if value="{{notFav}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fcfcfc" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg></sc-if>
+        <span style="flex: 1; text-align: left">{{allLabel}}</span>
+        <sc-if value="{{showFav}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fcfcfc" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></sc-if>
+      </button>
+
+    </div>
+
+    <sc-if value="{{showSidebar}}" hint-placeholder-val="{{ true }}">
+      <div style="position: relative; width: 240px; display: flex; flex-direction: column; gap: 2px; padding: 12px; box-sizing: border-box; background: #232629; border-left: 1px solid #3e4349">
+
+        <sc-for list="{{places}}" as="p" hint-placeholder-count="6">
+          <button onMouseEnter="{{p.enter}}" onMouseLeave="{{p.leave}}" style="display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 0 8px; border: 1px solid {{p.bd}}; border-radius: 4px; background: {{p.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d99f3" stroke-width="1.8" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"></path></svg>{{p.n}}
+          </button>
+        </sc-for>
+        <div style="height: 1px; background: #3e4349; margin: 4px 0"></div>
+        <sc-for list="{{tools}}" as="t" hint-placeholder-count="4">
+          <button onMouseEnter="{{t.enter}}" onMouseLeave="{{t.leave}}" style="display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 0 8px; border: 1px solid {{t.bd}}; border-radius: 4px; background: {{t.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+            <span style="width: 18px; height: 18px; border-radius: 4px; background: {{t.c}}"></span>{{t.n}}
+          </button>
+        </sc-for>
+        <div style="height: 1px; background: #3e4349; margin: 4px 0"></div>
+        <sc-for list="{{tools2}}" as="t" hint-placeholder-count="2">
+          <button onMouseEnter="{{t.enter}}" onMouseLeave="{{t.leave}}" style="display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 0 8px; border: 1px solid {{t.bd}}; border-radius: 4px; background: {{t.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+            <span style="width: 18px; height: 18px; border-radius: 4px; background: {{t.c}}"></span>{{t.n}}
+          </button>
+        </sc-for>
+        <div style="flex: 1"></div>
+        <sc-if value="{{pmOpen}}" hint-placeholder-val="{{ false }}">
+          <div role="menu" style="position: absolute; right: 12px; bottom: 58px; width: 200px; padding: 4px; background: #2a2e32; border: 1px solid #4d5257; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 1px">
+            <sc-for list="{{pm}}" as="m" hint-placeholder-count="6">
+              <button role="menuitem" onMouseEnter="{{m.enter}}" onMouseLeave="{{m.leave}}" style="display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 8px; border: 1px solid {{m.bd}}; border-radius: 4px; background: {{m.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"></path></svg>{{m.n}}
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{pwSplit}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 2px">
+            <button style="flex: 1; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border: 1px solid #4d5257; border-radius: 4px 0 0 4px; background: #2a2e32; font: inherit; color: inherit; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#da4453" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"></path></svg>Shut Down</button>
+            <sc-if value="{{pwLock}}" hint-placeholder-val="{{ false }}">
+              <button aria-label="Lock" title="Lock" style="width: 40px; height: 40px; border-radius: 0; border: 1px solid #4d5257; background: #2a2e32; cursor: pointer; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg></button>
+            </sc-if>
+            <button onClick="{{pmToggle}}" aria-label="More power options" aria-expanded="{{pmOpen}}" style="width: 40px; height: 40px; border-radius: 0 4px 4px 0; border: 1px solid #4d5257; background: #2a2e32; cursor: pointer; display: grid; place-items: center">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fcfcfc" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg>
+            </button>
+          </div>
+        </sc-if>
+        <sc-if value="{{pwRow}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 4px; justify-content: flex-end">
+            <button aria-label="Sleep" title="Sleep" style="width: 44px; height: 40px; border-radius: 4px; border: 1px solid #4d5257; background: #2a2e32; cursor: pointer; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"></path></svg></button>
+            <button aria-label="Restart" title="Restart" style="width: 44px; height: 40px; border-radius: 4px; border: 1px solid #4d5257; background: #2a2e32; cursor: pointer; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"></path></svg></button>
+            <button aria-label="Shut Down" title="Shut Down" style="width: 44px; height: 40px; border-radius: 4px; border: 1px solid #4d5257; background: #2a2e32; cursor: pointer; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#da4453" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"></path></svg></button>
+            <button onClick="{{pmToggle}}" aria-label="More" title="More" aria-expanded="{{pmOpen}}" style="width: 44px; height: 40px; border-radius: 4px; border: 1px solid #4d5257; background: #2a2e32; cursor: pointer; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; top: {{panTop}}; bottom: {{panBottom}}; height: 44px; background: #1b1e20; border-top: 1px solid #3e4349; border-bottom: 1px solid #3e4349; display: flex; align-items: center; gap: 6px; padding: 0 6px; box-sizing: border-box">
+    <button aria-label="Application launcher" style="width: 40px; height: 40px; border: 1px solid rgba(61,174,233,0.65); border-radius: 4px; background: rgba(61,174,233,0.2); display: grid; place-items: center; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d99f3" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>
+    </button>
+    <span style="width: 32px; height: 32px; border-radius: 7px; background: #e8590c"></span>
+    <span style="width: 32px; height: 32px; border-radius: 7px; background: #1e88e5"></span>
+    <span style="width: 32px; height: 32px; border-radius: 7px; background: #343a40"></span>
+    <span style="flex: 1"></span>
+    <span style="font-size: 13px; padding-right: 8px">14:32</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["a","b","c"],"default":"a"},"panel":{"editor":"enum","options":["bottom","top"],"default":"bottom"},"search":{"editor":"enum","options":["near","bottom","top"],"default":"near"},"caption":{"editor":null},"power":{"editor":"enum","options":["split","splitlock","row"],"default":"splitlock"},"pmOpen":{"editor":"boolean","default":false},"fav":{"editor":"enum","options":["desc","win7","compact"],"default":"desc"},"avatar":{"editor":"enum","options":["swap","static","none"],"default":"swap"},"$preview":{"width":960,"height":740}}'>
+class Component extends DCLogic {
+  state = { view: 'fav', cat: 0, hov: null, slid: false, q: '', pm: !!this.props.pmOpen, pin: false };
+  renderVals() {
+    const v = this.props.variant ?? 'a';
+    const s = this.state;
+    const HL = 'rgba(61,174,233,0.22)', HB = 'rgba(61,174,233,0.65)';
+    const deco = (x, id, on) => {
+      const lit = on || s.hov === id;
+      return { ...x, bg: lit ? HL : 'transparent', bd: lit ? HB : 'transparent', enter: () => this.setState({ hov: id }), leave: () => this.setState({ hov: null }) };
+    };
+    const all = [
+      ['Firefox','Web Browser','#e8590c','Internet'], ['Thunderbird','Email Client','#1c7ed6','Internet'], ['KDE Connect','Device Sync','#5c7cfa','Internet'],
+      ['Dolphin','File Manager','#1e88e5','System'], ['Konsole','Terminal','#343a40','System'], ['System Monitor','','#2b8a3e','System'], ['Discover','Software Center','#1971c2','System'],
+      ['Kate','Text Editor','#7048e8','Development'], ['KDevelop','IDE','#4263eb','Development'],
+      ['Gwenview','Image Viewer','#2f9e44','Graphics'], ['Krita','Digital Painting','#c2255c','Graphics'], ['Spectacle','Screenshot Tool','#0c8599','Graphics'],
+      ['Elisa','Music Player','#f08c00','Multimedia'], ['VLC','Media Player','#f76707','Multimedia'], ['Kdenlive','Video Editor','#364fc7','Multimedia'],
+      ['LibreOffice Writer','Word Processor','#1971c2','Office'], ['LibreOffice Calc','Spreadsheet','#2f9e44','Office'], ['Okular','Document Viewer','#c92a2a','Office'],
+      ['System Settings','','#1098ad','Settings'], ['Ark','Archiving Tool','#e67700','Utilities'], ['KCalc','Calculator','#495057','Utilities'],
+      ['Steam','','#1b2838','Games'], ['KPatience','Card Game','#2b8a3e','Games']
+    ].map(([n, g, c, k]) => ({ n, g, c, k, l: n[0] }));
+    const catNames = ['All Applications','Development','Games','Graphics','Internet','Multimedia','Office','Settings','System','Utilities'];
+    const favNames = ['Firefox','Dolphin','Kate','Konsole','Thunderbird','Elisa','LibreOffice Writer','System Settings'];
+    const favs = favNames.map((n) => deco(all.find((a) => a.n === n), 'f' + n));
+    const cats = catNames.map((n, i) => {
+      const it = deco({ n, l: n[0] }, 'c' + i, v !== 'c' && s.cat === i);
+      if (v !== 'c') it.enter = () => this.setState({ cat: i, hov: 'c' + i });
+      it.pick = () => this.setState({ cat: i, slid: true, hov: null });
+      return it;
+    });
+    const inCat = s.cat === 0 ? [...all].sort((a, b) => a.n.localeCompare(b.n)) : all.filter((a) => a.k === catNames[s.cat]);
+    const apps = inCat.map((a) => deco(a, 'a' + a.n));
+    const places = ['Home','Desktop','Documents','Downloads','Pictures','Projekte','Claude'].map((n) => deco({ n }, 'p' + n));
+    const tools = [['Computer','#1e88e5'],['Network','#0c8599'],['System Settings','#1098ad'],['Printers','#495057']].map(([n, c]) => deco({ n, c }, 't' + n));
+    const tools2 = [['Discover','#1971c2'],['Konsole','#343a40']].map(([n, c]) => deco({ n, c }, 'u' + n));
+    const panelTop = (this.props.panel ?? 'bottom') === 'top';
+    const sp = this.props.search ?? 'near';
+    const q = s.q.trim().toLowerCase();
+    const hasQ = q.length > 0;
+    const res = hasQ ? all.filter((a) => (a.n + ' ' + a.g).toLowerCase().includes(q)).map((a) => deco(a, 'r' + a.n)) : [];
+    const pw = this.props.power ?? 'splitlock';
+    const P = { lock: ['Lock','M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z'], out: ['Log Out','M14 4H5v16h9M10 12h11M17 8l4 4-4 4'], sw: ['Switch User','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c1-4 4-6 7-6s6 2 7 6M17 4a4 4 0 0 1 0 7M19 15c2 1 3 3 3 6'], sl: ['Sleep','M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z'], hib: ['Hibernate','M12 2v20M3 7l18 10M3 17L21 7'], rs: ['Restart','M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5'] };
+    const pmKeys = pw === 'row' ? ['lock','out','sw','hib'] : pw === 'splitlock' ? ['out','sw','sl','hib','rs'] : ['lock','out','sw','sl','hib','rs'];
+    const pm = pmKeys.map((k) => deco({ n: P[k][0], d: P[k][1] }, 'm' + k));
+    const avMode = this.props.avatar ?? 'swap';
+    const swapAv = (list) => list.forEach((it) => {
+      const e = it.enter, l = it.leave;
+      it.enter = () => { clearTimeout(this.avT); e(); if (avMode === 'swap') this.setState({ av: it }); };
+      it.leave = () => { l(); clearTimeout(this.avT); this.avT = setTimeout(() => this.setState({ av: null }), 1000); };
+    });
+    swapAv(places); swapAv(tools); swapAv(tools2);
+    const av = s.av;
+    const isFav = s.view === 'fav';
+    const captions = {
+      a: 'A · As CinnVIIStarkMenu. Click All Programs: the sidebar hides, the popup widens, apps left, categories right where the sidebar was; categories switch on hover.',
+      b: 'B · Side by side, sidebar stays. Click All Programs: three columns, the widest popup.',
+      c: 'C · Kickoff-style slide. Click All Programs, then click a category to slide to its apps.'
+    };
+    return {
+      leftW: !isFav && v !== 'c' ? 560 : 320,
+      showFav: isFav && !hasQ, notFav: !isFav && !hasQ, hasQ, showRes: hasQ, res,
+      onQ: (e) => this.setState({ q: e.target.value, hov: null }),
+      searchFirst: sp === 'top', searchLast: sp !== 'top',
+      leftDir: 'column',
+      popTop: panelTop ? '52px' : 'auto', popBottom: panelTop ? 'auto' : '52px',
+      panTop: panelTop ? '0' : 'auto', panBottom: panelTop ? 'auto' : '0',
+      capTop: panelTop ? 'auto' : '14px', capBottom: panelTop ? '14px' : 'auto',
+      showSplit: !isFav && !hasQ && v !== 'c',
+      showCList: !isFav && !hasQ && v === 'c' && !s.slid,
+      showCApps: !isFav && !hasQ && v === 'c' && s.slid,
+      showSidebar: isFav || v === 'b',
+      allLabel: hasQ ? res.length + ' results found' : isFav ? 'All Programs' : 'Back',
+      caption: this.props.caption ?? captions[v] ?? captions.a,
+      allBtn: deco({}, 'allbtn'),
+      catName: catNames[s.cat],
+      favs, cats, apps, places, tools, tools2, pm,
+      showAvatar: avMode !== 'none', avUser: !av, avFolder: !!av && !av.c, avTool: !!av && !!av.c, avColor: av && av.c ? av.c : 'transparent',
+      pinned: s.pin, pinToggle: () => this.setState({ pin: !s.pin }),
+      pinBg: s.pin ? 'rgba(61,174,233,0.25)' : 'transparent', pinBd: s.pin ? 'rgba(61,174,233,0.8)' : 'transparent',
+      favRow: { win7: 44, desc: 48, compact: 34 }[this.props.fav ?? 'desc'] ?? 48,
+      favIco: { win7: 32, desc: 32, compact: 22 }[this.props.fav ?? 'desc'] ?? 32,
+      favDesc: (this.props.fav ?? 'desc') === 'desc',
+      pmOpen: s.pm, pmToggle: () => this.setState({ pm: !s.pm }),
+      pwSplit: pw !== 'row', pwLock: pw === 'splitlock', pwRow: pw === 'row',
+      toggle: () => this.setState({ view: isFav ? 'all' : 'fav', slid: false, hov: null }),
+      back: () => this.setState({ slid: false, hov: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
