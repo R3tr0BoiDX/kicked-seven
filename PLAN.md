@@ -73,6 +73,18 @@ Path: `~/.config/kickoff-seven/sidebar.json`. The menu creates it with the defau
 - `run` is a command line started through the executable engine.
 - Reading the file: QML's XHR refuses `file://` reads by default in Qt 6, so the file is read with `cat` through the Plasma5Support `executable` engine. If that proves flaky, this is the trigger for the small C++ plugin (decision 1).
 
+## Status (2026-12-14)
+
+MS0 and MS1 steps 1–8 are done. Step 9 is in progress: Kickoff Seven sits on a top test panel on screen 2.
+
+Deviations from the plan, as built:
+- While searching, the footer hides together with both columns (today's Kickoff behaviour, decision 5). There is no "N results found" label.
+- The popup never resizes. Both views are 18 + 12 grid units wide, as in the prototype, so the widen/flicker risk is gone.
+- The "Computer" entry opens `/` in the default file manager. The "Network" entry runs `dolphin remote:/`. App entries start through `kstart --application`.
+- tools/: `install.sh` builds and installs; `build.sh` bundles translations; `shot.sh` screenshots the open popup in a hidden nested KWin session.
+
+Only checkable on the real panel: Shut Down, Sleep and Restart (the test session offers only Lock, Log Out and Switch User), the sideways power menu, German strings, drag and drop, and the hover feel.
+
 ## MS0: Setup
 
 1. `pkexec apt install plasma-sdk` (a password window will appear), then check that `plasmoidviewer` and `kpackagetool6` exist.
