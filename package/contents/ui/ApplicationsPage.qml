@@ -93,7 +93,8 @@ BasePage {
             }
         }
         focus: true
-        initialItem: preferredFavoritesViewComponent
+        // Kickoff Seven: always a list; row 0 is "All Applications" (no favourites row)
+        initialItem: applicationsListViewComponent
 
         function showSectionView(sectionName: string, parentView: KickoffListView): void {
             stackView.push(applicationsSectionViewComponent, {
@@ -134,7 +135,7 @@ BasePage {
                 // we want to semantically switch between group and "", disabling grouping, workaround for QTBUG-121797
                 section.property: model && model.description === "KICKER_ALL_MODEL" ? "group" : "_unset"
                 section.criteria: ViewSection.FirstCharacter
-                hasSectionView: stackView.appsModelRow === 1
+                hasSectionView: stackView.appsModelRow === 0
 
                 onShowSectionViewRequested: sectionName => {
                     stackView.showSectionView(sectionName, this);
@@ -181,39 +182,12 @@ BasePage {
             }
         }
 
-        onPreferredFavoritesViewComponentChanged: {
-            if (root.sideBarItem !== null && root.sideBarItem.currentIndex === 0) {
-                stackView.replace(stackView.preferredFavoritesViewComponent)
-            }
-        }
-        onPreferredAllAppsViewComponentChanged: {
-            if (root.sideBarItem !== null && root.sideBarItem.currentIndex === 1) {
-                stackView.replace(stackView.preferredAllAppsViewComponent)
-            }
-        }
-        onPreferredAppsViewComponentChanged: {
-            if (root.sideBarItem !== null && root.sideBarItem.currentIndex > 1) {
-                stackView.replace(stackView.preferredAppsViewComponent)
-            }
-        }
-
         Connections {
             target: root.sideBarItem
             function onCurrentIndexChanged() {
-                // Only update row index if the condition is met.
-                // The 0 index modelForRow isn't supposed to be used. That's just how it works.
-                if (root.sideBarItem.currentIndex > 0) {
-                    stackView.appsModelRow = root.sideBarItem.currentIndex
-                }
-                if (root.sideBarItem.currentIndex === 0
-                    && stackView.currentItem.objectName !== stackView.preferredFavoritesViewObjectName) {
-                    stackView.replace(stackView.preferredFavoritesViewComponent)
-                } else if (root.sideBarItem.currentIndex === 1
-                    && stackView.currentItem.objectName !== stackView.preferredAllAppsViewObjectName) {
-                    stackView.replace(stackView.preferredAllAppsViewComponent)
-                } else if (root.sideBarItem.currentIndex > 1
-                    && stackView.currentItem.objectName !== stackView.preferredAppsViewObjectName) {
-                    stackView.replace(stackView.preferredAppsViewComponent)
+                stackView.appsModelRow = root.sideBarItem.currentIndex
+                if (stackView.depth > 1) {
+                    stackView.pop() // leave the A-Z section view
                 }
             }
         }

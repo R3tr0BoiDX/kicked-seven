@@ -22,6 +22,7 @@ FocusScope {
 
     property real preferredSideBarWidth: implicitSideBarWidth
     property real preferredSideBarHeight: implicitSideBarHeight
+    property real preferredContentWidth: contentAreaLoader.implicitWidth
 
     property alias sideBarComponent: sideBarLoader.sourceComponent
     property alias sideBarItem: sideBarLoader.item
@@ -31,7 +32,7 @@ FocusScope {
     property alias implicitSideBarWidth: sideBarLoader.implicitWidth
     property alias implicitSideBarHeight: sideBarLoader.implicitHeight
 
-    implicitWidth: preferredSideBarWidth + separator.implicitWidth + contentAreaLoader.implicitWidth
+    implicitWidth: preferredSideBarWidth + separator.implicitWidth + preferredContentWidth
     implicitHeight: Math.max(preferredSideBarHeight, contentAreaLoader.implicitHeight)
 
     TriangleMouseFilter {

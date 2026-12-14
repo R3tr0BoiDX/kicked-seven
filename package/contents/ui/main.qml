@@ -65,7 +65,7 @@ PlasmoidItem {
         showRecentApps: false
         showRecentDocs: false
         showPowerSession: false
-        showFavoritesPlaceholder: true
+        showFavoritesPlaceholder: false // Kickoff Seven: favourites live on the home view, not in the category list
         highlightNewlyInstalledApps: Plasmoid.configuration.highlightNewlyInstalledApps
 
         Component.onCompleted: {
@@ -133,7 +133,11 @@ PlasmoidItem {
 
     // True when central pane (and header) LayoutMirroring diverges from global
     // LayoutMirroring, in order to achieve the desired sidebar position
-    readonly property bool paneSwap: Plasmoid.configuration.paneSwap
+    // Kickoff Seven: the sidebar always sits on the right
+    readonly property bool paneSwap: true
+    // Kickoff Seven: true while "All Programs" is shown instead of favourites + sidebar
+    property bool allPrograms: false
+    onExpandedChanged: if (!kickoff.expanded) kickoff.allPrograms = false
     readonly property bool sideBarOnRight: (Application.layoutDirection == Qt.RightToLeft) != paneSwap
     // References to items according to their focus chain order
     readonly property Item firstHeaderItem: header ? (paneSwap ? header.pinButton : header.avatar) : null

@@ -1,47 +1,53 @@
 /*
- * SPDX-FileCopyrightText: 2021 Noah Davis <noahadvs@gmail.com>
- * SPDX-License-Identifier: LGPL-2.0-or-later
- */
+    SPDX-FileCopyrightText: 2021 Noah Davis <noahadvs@gmail.com>
+    SPDX-FileCopyrightText: 2026 Kickoff Seven contributors
 
-pragma ComponentBehavior: Bound
+    SPDX-License-Identifier: GPL-2.0-or-later
+*/
 
 import QtQuick
-import QtQuick.Templates as T
+import org.kde.kirigami as Kirigami
 
+// Kickoff Seven: home (favourites + sidebar) or All Programs (apps + categories),
+// both the same size so the popup never resizes when switching.
 EmptyPage {
     id: root
-    property real preferredSideBarWidth: Math.max(footer.tabBar.implicitWidth, applicationsPage.implicitSideBarWidth)
+    readonly property real preferredSideBarWidth: Kirigami.Units.gridUnit * 12 + kickoff.backgroundMetrics.rightPadding
+    readonly property real preferredContentWidth: Kirigami.Units.gridUnit * 18
+    // tall enough for the whole sidebar
+    readonly property real preferredPageHeight: Math.max(Kirigami.Units.gridUnit * 25, homePage.implicitSideBarHeight)
 
     contentItem: HorizontalStackView {
         id: stackView
         focus: true
-        reverseTransitions: footer.tabBar.currentIndex === 1
-        initialItem: ApplicationsPage {
-            id: applicationsPage
-            preferredSideBarWidth: root.preferredSideBarWidth + kickoff.backgroundMetrics.leftPadding
+        reverseTransitions: !kickoff.allPrograms
+        // Not using a component, so the home page keeps its state
+        initialItem: HomePage {
+            id: homePage
+            preferredSideBarWidth: root.preferredSideBarWidth
+            preferredContentWidth: root.preferredContentWidth
+            preferredSideBarHeight: root.preferredPageHeight
         }
         Component {
-            id: placesPage
-            PlacesPage {
-                preferredSideBarWidth: root.preferredSideBarWidth + kickoff.backgroundMetrics.leftPadding
-                preferredSideBarHeight: applicationsPage.implicitSideBarHeight
+            id: applicationsPage
+            // Created fresh each time, so it always starts on "All Applications"
+            ApplicationsPage {
+                preferredSideBarWidth: root.preferredSideBarWidth
+                preferredContentWidth: root.preferredContentWidth
+                preferredSideBarHeight: root.preferredPageHeight
             }
         }
         Connections {
-            target: footer.tabBar
-            function onCurrentIndexChanged() {
-                if (footer.tabBar.currentIndex === 0) {
-                    stackView.replace(applicationsPage)
-                } else if (footer.tabBar.currentIndex === 1) {
-                    stackView.replace(placesPage)
-                }
+            target: kickoff
+            function onAllProgramsChanged() {
+                stackView.replace(kickoff.allPrograms ? applicationsPage : homePage)
             }
         }
     }
 
-    footer: Footer {
+    footer: StarkFooter {
         id: footer
-        preferredTabBarWidth: root.preferredSideBarWidth
+        sideBarWidth: root.preferredSideBarWidth
         Binding {
             target: kickoff
             property: "footer"
