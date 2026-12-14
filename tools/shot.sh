@@ -6,7 +6,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 out=$(realpath -m "$1"); size=${2:-1000x760}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp -r "$root/package" "$tmp/package"
+"$root/tools/build.sh" "$tmp/package"
 # open the popup by itself, so no click is needed
 SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
 import os, sys; p = sys.argv[1]; s = open(p).read(); i = s.rfind('}')

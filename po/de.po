@@ -1,0 +1,42 @@
+# German translations of the strings Kickoff Seven adds on top of Kickoff.
+# Kickoff's own strings come from its installed catalog (see tools/build.sh).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "All Programs"
+msgstr "Alle Programme"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Edit Sidebar…"
+msgstr "Seitenleiste bearbeiten …"
+
+msgid "More session actions"
+msgstr "Weitere Sitzungsaktionen"
+
+msgid "Home"
+msgstr "Persönlicher Ordner"
+
+msgid "Desktop"
+msgstr "Arbeitsfläche"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Network"
+msgstr "Netzwerk"
+
+msgid "System Settings"
+msgstr "Systemeinstellungen"
+
+msgid "Printers"
+msgstr "Drucker"
