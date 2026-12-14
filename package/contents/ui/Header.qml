@@ -244,9 +244,9 @@ PlasmaExtras.PlasmoidHeading {
                 PC3.ToolButton {
                     id: configureButton
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    visible: Plasmoid.internalAction("configure").enabled
+                    visible: true
                     icon.name: "configure"
-                    text: Plasmoid.internalAction("configure").text
+                    text: i18n("Edit Sidebar…")
                     display: PC3.ToolButton.IconOnly
 
                     PC3.ToolTip.text: text
@@ -266,7 +266,8 @@ PlasmaExtras.PlasmoidHeading {
                         (kickoff.sideBarOnRight ? searchField : pinButton).forceActiveFocus(
                             Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
                     }
-                    onClicked: plasmoid.internalAction("configure").trigger()
+                    // Kickoff Seven (MS1): the gear opens sidebar.json; Plasma's dialog stays on right-click
+                    onClicked: kickoff.sidebarConfig.openFile()
                 }
                 PC3.ToolButton {
                     id: pinButton

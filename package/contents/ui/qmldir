@@ -28,3 +28,4 @@ VerticalStackView 1.0 VerticalStackView.qml
 HomePage 1.0 HomePage.qml
 Sidebar 1.0 Sidebar.qml
 StarkFooter 1.0 StarkFooter.qml
+SidebarConfig 1.0 SidebarConfig.qml

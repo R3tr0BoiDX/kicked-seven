@@ -137,7 +137,14 @@ PlasmoidItem {
     readonly property bool paneSwap: true
     // Kickoff Seven: true while "All Programs" is shown instead of favourites + sidebar
     property bool allPrograms: false
-    onExpandedChanged: if (!kickoff.expanded) kickoff.allPrograms = false
+    onExpandedChanged: {
+        if (kickoff.expanded) {
+            kickoff.sidebarConfig.reload()
+        } else {
+            kickoff.allPrograms = false
+        }
+    }
+    readonly property SidebarConfig sidebarConfig: SidebarConfig {}
     readonly property bool sideBarOnRight: (Application.layoutDirection == Qt.RightToLeft) != paneSwap
     // References to items according to their focus chain order
     readonly property Item firstHeaderItem: header ? (paneSwap ? header.pinButton : header.avatar) : null
