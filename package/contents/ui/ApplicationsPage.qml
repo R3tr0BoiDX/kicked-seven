@@ -93,7 +93,7 @@ BasePage {
             }
         }
         focus: true
-        // Kickoff Seven: always a list; row 0 is "All Applications" (no favourites row)
+        // Kicked Seven: always a list; row 0 is "All Applications" (no favourites row)
         initialItem: applicationsListViewComponent
 
         function showSectionView(sectionName: string, parentView: KickoffListView): void {
@@ -200,7 +200,7 @@ BasePage {
             }
         }
     }
-    // Kickoff Seven: opening All Programs focuses the categories (keyboard: Right from favourites)
+    // Kicked Seven: opening All Programs focuses the categories (keyboard: Right from favourites)
     T.StackView.onActivated: if (root.sideBarItem) root.sideBarItem.forceActiveFocus()
 
     // NormalPage doesn't get destroyed when deactivated, so the binding uses

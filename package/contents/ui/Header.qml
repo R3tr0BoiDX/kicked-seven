@@ -266,7 +266,7 @@ PlasmaExtras.PlasmoidHeading {
                         (kickoff.sideBarOnRight ? searchField : pinButton).forceActiveFocus(
                             Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
                     }
-                    // Kickoff Seven (MS1): the gear opens sidebar.json; Plasma's dialog stays on right-click
+                    // Kicked Seven (MS1): the gear opens sidebar.json; Plasma's dialog stays on right-click
                     onClicked: kickoff.sidebarConfig.openFile()
                 }
                 PC3.ToolButton {

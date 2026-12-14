@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Kickoff Seven contributors
+    SPDX-FileCopyrightText: 2026 Kicked Seven contributors
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -8,7 +8,7 @@ import QtQuick
 import QtCore
 import org.kde.plasma.plasma5support as P5Support
 
-// Kickoff Seven: the sidebar entries, read from ~/.config/kickoff-seven/sidebar.json.
+// Kicked Seven: the sidebar entries, read from ~/.config/kicked-seven/sidebar.json.
 // Each entry: {"label", "icon", and one of "open" (path, ~/path, xdg:NAME or URL),
 // "app" (desktop file id, e.g. org.kde.konsole) or "run" (a shell command)}.
 QtObject {
@@ -38,7 +38,7 @@ QtObject {
 
     property var groups: defaults
 
-    readonly property string dir: localPath(StandardPaths.writableLocation(StandardPaths.GenericConfigLocation)) + "/kickoff-seven"
+    readonly property string dir: localPath(StandardPaths.writableLocation(StandardPaths.GenericConfigLocation)) + "/kicked-seven"
     readonly property string file: dir + "/sidebar.json"
     readonly property string home: localPath(StandardPaths.writableLocation(StandardPaths.HomeLocation))
 
@@ -63,9 +63,9 @@ QtObject {
             if (ok) {
                 return groups;
             }
-            console.warn("kickoff-seven:", file, "has an unexpected shape, using the defaults");
+            console.warn("kicked-seven:", file, "has an unexpected shape, using the defaults");
         } catch (e) {
-            console.warn("kickoff-seven:", file, "is not valid JSON, using the defaults:", e);
+            console.warn("kicked-seven:", file, "is not valid JSON, using the defaults:", e);
         }
         return defaults;
     }

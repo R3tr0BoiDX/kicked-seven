@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Kickoff Seven contributors
+    SPDX-FileCopyrightText: 2026 Kicked Seven contributors
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -7,7 +7,7 @@
 import QtQuick
 import QtQuick.Templates as T
 
-// Kickoff Seven: favourites on the left, places/shortcuts sidebar on the right.
+// Kicked Seven: favourites on the left, places/shortcuts sidebar on the right.
 BasePage {
     id: root
     rightOpensAllPrograms: true

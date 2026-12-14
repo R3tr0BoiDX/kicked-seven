@@ -1,4 +1,4 @@
-# German translations of the strings Kickoff Seven adds on top of Kickoff.
+# German translations of the strings Kicked Seven adds on top of Kickoff.
 # Kickoff's own strings come from its installed catalog (see tools/build.sh).
 msgid ""
 msgstr ""

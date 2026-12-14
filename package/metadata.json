@@ -16,9 +16,9 @@
         "EnabledByDefault": false,
         "Icon": "start-here-kde",
         "License": "GPL-2.0+",
-        "Name": "Kickoff Seven",
+        "Name": "Kicked Seven",
         "Website": "",
-        "Id": "io.github.local.kickoffseven",
+        "Id": "io.github.local.kickedseven",
         "Version": "0.1"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

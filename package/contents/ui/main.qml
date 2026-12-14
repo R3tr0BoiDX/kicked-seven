@@ -65,7 +65,7 @@ PlasmoidItem {
         showRecentApps: false
         showRecentDocs: false
         showPowerSession: false
-        showFavoritesPlaceholder: false // Kickoff Seven: favourites live on the home view, not in the category list
+        showFavoritesPlaceholder: false // Kicked Seven: favourites live on the home view, not in the category list
         highlightNewlyInstalledApps: Plasmoid.configuration.highlightNewlyInstalledApps
 
         Component.onCompleted: {
@@ -133,9 +133,9 @@ PlasmoidItem {
 
     // True when central pane (and header) LayoutMirroring diverges from global
     // LayoutMirroring, in order to achieve the desired sidebar position
-    // Kickoff Seven: the sidebar always sits on the right
+    // Kicked Seven: the sidebar always sits on the right
     readonly property bool paneSwap: true
-    // Kickoff Seven: true while "All Programs" is shown instead of favourites + sidebar
+    // Kicked Seven: true while "All Programs" is shown instead of favourites + sidebar
     property bool allPrograms: false
     onExpandedChanged: {
         if (kickoff.expanded) {

@@ -213,7 +213,7 @@ EmptyPage {
         }
     }
 
-    // Kickoff Seven: Escape clears the search, then leaves All Programs, then closes
+    // Kicked Seven: Escape clears the search, then leaves All Programs, then closes
     Keys.onEscapePressed: event => {
         if (kickoff.searchField && kickoff.searchField.text.length > 0) {
             kickoff.searchField.clear();

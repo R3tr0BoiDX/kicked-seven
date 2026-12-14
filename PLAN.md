@@ -1,10 +1,10 @@
-# Kickoff Seven: implementation plan
+# Kicked Seven: implementation plan
 
 A Plasma 6 application launcher with the Windows 7 / CinnVIIStarkMenu workflow, built from Kickoff's QML so it looks and behaves like a native Plasma widget.
 
 - Prototype canvas: https://claude.ai/artifact/NeGjZZpoFs7mV5UZFGna3f (source in `prototype/`)
 - Target: Plasma 6.6.7 on Ubuntu 26.04. Kickoff source: plasma-desktop tag `v6.6.7`, `applets/kickoff/`.
-- License GPL-2.0-or-later (inherited from Kickoff). ID `io.github.<account>.kickoffseven`; `<account>` gets settled in MS2, and MS1 uses `io.github.local.kickoffseven`.
+- License GPL-2.0-or-later (inherited from Kickoff). ID `io.github.<account>.kickedseven`; `<account>` gets settled in MS2, and MS1 uses `io.github.local.kickedseven`.
 
 ## Decisions (from the grilling, 2026-12-14)
 
@@ -34,7 +34,7 @@ A Plasma 6 application launcher with the Windows 7 / CinnVIIStarkMenu workflow, 
 ## Package layout
 
 ```
-kickoff-seven/
+kicked-seven/
   package/
     metadata.json          KPackageStructure Plasma/Applet, X-Plasma-API-Minimum-Version 6.0
     contents/config/main.xml, config.qml
@@ -59,7 +59,7 @@ Kickoff files we don't need get don't get deleted yet, as they may be become rel
 
 ## sidebar.json (MS1)
 
-Path: `~/.config/kickoff-seven/sidebar.json`. The menu creates it with the defaults on first run and re-reads it every time it opens. An invalid file logs a warning and falls back to the defaults, so it never shows an empty sidebar.
+Path: `~/.config/kicked-seven/sidebar.json`. The menu creates it with the defaults on first run and re-reads it every time it opens. An invalid file logs a warning and falls back to the defaults, so it never shows an empty sidebar.
 
 ```json
 { "groups": [
@@ -75,9 +75,11 @@ Path: `~/.config/kickoff-seven/sidebar.json`. The menu creates it with the defau
 
 ## Status (2026-12-14)
 
-MS0 and MS1 steps 1–8 are done. Step 9 is in progress: Kickoff Seven sits on a top test panel on screen 2.
+MS0 and MS1 steps 1–8 are done. Step 9 is in progress: Kicked Seven sits on a top test panel on screen 2.
 
 Deviations from the plan, as built:
+- Renamed from "Kickoff Seven" to **Kicked Seven** (2026-12-14) to avoid confusion with the original Kickoff.
+- The bottom row reuses Kickoff's own `LeaveButtons` in custom mode: Lock and Shut Down as buttons, the rest in the icon-only ↪ overflow menu (decision 7 as revised).
 - While searching, the footer hides together with both columns (today's Kickoff behaviour, decision 5). There is no "N results found" label.
 - The popup never resizes. Both views are 18 + 12 grid units wide, as in the prototype, so the widen/flicker risk is gone.
 - The "Computer" entry opens `/` in the default file manager. The "Network" entry runs `dolphin remote:/`. App entries start through `kstart --application`.
@@ -88,8 +90,8 @@ Only checkable on the real panel: Shut Down, Sleep and Restart (the test session
 ## MS0: Setup
 
 1. `pkexec apt install plasma-sdk` (a password window will appear), then check that `plasmoidviewer` and `kpackagetool6` exist.
-2. `git init` in `~/Projekte/kickoff-seven` and commit PLAN.md and the prototype.
-3. Fetch plasma-desktop at `v6.6.7`, copy `applets/kickoff/*` into `package/contents/ui/`, write `metadata.json` (new ID, name "Kickoff Seven") and a `qmldir`, then commit as "Import Kickoff 6.6.7 unchanged".
+2. `git init` in `~/Projekte/kicked-seven` and commit PLAN.md and the prototype.
+3. Fetch plasma-desktop at `v6.6.7`, copy `applets/kickoff/*` into `package/contents/ui/`, write `metadata.json` (new ID, name "Kicked Seven") and a `qmldir`, then commit as "Import Kickoff 6.6.7 unchanged".
 4. Check: `plasmoidviewer -a package` shows a working, unmodified Kickoff under the new name, and `kpackagetool6 -t Plasma/Applet -i package` installs it.
 
 ## MS1: Personal version

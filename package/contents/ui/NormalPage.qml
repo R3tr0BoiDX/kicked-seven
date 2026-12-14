@@ -1,6 +1,6 @@
 /*
     SPDX-FileCopyrightText: 2021 Noah Davis <noahadvs@gmail.com>
-    SPDX-FileCopyrightText: 2026 Kickoff Seven contributors
+    SPDX-FileCopyrightText: 2026 Kicked Seven contributors
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -8,7 +8,7 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 
-// Kickoff Seven: home (favourites + sidebar) or All Programs (apps + categories),
+// Kicked Seven: home (favourites + sidebar) or All Programs (apps + categories),
 // both the same size so the popup never resizes when switching.
 EmptyPage {
     id: root

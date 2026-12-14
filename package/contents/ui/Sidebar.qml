@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Kickoff Seven contributors
+    SPDX-FileCopyrightText: 2026 Kicked Seven contributors
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -12,7 +12,7 @@ import org.kde.plasma.components as PC3
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 
-// Kickoff Seven: the right sidebar. Entries come from SidebarConfig (sidebar.json).
+// Kicked Seven: the right sidebar. Entries come from SidebarConfig (sidebar.json).
 ListView {
     id: root
 

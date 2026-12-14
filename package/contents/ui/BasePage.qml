@@ -23,7 +23,7 @@ FocusScope {
     property real preferredSideBarWidth: implicitSideBarWidth
     property real preferredSideBarHeight: implicitSideBarHeight
     property real preferredContentWidth: contentAreaLoader.implicitWidth
-    // Kickoff Seven: on the home page, Right in the favourites opens All Programs
+    // Kicked Seven: on the home page, Right in the favourites opens All Programs
     property bool rightOpensAllPrograms: false
 
     property alias sideBarComponent: sideBarLoader.sourceComponent
