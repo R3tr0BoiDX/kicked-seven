@@ -10,6 +10,10 @@ import QtQuick.Templates as T
 // Kickoff Seven: favourites on the left, places/shortcuts sidebar on the right.
 BasePage {
     id: root
+    rightOpensAllPrograms: true
+
+    // back from All Programs: focus the favourites
+    T.StackView.onActivated: if (root.contentAreaItem) root.contentAreaItem.forceActiveFocus()
 
     sideBarComponent: Sidebar {
         focus: true // needed for Loaders

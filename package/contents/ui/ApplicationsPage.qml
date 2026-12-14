@@ -200,6 +200,9 @@ BasePage {
             }
         }
     }
+    // Kickoff Seven: opening All Programs focuses the categories (keyboard: Right from favourites)
+    T.StackView.onActivated: if (root.sideBarItem) root.sideBarItem.forceActiveFocus()
+
     // NormalPage doesn't get destroyed when deactivated, so the binding uses
     // StackView.status and visible. This way the bindings are reset when
     // NormalPage is Activated again.

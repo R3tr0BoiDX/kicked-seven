@@ -23,6 +23,8 @@ FocusScope {
     property real preferredSideBarWidth: implicitSideBarWidth
     property real preferredSideBarHeight: implicitSideBarHeight
     property real preferredContentWidth: contentAreaLoader.implicitWidth
+    // Kickoff Seven: on the home page, Right in the favourites opens All Programs
+    property bool rightOpensAllPrograms: false
 
     property alias sideBarComponent: sideBarLoader.sourceComponent
     property alias sideBarItem: sideBarLoader.item
@@ -118,7 +120,9 @@ FocusScope {
             }
         }
         Keys.onRightPressed: event => {
-            if (kickoff.sideBarOnRight) {
+            if (root.rightOpensAllPrograms) {
+                kickoff.allPrograms = true;
+            } else if (kickoff.sideBarOnRight) {
                 sideBarLoader.forceActiveFocus();
             }
         }

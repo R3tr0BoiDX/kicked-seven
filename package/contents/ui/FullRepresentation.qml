@@ -213,6 +213,17 @@ EmptyPage {
         }
     }
 
+    // Kickoff Seven: Escape clears the search, then leaves All Programs, then closes
+    Keys.onEscapePressed: event => {
+        if (kickoff.searchField && kickoff.searchField.text.length > 0) {
+            kickoff.searchField.clear();
+        } else if (kickoff.allPrograms) {
+            kickoff.allPrograms = false;
+        } else {
+            event.accepted = false;
+        }
+    }
+
     Component.onCompleted: {
         rootModel.refresh();
     }
