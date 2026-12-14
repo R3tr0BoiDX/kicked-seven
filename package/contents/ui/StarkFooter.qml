@@ -10,7 +10,7 @@ import org.kde.plasma.components as PC3
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 
-// Kickoff Seven: "All Programs" / "Back" under the left column, power buttons under the sidebar.
+// "All Programs" / "Back" on the left, Kickoff's session action buttons on the right.
 PlasmaExtras.PlasmoidHeading {
     id: root
 
@@ -41,10 +41,14 @@ PlasmaExtras.PlasmoidHeading {
 
         Item { Layout.fillWidth: true }
 
-        PowerButtons {
+        // Kickoff's own action buttons; by default Lock and Shut Down, the rest in its overflow menu
+        LeaveButtons {
             id: powerRow
             visible: !kickoff.allPrograms
-            Layout.preferredWidth: root.sideBarWidth - root.rightPadding
+            maximumWidth: root.availableWidth - allProgramsButton.width - parent.spacing
+            Keys.onUpPressed: event => {
+                kickoff.lastCentralPane.forceActiveFocus(Qt.BacktabFocusReason);
+            }
         }
     }
 }

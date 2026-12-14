@@ -38,7 +38,8 @@ RowLayout {
         }
 
         const collapseActionButtons = configuredImplicitWidth_IconOnly > maximumWidth;
-        const collapseOverflowMenuButton = !collapseActionButtons && configuredImplicitWidth_TextBesideIcon > maximumWidth;
+        // Kicked Seven: in custom mode the overflow button is always icon-only, like Kickoff's power mode
+        const collapseOverflowMenuButton = !collapseActionButtons && (Plasmoid.configuration.primaryActions === 2 || configuredImplicitWidth_TextBesideIcon > maximumWidth);
 
         // Can't rely on the transient Item::visible property
         const overflowMenuButtonIsVisible = collapseActionButtons || !allActionsArePrimary;
@@ -95,7 +96,8 @@ RowLayout {
     }
 
     Item {
-        Layout.fillWidth: !Plasmoid.configuration.showActionButtonCaptions && root.__layout.allActionsArePrimary
+        Layout.fillWidth: (!Plasmoid.configuration.showActionButtonCaptions && root.__layout.allActionsArePrimary)
+            || Plasmoid.configuration.primaryActions === 2 // Kicked Seven: keep the buttons together on the right
     }
 
     RowLayout {
@@ -157,7 +159,8 @@ RowLayout {
     }
 
     Item {
-        Layout.fillWidth: !Plasmoid.configuration.showActionButtonCaptions || !root.__layout.allActionsArePrimary
+        Layout.fillWidth: (!Plasmoid.configuration.showActionButtonCaptions || !root.__layout.allActionsArePrimary)
+            && Plasmoid.configuration.primaryActions !== 2
     }
 
     // Just like Kirigami.ActionToolBar, it takes two actual instances of a
@@ -167,7 +170,7 @@ RowLayout {
         Accessible.role: Accessible.ButtonMenu
         icon.width: Kirigami.Units.iconSizes.smallMedium
         icon.height: Kirigami.Units.iconSizes.smallMedium
-        icon.name: ["system-log-out", "system-shutdown", "view-more-symbolic", "view-more-symbolic"][Plasmoid.configuration.primaryActions]
+        icon.name: ["system-log-out", "system-shutdown", "system-log-out" /* Kicked Seven */, "view-more-symbolic"][Plasmoid.configuration.primaryActions]
         text: [i18nc("@title:menu menubutton","Session"), i18nc("@title:menu menubutton", "Power"), i18nc("@title:menu menubutton", "More"), i18nc("@title:menu menubutton", "Session and Power")][Plasmoid.configuration.primaryActions] // qmllint disable unqualified
         // Make it look pressed while the menu is open
         down: contextMenu.status === PlasmaExtras.Menu.Open || pressed
