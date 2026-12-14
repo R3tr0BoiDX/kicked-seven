@@ -1,0 +1,29 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Martin Graesslin",
+                "Email": "plasma-devel@kde.org"
+            },
+            {
+                "Name": "Mikel Johnson",
+                "Email": "mikel5764@gmail.com"
+            }
+        ],
+        "BugReportUrl": "",
+        "Category": "Application Launchers",
+        "Description": "Windows 7 style launcher based on Kickoff",
+        "EnabledByDefault": false,
+        "Icon": "start-here-kde",
+        "License": "GPL-2.0+",
+        "Name": "Kickoff Seven",
+        "Website": "",
+        "Id": "io.github.local.kickoffseven",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ],
+    "KPackageStructure": "Plasma/Applet"
+}

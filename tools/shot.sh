@@ -1,0 +1,27 @@
+#!/bin/sh
+# Screenshot the open menu in a hidden, nested KWin session (your desktop is not touched).
+# usage: tools/shot.sh OUT.png [WIDTHxHEIGHT]
+set -e
+root=$(cd "$(dirname "$0")/.." && pwd)
+out=$(realpath -m "$1"); size=${2:-1000x760}
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp -r "$root/package" "$tmp/package"
+# open the popup by itself, so no click is needed
+python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
+import sys; p = sys.argv[1]; s = open(p).read(); i = s.rfind('}')
+open(p, 'w').write(s[:i] + "    Timer { running: true; interval: 1500; onTriggered: kickoff.expanded = true }\n" + s[i:])
+EOP
+cat > "$tmp/run.sh" <<EOS
+#!/bin/sh
+plasmoidviewer -a "$tmp/package" -f horizontal -l bottomedge -s $size > "$tmp/pv.log" 2>&1 &
+sleep 6
+spectacle -b -n -f -o "$out" >/dev/null 2>&1
+sleep 1
+kill %1 2>/dev/null
+EOS
+chmod +x "$tmp/run.sh"
+w=${size%x*}; h=${size#*x}
+timeout 40 dbus-run-session -- kwin_wayland --virtual --no-lockscreen --width $((w+80)) --height $((h+120)) --socket "ks-$$" --exit-with-session "$tmp/run.sh" >/dev/null 2>&1 || true
+grep -E "package/contents|ReferenceError|TypeError: .*kickoff" "$tmp/pv.log" | grep -v desktopcontainment || true
+[ -s "$out" ] && echo "shot: $out"
