@@ -62,6 +62,18 @@ Every step ends with a check in plasmoidviewer and one commit.
 
 After each step, do a reasonable commit.
 
+## Status (2026-12-15)
+
+Steps 1–8 are done, each checked with `tools/shot.sh` (which can now also shoot a settings page, see its header). Step 9 is open.
+
+Deviations, as built:
+- **Panels**: your three bottom panels still run the old `io.github.local.kickedseven` package, which stays installed until they move over. The new ID is installed next to it. Your sidebar, converted to the flat format (`app` entries became `run`), still has to go into those instances' `sidebar` key.
+- **Defaults**: the built-in sidebar is already generic: Home, Documents, Pictures, Music, Downloads | Computer, Network | System Settings, Printers, Default Applications. That covers MS4's first item. The presets add Desktop, Videos, Recent Files, Trash, Discover, Terminal, System Monitor, Help and Run Command.
+- **powerButtons** keeps the menu order too: plain ids are buttons, ids starting with `-` go to the menu (`lock-screen,shutdown,-reboot,…`). Missing ids go to the menu in the default order.
+- **Hover delay** is the category TriangleMouseFilter's timeout (300 ms, the only delay that existed). It only applies while the mouse moves diagonally towards the apps. Straight moves along the categories still switch at once.
+- **Translations**: each `po/<lang>.po` holds only the strings Kickoff's catalog doesn't cover. Plasma finds a widget's own catalog only when the widget is installed, so `shot.sh` installs a throwaway `….shot` copy for each run.
+- `tools/check.js` checks the powerButtons parsing (`node tools/check.js`).
+
 ## MS3: alternative layouts and extra settings
 
 - **Category column side** (left/right), giving `paneSwap`'s "Sidebar position" a meaning again. It mirrors only All Programs and its keyboard scheme, not the header.
