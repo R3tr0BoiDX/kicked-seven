@@ -52,6 +52,7 @@ PlasmoidItem {
 
     //BEGIN Models
     readonly property Kicker.RootModel rootModel: Kicker.RootModel {
+        id: rootModelItem
         autoPopulate: false
 
         // TODO: appletInterface property now can be ported to "applet" and have the real Applet* assigned directly
@@ -70,12 +71,12 @@ PlasmoidItem {
         recentOrdering: Plasmoid.configuration.recentOrdering // 0 recently used, 1 often used
         showPowerSession: false
         showFavoritesPlaceholder: false // Kicked Seven: favourites live on the home view, not in the category list
-        // Kicked Seven: Kicker 6.6 crashes with both on: while it tracks newly installed apps it walks every category on
-        // each app launch (RootModel::onResourceScoresChanged) and dereferences the recent categories' rows as its own
-        // entries, which they are not. So the recent categories turn the green "new" dots off.
-        // ponytail: loses the dots with recents on; own RecentUsageModels outside rootModel would keep both
+        // Kicked Seven: Kicker before Plasma 6.7 crashes with both on: while it tracks newly installed apps it walks every
+        // category on each app launch (RootModel::onResourceScoresChanged) and dereferences the recent categories' rows
+        // as its own entries. Fixed upstream in a9e68980 (Plasma 6.7); showRootSeparator also arrived in 6.7, so its
+        // absence marks an unfixed Kicker, where the recent categories turn the green "new" dots off.
         highlightNewlyInstalledApps: Plasmoid.configuration.highlightNewlyInstalledApps
-            && !Plasmoid.configuration.recentApps && !Plasmoid.configuration.recentFiles
+            && ("showRootSeparator" in rootModelItem || (!Plasmoid.configuration.recentApps && !Plasmoid.configuration.recentFiles))
 
         Component.onCompleted: {
             favoritesModel.initForClient("org.kde.plasma.kickoff.favorites.instance-" + Plasmoid.id)

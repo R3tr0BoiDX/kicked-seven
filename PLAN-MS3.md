@@ -69,6 +69,7 @@ Steps 1–13 are done, one commit each. Step 14 (real use) is open, and so is ap
 - **Web search** (step 11) reads `DefaultWebShortcut` from `kuriikwsfilterrc` and that provider's `Query=` template, and falls back to DuckDuckGo. A RunnerModel limited to the web shortcuts runner returned nothing. `kioclient exec` wasn't tried because it would open a browser.
 - **Delete** removes the selected favourite in both the list and the grid. It's new: the list didn't have it before.
 - Tab to the sidebar used to stop on its Loader, so the sidebar never took keys. Fixed in step 3.
+- Step 14 (real use) passed after fixes. Kicker before Plasma 6.7 crashes plasmashell when the recent categories are on while it tracks newly installed apps: fixed upstream in plasma-workspace `a9e68980`, which is in 6.7 but not 6.6. Until then the recent categories turn the green "new" dots off. Kicker's `showRootSeparator` property marks 6.7, so this gate lifts by itself, and its comment in `main.qml` can be deleted once 6.7 is the oldest supported Plasma.
 
 ## MS4: search position
 
