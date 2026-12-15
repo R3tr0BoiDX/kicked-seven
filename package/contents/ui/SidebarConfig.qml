@@ -108,7 +108,7 @@ QtObject {
     }
 
     function quote(s: string): string {
-        return "'" + s.replace(/'/g, "'\\''") + "'";
+        return "'" + s.replace(/\x27/g, "'\\''") + "'";
     }
 
     readonly property P5Support.DataSource runner: P5Support.DataSource {

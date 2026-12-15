@@ -1,0 +1,354 @@
+# Italian translations of the strings Kicked Seven adds on top of Kickoff.
+# Kickoff's own strings come from its installed catalog (see tools/build.sh).
+# Entries marked "machine-drafted" are drafts that still need a native speaker's review.
+msgid ""
+msgstr ""
+"Project-Id-Version: kicked-seven\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@title:group for configuration dialog page"
+msgid "Sidebar"
+msgstr "Barra laterale"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@title:group for configuration dialog page"
+msgid "Power"
+msgstr "Alimentazione"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "Applies to All Programs and search results. Favorites have their own style below."
+msgstr "Si applica a «Tutti i programmi» e ai risultati di ricerca. I preferiti hanno il proprio stile qui sotto."
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Switch categories when hovering over them"
+msgstr "Cambia categoria passandoci sopra con il mouse"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Hover delay:"
+msgstr "Ritardo al passaggio del mouse:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:valuesuffix milliseconds"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "How long the categories ignore the mouse while it moves diagonally towards the program list."
+msgstr "Per quanto tempo le categorie ignorano il mouse mentre si sposta in diagonale verso l'elenco dei programmi."
+
+#. machine-drafted
+#, kde-format
+msgctxt "@title:group"
+msgid "Favorites"
+msgstr "Preferiti"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Style:"
+msgstr "Stile:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox favorites style"
+msgid "Name and description"
+msgstr "Nome e descrizione"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox favorites style"
+msgid "Name only"
+msgstr "Solo il nome"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox favorites style"
+msgid "Compact"
+msgstr "Compatto"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Icon size:"
+msgstr "Dimensione delle icone:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox icon size in pixels"
+msgid "%1 px"
+msgstr "%1 px"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Lock"
+msgstr "Blocca"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Log Out"
+msgstr "Chiudi sessione"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Switch User"
+msgstr "Cambia utente"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Sleep"
+msgstr "Sospendi"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Hibernate"
+msgstr "Iberna"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Restart"
+msgstr "Riavvia"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Shut Down"
+msgstr "Spegni"
+
+#. machine-drafted
+#, kde-format
+msgid "Checked actions are buttons, in this order. The others are in the menu next to them. Actions this computer doesn't offer stay hidden."
+msgstr "Le azioni selezionate sono pulsanti, in questo ordine. Le altre si trovano nel menu accanto. Le azioni che questo computer non offre restano nascoste."
+
+#. machine-drafted
+#, kde-format
+msgid "Show in the sidebar"
+msgstr "Mostra nella barra laterale"
+
+#. machine-drafted
+#, kde-format
+msgid "Choose icon…"
+msgstr "Scegli icona…"
+
+#. machine-drafted
+#, kde-format
+msgid "Icon: %1"
+msgstr "Icona: %1"
+
+#. machine-drafted
+#, kde-format
+msgid "Label"
+msgstr "Etichetta"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox open a place"
+msgid "Open"
+msgstr "Apri"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox run a command"
+msgid "Run"
+msgstr "Esegui"
+
+#. machine-drafted
+#, kde-format
+msgid "Command"
+msgstr "Comando"
+
+#. machine-drafted
+#, kde-format
+msgid "Folder, file or URL"
+msgstr "Cartella, file o URL"
+
+#. machine-drafted
+#, kde-format
+msgid "Choose folder…"
+msgstr "Scegli cartella…"
+
+#. machine-drafted
+#, kde-format
+msgid "Remove separator"
+msgstr "Rimuovi separatore"
+
+#. machine-drafted
+#, kde-format
+msgid "Remove entry"
+msgstr "Rimuovi voce"
+
+#. machine-drafted
+#, kde-format
+msgid "Add Entry"
+msgstr "Aggiungi voce"
+
+#. machine-drafted
+#, kde-format
+msgid "New entry"
+msgstr "Nuova voce"
+
+#. machine-drafted
+#, kde-format
+msgid "Add Separator"
+msgstr "Aggiungi separatore"
+
+#. machine-drafted
+#, kde-format
+msgid "Add Preset"
+msgstr "Aggiungi preimpostazione"
+
+#. machine-drafted
+#, kde-format
+msgid "Edit as JSON…"
+msgstr "Modifica come JSON…"
+
+#. machine-drafted
+#, kde-format
+msgid "Edit Sidebar as JSON"
+msgstr "Modifica la barra laterale come JSON"
+
+#. machine-drafted
+#, kde-format
+msgid "Apply"
+msgstr "Applica"
+
+#. machine-drafted
+#, kde-format
+msgid "Cancel"
+msgstr "Annulla"
+
+#. machine-drafted
+#, kde-format
+msgid "Home"
+msgstr "Cartella home"
+
+#. machine-drafted
+#, kde-format
+msgid "Desktop"
+msgstr "Desktop"
+
+#. machine-drafted
+#, kde-format
+msgid "Documents"
+msgstr "Documenti"
+
+#. machine-drafted
+#, kde-format
+msgid "Downloads"
+msgstr "Scaricati"
+
+#. machine-drafted
+#, kde-format
+msgid "Music"
+msgstr "Musica"
+
+#. machine-drafted
+#, kde-format
+msgid "Pictures"
+msgstr "Immagini"
+
+#. machine-drafted
+#, kde-format
+msgid "Videos"
+msgstr "Video"
+
+#. machine-drafted
+#, kde-format
+msgid "Recent Files"
+msgstr "File recenti"
+
+#. machine-drafted
+#, kde-format
+msgid "Trash"
+msgstr "Cestino"
+
+#. machine-drafted
+#, kde-format
+msgid "Computer"
+msgstr "Computer"
+
+#. machine-drafted
+#, kde-format
+msgid "Network"
+msgstr "Rete"
+
+#. machine-drafted
+#, kde-format
+msgid "System Settings"
+msgstr "Impostazioni di sistema"
+
+#. machine-drafted
+#, kde-format
+msgid "Printers"
+msgstr "Stampanti"
+
+#. machine-drafted
+#, kde-format
+msgid "Default Applications"
+msgstr "Applicazioni predefinite"
+
+#. machine-drafted
+#, kde-format
+msgid "Discover"
+msgstr "Discover"
+
+#. machine-drafted
+#, kde-format
+msgid "Terminal"
+msgstr "Terminale"
+
+#. machine-drafted
+#, kde-format
+msgid "System Monitor"
+msgstr "Monitor di sistema"
+
+#. machine-drafted
+#, kde-format
+msgid "Help"
+msgstr "Aiuto"
+
+#. machine-drafted
+#, kde-format
+msgid "Run Command…"
+msgstr "Esegui comando…"
+
+#. machine-drafted
+#, kde-format
+msgid "The sidebar must be a JSON list of entries."
+msgstr "La barra laterale deve essere un elenco JSON di voci."
+
+#. machine-drafted
+#, kde-format
+msgid "Entry %1 needs a \"label\" and either \"open\" or \"run\", or \"separator\": true."
+msgstr "La voce %1 richiede un \"label\" e \"open\" oppure \"run\", o \"separator\": true."
+
+#. machine-drafted
+#, kde-format
+msgid "Back"
+msgstr "Indietro"
+
+#. machine-drafted
+#, kde-format
+msgid "All Programs"
+msgstr "Tutti i programmi"

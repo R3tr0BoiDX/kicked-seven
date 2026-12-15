@@ -2,41 +2,288 @@
 # Kickoff's own strings come from its installed catalog (see tools/build.sh).
 msgid ""
 msgstr ""
+"Project-Id-Version: kicked-seven\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "All Programs"
-msgstr "Alle Programme"
+#, kde-format
+msgctxt "@title:group for configuration dialog page"
+msgid "Sidebar"
+msgstr "Seitenleiste"
 
-msgid "Back"
-msgstr "Zurück"
+#, kde-format
+msgctxt "@title:group for configuration dialog page"
+msgid "Power"
+msgstr "Energie"
 
-msgid "Edit Sidebar…"
-msgstr "Seitenleiste bearbeiten …"
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "Applies to All Programs and search results. Favorites have their own style below."
+msgstr "Gilt für „Alle Programme“ und Suchergebnisse. Favoriten haben unten einen eigenen Stil."
 
-msgid "More session actions"
-msgstr "Weitere Sitzungsaktionen"
+#, kde-format
+msgctxt "@option:check"
+msgid "Switch categories when hovering over them"
+msgstr "Kategorien beim Überfahren wechseln"
 
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Hover delay:"
+msgstr "Verzögerung beim Überfahren:"
+
+#, kde-format
+msgctxt "@item:valuesuffix milliseconds"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "How long the categories ignore the mouse while it moves diagonally towards the program list."
+msgstr "Wie lange die Kategorien die Maus ignorieren, während sie sich schräg zur Programmliste bewegt."
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Favorites"
+msgstr "Favoriten"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Style:"
+msgstr "Stil:"
+
+#, kde-format
+msgctxt "@item:inlistbox favorites style"
+msgid "Name and description"
+msgstr "Name und Beschreibung"
+
+#, kde-format
+msgctxt "@item:inlistbox favorites style"
+msgid "Name only"
+msgstr "Nur Name"
+
+#, kde-format
+msgctxt "@item:inlistbox favorites style"
+msgid "Compact"
+msgstr "Kompakt"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Icon size:"
+msgstr "Symbolgröße:"
+
+#, kde-format
+msgctxt "@item:inlistbox icon size in pixels"
+msgid "%1 px"
+msgstr "%1 px"
+
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Lock"
+msgstr "Sperren"
+
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Log Out"
+msgstr "Abmelden"
+
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Switch User"
+msgstr "Benutzer wechseln"
+
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Sleep"
+msgstr "Standby-Modus"
+
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Hibernate"
+msgstr "Ruhezustand"
+
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Restart"
+msgstr "Neu starten"
+
+#, kde-format
+msgctxt "@option:check power action"
+msgid "Shut Down"
+msgstr "Herunterfahren"
+
+#, kde-format
+msgid "Checked actions are buttons, in this order. The others are in the menu next to them. Actions this computer doesn't offer stay hidden."
+msgstr "Angehakte Aktionen erscheinen als Knöpfe, in dieser Reihenfolge. Die übrigen stehen im Menü daneben. Aktionen, die dieser Rechner nicht anbietet, bleiben ausgeblendet."
+
+#, kde-format
+msgid "Show in the sidebar"
+msgstr "In der Seitenleiste anzeigen"
+
+#, kde-format
+msgid "Choose icon…"
+msgstr "Symbol auswählen …"
+
+#, kde-format
+msgid "Icon: %1"
+msgstr "Symbol: %1"
+
+#, kde-format
+msgid "Label"
+msgstr "Beschriftung"
+
+#, kde-format
+msgctxt "@item:inlistbox open a place"
+msgid "Open"
+msgstr "Öffnen"
+
+#, kde-format
+msgctxt "@item:inlistbox run a command"
+msgid "Run"
+msgstr "Ausführen"
+
+#, kde-format
+msgid "Command"
+msgstr "Befehl"
+
+#, kde-format
+msgid "Folder, file or URL"
+msgstr "Ordner, Datei oder URL"
+
+#, kde-format
+msgid "Choose folder…"
+msgstr "Ordner auswählen …"
+
+#, kde-format
+msgid "Remove separator"
+msgstr "Trennlinie entfernen"
+
+#, kde-format
+msgid "Remove entry"
+msgstr "Eintrag entfernen"
+
+#, kde-format
+msgid "Add Entry"
+msgstr "Eintrag hinzufügen"
+
+#, kde-format
+msgid "New entry"
+msgstr "Neuer Eintrag"
+
+#, kde-format
+msgid "Add Separator"
+msgstr "Trennlinie hinzufügen"
+
+#, kde-format
+msgid "Add Preset"
+msgstr "Vorlage hinzufügen"
+
+#, kde-format
+msgid "Edit as JSON…"
+msgstr "Als JSON bearbeiten …"
+
+#, kde-format
+msgid "Edit Sidebar as JSON"
+msgstr "Seitenleiste als JSON bearbeiten"
+
+#, kde-format
+msgid "Apply"
+msgstr "Anwenden"
+
+#, kde-format
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#, kde-format
 msgid "Home"
 msgstr "Persönlicher Ordner"
 
+#, kde-format
 msgid "Desktop"
 msgstr "Arbeitsfläche"
 
+#, kde-format
 msgid "Documents"
 msgstr "Dokumente"
 
+#, kde-format
 msgid "Downloads"
 msgstr "Downloads"
 
+#, kde-format
+msgid "Music"
+msgstr "Musik"
+
+#, kde-format
 msgid "Pictures"
 msgstr "Bilder"
 
+#, kde-format
+msgid "Videos"
+msgstr "Videos"
+
+#, kde-format
+msgid "Recent Files"
+msgstr "Zuletzt geöffnete Dateien"
+
+#, kde-format
+msgid "Trash"
+msgstr "Papierkorb"
+
+#, kde-format
+msgid "Computer"
+msgstr "Computer"
+
+#, kde-format
 msgid "Network"
 msgstr "Netzwerk"
 
+#, kde-format
 msgid "System Settings"
 msgstr "Systemeinstellungen"
 
+#, kde-format
 msgid "Printers"
 msgstr "Drucker"
+
+#, kde-format
+msgid "Default Applications"
+msgstr "Standard-Anwendungen"
+
+#, kde-format
+msgid "Discover"
+msgstr "Discover"
+
+#, kde-format
+msgid "Terminal"
+msgstr "Terminal"
+
+#, kde-format
+msgid "System Monitor"
+msgstr "Systemmonitor"
+
+#, kde-format
+msgid "Help"
+msgstr "Hilfe"
+
+#, kde-format
+msgid "Run Command…"
+msgstr "Befehl ausführen …"
+
+#, kde-format
+msgid "The sidebar must be a JSON list of entries."
+msgstr "Die Seitenleiste muss eine JSON-Liste von Einträgen sein."
+
+#, kde-format
+msgid "Entry %1 needs a \"label\" and either \"open\" or \"run\", or \"separator\": true."
+msgstr "Eintrag %1 braucht ein \"label\" und entweder \"open\" oder \"run\", oder \"separator\": true."
+
+#, kde-format
+msgid "Back"
+msgstr "Zurück"
+
+#, kde-format
+msgid "All Programs"
+msgstr "Alle Programme"

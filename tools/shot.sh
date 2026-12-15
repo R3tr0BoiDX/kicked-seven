@@ -1,7 +1,7 @@
 #!/bin/sh
 # Screenshot the open menu: plasmoidviewer runs offscreen and the popup grabs itself (your desktop is not touched).
 # usage: [SHOT_JS="kickoff.allPrograms = true"] [SHOT_JS2=...] [SHOT_JS3=...] tools/shot.sh OUT.png [WIDTHxHEIGHT]
-# SHOT_PAGE=ConfigSidebar.qml shoots that settings page instead (as kickoff.shotPage, its cfg_ values loaded).
+# SHOT_LANG=fr shows another language. SHOT_PAGE=ConfigSidebar.qml shoots that settings page instead (as kickoff.shotPage, its cfg_ values loaded).
 # SHOT_JS can then edit the page, and "Plasmoid.configuration.sidebar = kickoff.shotPage.cfg_sidebar" plays Apply.
 set -e
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -10,8 +10,14 @@ tmp=$(mktemp -d)
 # plasmoidviewer saves the widget's settings; restore them so SHOT_JS changes don't leak into the next shot
 cfg=${XDG_CONFIG_HOME:-$HOME/.config}/plasmoidviewer-appletsrc
 [ -f "$cfg" ] && cp "$cfg" "$tmp/appletsrc"
-trap '[ -f "$tmp/appletsrc" ] && cp "$tmp/appletsrc" "$cfg"; rm -rf "$tmp"' EXIT
+# Plasma only finds the widget's own translations for an installed package, so the shot runs
+# as a separate throwaway widget, installed for this run only
+id=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['KPlugin']['Id'])" "$root/package/metadata.json")
+shotid=$id.shot
+trap '[ -f "$tmp/appletsrc" ] && cp "$tmp/appletsrc" "$cfg"; kpackagetool6 -t Plasma/Applet -r "$shotid" >/dev/null 2>&1; rm -rf "$tmp"' EXIT
 "$root/tools/build.sh" "$tmp/package"
+sed -i "s/\"$id\"/\"$shotid\"/" "$tmp/package/metadata.json"
+for mo in "$tmp"/package/contents/locale/*/LC_MESSAGES/plasma_applet_"$id".mo; do mv "$mo" "${mo%/*}/plasma_applet_$shotid.mo"; done
 # open the popup by itself, run the SHOT_JS steps, then grab the popup window and quit
 OUT="$out" SHOT_PAGE="${SHOT_PAGE:-}" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
 import os, sys; p = sys.argv[1]; s = open(p).read(); i = s.rfind('}')
@@ -47,7 +53,9 @@ EOP
 env=$(tr '\0' '\n' < "/proc/$(pgrep -u "$(id -u)" -x plasmashell | head -1)/environ" 2>/dev/null \
     | grep -E '^(XDG_(MENU_PREFIX|CURRENT_DESKTOP|CONFIG_DIRS|DATA_DIRS)|KDE_FULL_SESSION|KDE_SESSION_VERSION|LANG|LANGUAGE)=' || true)
 rm -f "$out"
-env $env QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$tmp/package" -f horizontal -l bottomedge -s "$size" \
-    </dev/null >"$tmp/pv.log" 2>&1 || true
-grep -E "package\/contents|ReferenceError|TypeError: .*kickoff|qml: SHOT" "$tmp/pv.log" | grep -v desktopcontainment || true
+kpackagetool6 -t Plasma/Applet -r "$shotid" >/dev/null 2>&1 || true
+kpackagetool6 -t Plasma/Applet -i "$tmp/package" >/dev/null
+env $env ${SHOT_LANG:+LANGUAGE=$SHOT_LANG} QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$shotid" -f horizontal -l bottomedge -s "$size" \
+    </dev/null >"$tmp/pv.log" 2>&1 || true; [ -n "$SHOT_LOG" ] && cp "$tmp/pv.log" "$SHOT_LOG"
+grep -E "contents\/ui\/|ReferenceError|TypeError: .*kickoff|qml: SHOT" "$tmp/pv.log" | grep -v desktopcontainment || true
 [ -s "$out" ] && echo "shot: $out"

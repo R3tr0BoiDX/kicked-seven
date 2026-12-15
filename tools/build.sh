@@ -16,3 +16,9 @@ for mo in /usr/share/locale/*/LC_MESSAGES/plasma_applet_org.kde.plasma.kickoff.m
         cp "$mo" "$out/plasma_applet_$id.mo"
     fi
 done
+# our languages that have no installed Kickoff catalog
+for po in "$root"/po/*.po; do
+    lang=$(basename "$po" .po)
+    out="$dest/contents/locale/$lang/LC_MESSAGES"
+    [ -f "$out/plasma_applet_$id.mo" ] || { mkdir -p "$out"; msgfmt -o "$out/plasma_applet_$id.mo" "$po"; }
+done
