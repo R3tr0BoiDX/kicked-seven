@@ -24,36 +24,6 @@ msgstr "Питание"
 
 #. machine-drafted
 #, kde-format
-msgctxt "@info:whatsthis"
-msgid "Applies to All Programs and search results. Favorites have their own style below."
-msgstr "Применяется ко «Всем программам» и результатам поиска. Для избранного ниже задаётся собственный стиль."
-
-#. machine-drafted
-#, kde-format
-msgctxt "@option:check"
-msgid "Switch categories when hovering over them"
-msgstr "Переключать категории при наведении курсора"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@option:check followed by a time"
-msgid "Wait before switching:"
-msgstr "Задержка перед переключением:"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:valuesuffix milliseconds"
-msgid "%1 ms"
-msgstr "%1 мс"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@info:whatsthis"
-msgid "How long the mouse has to rest on a category before it opens."
-msgstr "Сколько времени курсор должен находиться над категорией, прежде чем она откроется."
-
-#. machine-drafted
-#, kde-format
 msgctxt "@title:group"
 msgid "Favorites"
 msgstr "Избранное"
@@ -105,6 +75,41 @@ msgstr "Средний"
 msgctxt "@item:inlistbox icon size"
 msgid "Large"
 msgstr "Большой"
+
+#. machine-drafted
+#, kde-format
+msgid "All Programs"
+msgstr "Все программы"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "Also applies to search results. Favorites have their own style."
+msgstr "Также применяется к результатам поиска. Для избранного задаётся собственный стиль."
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Switch categories when hovering over them"
+msgstr "Переключать категории при наведении курсора"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check followed by a time"
+msgid "Wait before switching:"
+msgstr "Задержка перед переключением:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:valuesuffix milliseconds"
+msgid "%1 ms"
+msgstr "%1 мс"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "How long the mouse has to rest on a category before it opens."
+msgstr "Сколько времени курсор должен находиться над категорией, прежде чем она откроется."
 
 #. machine-drafted
 #, kde-format
@@ -359,8 +364,3 @@ msgstr "Элементу %1 нужны \"label\" и \"open\" или \"run\", л�
 #, kde-format
 msgid "Back"
 msgstr "Назад"
-
-#. machine-drafted
-#, kde-format
-msgid "All Programs"
-msgstr "Все программы"

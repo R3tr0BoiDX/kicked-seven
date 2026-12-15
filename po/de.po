@@ -20,31 +20,6 @@ msgid "Power"
 msgstr "Energie"
 
 #, kde-format
-msgctxt "@info:whatsthis"
-msgid "Applies to All Programs and search results. Favorites have their own style below."
-msgstr "Gilt für „Alle Programme“ und Suchergebnisse. Favoriten haben unten einen eigenen Stil."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Switch categories when hovering over them"
-msgstr "Kategorien beim Überfahren wechseln"
-
-#, kde-format
-msgctxt "@option:check followed by a time"
-msgid "Wait before switching:"
-msgstr "Vor dem Wechseln warten:"
-
-#, kde-format
-msgctxt "@item:valuesuffix milliseconds"
-msgid "%1 ms"
-msgstr "%1 ms"
-
-#, kde-format
-msgctxt "@info:whatsthis"
-msgid "How long the mouse has to rest on a category before it opens."
-msgstr "Wie lange die Maus auf einer Kategorie ruhen muss, bevor sie sich öffnet."
-
-#, kde-format
 msgctxt "@title:group"
 msgid "Favorites"
 msgstr "Favoriten"
@@ -88,6 +63,35 @@ msgstr "Mittel"
 msgctxt "@item:inlistbox icon size"
 msgid "Large"
 msgstr "Groß"
+
+#, kde-format
+msgid "All Programs"
+msgstr "Alle Programme"
+
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "Also applies to search results. Favorites have their own style."
+msgstr "Gilt auch für Suchergebnisse. Favoriten haben einen eigenen Stil."
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Switch categories when hovering over them"
+msgstr "Kategorien beim Überfahren wechseln"
+
+#, kde-format
+msgctxt "@option:check followed by a time"
+msgid "Wait before switching:"
+msgstr "Vor dem Wechseln warten:"
+
+#, kde-format
+msgctxt "@item:valuesuffix milliseconds"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "How long the mouse has to rest on a category before it opens."
+msgstr "Wie lange die Maus auf einer Kategorie ruhen muss, bevor sie sich öffnet."
 
 #, kde-format
 msgctxt "@option:check power action"
@@ -293,7 +297,3 @@ msgstr "Eintrag %1 braucht ein \"label\" und entweder \"open\" oder \"run\", ode
 #, kde-format
 msgid "Back"
 msgstr "Zurück"
-
-#, kde-format
-msgid "All Programs"
-msgstr "Alle Programme"

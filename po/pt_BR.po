@@ -24,36 +24,6 @@ msgstr "Energia"
 
 #. machine-drafted
 #, kde-format
-msgctxt "@info:whatsthis"
-msgid "Applies to All Programs and search results. Favorites have their own style below."
-msgstr "Aplica-se a \"Todos os programas\" e aos resultados da pesquisa. Os favoritos têm seu próprio estilo abaixo."
-
-#. machine-drafted
-#, kde-format
-msgctxt "@option:check"
-msgid "Switch categories when hovering over them"
-msgstr "Alternar categorias ao passar o mouse"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@option:check followed by a time"
-msgid "Wait before switching:"
-msgstr "Aguardar antes de alternar:"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:valuesuffix milliseconds"
-msgid "%1 ms"
-msgstr "%1 ms"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@info:whatsthis"
-msgid "How long the mouse has to rest on a category before it opens."
-msgstr "Por quanto tempo o mouse precisa ficar sobre uma categoria antes que ela se abra."
-
-#. machine-drafted
-#, kde-format
 msgctxt "@title:group"
 msgid "Favorites"
 msgstr "Favoritos"
@@ -105,6 +75,41 @@ msgstr "Médio"
 msgctxt "@item:inlistbox icon size"
 msgid "Large"
 msgstr "Grande"
+
+#. machine-drafted
+#, kde-format
+msgid "All Programs"
+msgstr "Todos os programas"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "Also applies to search results. Favorites have their own style."
+msgstr "Também se aplica aos resultados da pesquisa. Os favoritos têm seu próprio estilo."
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Switch categories when hovering over them"
+msgstr "Alternar categorias ao passar o mouse"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check followed by a time"
+msgid "Wait before switching:"
+msgstr "Aguardar antes de alternar:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:valuesuffix milliseconds"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "How long the mouse has to rest on a category before it opens."
+msgstr "Por quanto tempo o mouse precisa ficar sobre uma categoria antes que ela se abra."
 
 #. machine-drafted
 #, kde-format
@@ -359,8 +364,3 @@ msgstr "O item %1 precisa de um \"label\" e de \"open\" ou \"run\", ou de \"sepa
 #, kde-format
 msgid "Back"
 msgstr "Voltar"
-
-#. machine-drafted
-#, kde-format
-msgid "All Programs"
-msgstr "Todos os programas"

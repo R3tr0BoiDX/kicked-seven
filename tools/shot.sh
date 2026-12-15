@@ -19,20 +19,21 @@ trap '[ -f "$tmp/appletsrc" ] && cp "$tmp/appletsrc" "$cfg"; kpackagetool6 -t Pl
 sed -i "s/\"$id\"/\"$shotid\"/" "$tmp/package/metadata.json"
 for mo in "$tmp"/package/contents/locale/*/LC_MESSAGES/plasma_applet_"$id".mo; do mv "$mo" "${mo%/*}/plasma_applet_$shotid.mo"; done
 # open the popup by itself, run the SHOT_JS steps, then grab the popup window and quit
-OUT="$out" SHOT_PAGE="${SHOT_PAGE:-}" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
+SIZE="$size" OUT="$out" SHOT_PAGE="${SHOT_PAGE:-}" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
 import os, sys; p = sys.argv[1]; s = open(p).read(); i = s.rfind('}')
 t = "    property var shotPage: null\n"
 page = os.environ["SHOT_PAGE"]
 if page:
+    w, h = os.environ["SIZE"].split("x")
     t += """    Timer { running: true; interval: 1000; onTriggered: {
-        const win = Qt.createQmlObject('import QtQuick; Window { width: 760; height: 760; visible: true }', kickoff)
-        const page = Qt.createComponent("%s").createObject(win.contentItem, {width: 760, height: 760})
+        const win = Qt.createQmlObject('import QtQuick; Window { width: %s; height: %s; visible: true }', kickoff)
+        const page = Qt.createComponent("%s").createObject(win.contentItem, {width: %s, height: %s})
         for (const key of Plasmoid.configuration.keys()) {
             if ("cfg_" + key in page) page["cfg_" + key] = Plasmoid.configuration[key]
         }
         kickoff.shotPage = page
     } }
-""" % page
+""" % (w, h, page, w, h)
 else:
     t += "    Timer { running: true; interval: 1500; onTriggered: kickoff.expanded = true }\n"
 for n, key in enumerate(["SHOT_JS", "SHOT_JS2", "SHOT_JS3"]):  # each runs after the previous one settled

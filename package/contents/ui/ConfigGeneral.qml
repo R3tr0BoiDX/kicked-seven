@@ -160,12 +160,58 @@ KCM.SimpleKCM {
             model: [i18nc("@item:inlistbox", "Name only"), i18nc("@item:inlistbox", "Description only"), i18nc("@item:inlistbox", "Name (Description)"), i18nc("@item:inlistbox", "Description (Name)")] // qmllint disable unqualified
         }
 
-        Item {
+        QQC2.Button {
+            enabled: KConfig.KAuthorized.authorizeControlModule("kcm_plasmasearch")
+            icon.name: "settings-configure"
+            text: i18nc("@action:button opens plasmasearch kcm", "Configure Search Plugins…") // qmllint disable unqualified
+            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_plasmasearch")
+        }
+
+        Kirigami.Separator {
             Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18nc("@title:group", "Favorites")
+        }
+
+        QQC2.ComboBox {
+            id: favoritesStyle
+            Kirigami.FormData.label: i18nc("@label:listbox", "Style:")
+            model: [i18nc("@item:inlistbox favorites style", "Name and description"),
+                i18nc("@item:inlistbox favorites style", "Name only"),
+                i18nc("@item:inlistbox favorites style", "Compact")]
+        }
+
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Icon size:")
+            readonly property var sizes: [24, 32, 48]
+            model: [i18nc("@item:inlistbox icon size", "Small"), i18nc("@item:inlistbox icon size", "Medium"), i18nc("@item:inlistbox icon size", "Large")]
+            currentIndex: Math.max(0, sizes.indexOf(root.cfg_favoritesIconSize))
+            onActivated: index => root.cfg_favoritesIconSize = sizes[index]
+        }
+
+        QQC2.RadioButton {
+            id: showFavoritesInGrid
+            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Show favorites:") // qmllint disable unqualified
+            text: i18nc("@option:radio Part of a sentence: 'Show favorites in a grid'", "In a grid") // qmllint disable unqualified
+            QQC2.ButtonGroup.group: favoritesDisplayGroup
+            property int index: 0
+            checked: Plasmoid.configuration.favoritesDisplay === index
+        }
+
+        QQC2.RadioButton {
+            id: showFavoritesInList
+            text: i18nc("@option:radio Part of a sentence: 'Show favorites in a list'", "In a list") // qmllint disable unqualified
+            QQC2.ButtonGroup.group: favoritesDisplayGroup
+            property int index: 1
+            checked: Plasmoid.configuration.favoritesDisplay === index
+        }
+
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("All Programs")
         }
 
         RowLayout {
-            Kirigami.FormData.label: i18nc("General options", "General:") // qmllint disable unqualified
             spacing: Kirigami.Units.smallSpacing
             QQC2.CheckBox {
                 id: alphaSort
@@ -186,7 +232,7 @@ KCM.SimpleKCM {
                 enabled: !Kirigami.Settings.tabletMode
             }
             Kirigami.ContextualHelpButton {
-                toolTipText: i18nc("@info:whatsthis", "Applies to All Programs and search results. Favorites have their own style below.")
+                toolTipText: i18nc("@info:whatsthis", "Also applies to search results. Favorites have their own style.")
             }
         }
         QQC2.Label {
@@ -228,36 +274,21 @@ KCM.SimpleKCM {
             }
         }
 
-        QQC2.Button {
-            enabled: KConfig.KAuthorized.authorizeControlModule("kcm_plasmasearch")
-            icon.name: "settings-configure"
-            text: i18nc("@action:button opens plasmasearch kcm", "Configure Search Plugins…") // qmllint disable unqualified
-            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_plasmasearch")
+        QQC2.RadioButton {
+            id: showAppsInGrid
+            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Show other applications:") // qmllint disable unqualified
+            text: i18nc("@option:radio Part of a sentence: 'Show other applications in a grid'", "In a grid") // qmllint disable unqualified
+            QQC2.ButtonGroup.group: applicationsDisplayGroup
+            property int index: 0
+            checked: Plasmoid.configuration.applicationsDisplay === index
         }
 
-        Kirigami.Separator {
-            Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: i18nc("@title:group", "Favorites")
-        }
-
-        QQC2.ComboBox {
-            id: favoritesStyle
-            Kirigami.FormData.label: i18nc("@label:listbox", "Style:")
-            model: [i18nc("@item:inlistbox favorites style", "Name and description"),
-                i18nc("@item:inlistbox favorites style", "Name only"),
-                i18nc("@item:inlistbox favorites style", "Compact")]
-        }
-
-        QQC2.ComboBox {
-            Kirigami.FormData.label: i18nc("@label:listbox", "Icon size:")
-            readonly property var sizes: [24, 32, 48]
-            model: [i18nc("@item:inlistbox icon size", "Small"), i18nc("@item:inlistbox icon size", "Medium"), i18nc("@item:inlistbox icon size", "Large")]
-            currentIndex: Math.max(0, sizes.indexOf(root.cfg_favoritesIconSize))
-            onActivated: index => root.cfg_favoritesIconSize = sizes[index]
-        }
-
-        Item {
-            Kirigami.FormData.isSection: true
+        QQC2.RadioButton {
+            id: showAppsInList
+            text: i18nc("@option:radio Part of a sentence: 'Show other applications in a list'", "In a list") // qmllint disable unqualified
+            QQC2.ButtonGroup.group: applicationsDisplayGroup
+            property int index: 1
+            checked: Plasmoid.configuration.applicationsDisplay === index
         }
 
         QQC2.RadioButton {
@@ -276,41 +307,6 @@ KCM.SimpleKCM {
             property int index: 1
             checked: Plasmoid.configuration.paneSwap
         }
-
-        QQC2.RadioButton {
-            id: showFavoritesInGrid
-            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Show favorites:") // qmllint disable unqualified
-            text: i18nc("@option:radio Part of a sentence: 'Show favorites in a grid'", "In a grid") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: favoritesDisplayGroup
-            property int index: 0
-            checked: Plasmoid.configuration.favoritesDisplay === index
-        }
-
-        QQC2.RadioButton {
-            id: showFavoritesInList
-            text: i18nc("@option:radio Part of a sentence: 'Show favorites in a list'", "In a list") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: favoritesDisplayGroup
-            property int index: 1
-            checked: Plasmoid.configuration.favoritesDisplay === index
-        }
-
-        QQC2.RadioButton {
-            id: showAppsInGrid
-            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Show other applications:") // qmllint disable unqualified
-            text: i18nc("@option:radio Part of a sentence: 'Show other applications in a grid'", "In a grid") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: applicationsDisplayGroup
-            property int index: 0
-            checked: Plasmoid.configuration.applicationsDisplay === index
-        }
-
-        QQC2.RadioButton {
-            id: showAppsInList
-            text: i18nc("@option:radio Part of a sentence: 'Show other applications in a list'", "In a list") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: applicationsDisplayGroup
-            property int index: 1
-            checked: Plasmoid.configuration.applicationsDisplay === index
-        }
-
     }
 
     QQC2.ButtonGroup {
