@@ -5,8 +5,9 @@ MS2 replaces hand-editing with a real settings dialog. **Nothing gets published 
 ## Scope (from the grilling, 2026-12-15)
 
 - MS2 covers settings for the features that exist today, plus release prep (ID, authors, translations, README).
-- MS3 covers alternative layouts and the extra settings.
-- The release (MS4) covers cleanup, GitHub and the release itself, and happens once the user and you calls it polished.
+- MS3 covers alternative layouts and the extra settings ([PLAN-MS3.md](PLAN-MS3.md)).
+- MS4 covers the search position.
+- The release (MS5) covers cleanup, GitHub and the release itself, and happens once the user and you calls it polished.
 
 ## Decisions
 
@@ -44,7 +45,7 @@ MS2 replaces hand-editing with a real settings dialog. **Nothing gets published 
    - `Messages.sh` writes `po/plasma_applet_io.github.r3tr0boidx.kickedseven.pot`, and `de.po` stays complete.
    - Machine drafts for fr, es, it, pt_BR, nl, pl and ru are marked with a `#. machine-drafted` comment. They aren't flagged fuzzy, because `msgfmt` drops fuzzy entries.
    - Kickoff's installed catalogs are still merged in by `build.sh`.
-11. Unused Kickoff files and dead config keys stay until MS4.
+11. Unused Kickoff files and dead config keys stay until MS5.
 
 ## Steps
 
@@ -68,23 +69,13 @@ Steps 1–8 are done, each checked with `tools/shot.sh` (which can now also shoo
 
 Deviations, as built:
 - **Panels**: your three bottom panels still run the old `io.github.local.kickedseven` package, which stays installed until they move over. The new ID is installed next to it. Your sidebar, converted to the flat format (`app` entries became `run`), still has to go into those instances' `sidebar` key.
-- **Defaults**: the built-in sidebar is already generic: Home, Documents, Pictures, Music, Downloads | Computer, Network | System Settings, Printers, Default Applications. That covers MS4's first item. The presets add Desktop, Videos, Recent Files, Trash, Discover, Terminal, System Monitor, Help and Run Command.
+- **Defaults**: the built-in sidebar is already generic: Home, Documents, Pictures, Music, Downloads | Computer, Network | System Settings, Printers, Default Applications. That covers the old MS4's (now MS5's) first item. The presets add Desktop, Videos, Recent Files, Trash, Discover, Terminal, System Monitor, Help and Run Command.
 - **powerButtons** keeps the menu order too: plain ids are buttons, ids starting with `-` go to the menu (`lock-screen,shutdown,-reboot,…`). Missing ids go to the menu in the default order.
 - **Hover delay**: "Wait before switching" (off by default, which keeps the instant switching from before) makes a category open only after the mouse rested on it for the set time (300 ms by default). The TriangleMouseFilter keeps its built-in 300 ms for diagonal moves.
 - **Translations**: each `po/<lang>.po` holds only the strings Kickoff's catalog doesn't cover. Plasma finds a widget's own catalog only when the widget is installed, so `shot.sh` installs a throwaway `….shot` copy for each run.
 - `run` entries start detached, with input and output on /dev/null. They used to inherit the executable engine's pipes, which get closed right away, so an app that printed anything (System Settings, for one) died a few seconds after starting.
 - `tools/check.js` checks the powerButtons parsing (`node tools/check.js`).
 
-## MS3: alternative layouts and extra settings
+## MS3 and later
 
-- **Category column side** (left/right), giving `paneSwap`'s "Sidebar position" a meaning again. It mirrors only All Programs and its keyboard scheme, not the header.
-- **Favourites grid**: a grid style on the home view, which makes "Show favorites in a grid" work.
-- **All Programs grid**: fix `applicationsDisplay` = grid, including the keyboard scheme and Tab handoff.
-- From the old MS2 list: avatar swap on hover, Recent Files and Frequently Used as optional categories, web-search entries, search position (header or next to the panel), popup size defaults, and whether the sidebar shows in All Programs.
-
-## MS4: release, repo polishing
-
-- Make the default entries in the sidebar generic and not tailored to this machine or user. Ideally, make it a reasonable set of default options inspired by the default options Windows 7 had there, but adapted to Plasma.
-- Delete unused Kickoff files and dead config keys, checking that nothing still loaded depends on them.
-- The README.md, with common flags and labels, a custom icon and other common gimmicks found on GitHub. Also note down in the README, that the repo is looking for people to proof-read the labels of other languages.
-- Version, tag, GitHub release with the `.plasmoid`. No KDE Store for now.
+See [PLAN-MS3.md](PLAN-MS3.md) (grilled 2026-12-15): alternative layouts and extra settings in MS3, the search position in MS4, the release in MS5.

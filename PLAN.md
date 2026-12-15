@@ -118,7 +118,7 @@ Every step ends with a check in plasmoidviewer and one commit.
 
 ## MS2 and later
 
-See [PLAN-MS2.md](PLAN-MS2.md) (grilled 2026-12-15): settings dialog and release prep in MS2, alternative layouts in MS3, the public release after that.
+See [PLAN-MS2.md](PLAN-MS2.md) (grilled 2026-12-15): settings dialog and release prep in MS2. See [PLAN-MS3.md](PLAN-MS3.md) (grilled 2026-12-15): alternative layouts in MS3, the search position in MS4, the public release in MS5.
 
 ## Risks
 
