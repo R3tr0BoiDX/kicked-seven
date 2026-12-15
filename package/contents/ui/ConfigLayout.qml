@@ -159,19 +159,17 @@ KCM.SimpleKCM {
         }
         QQC2.CheckBox {
             text: i18nc("@option:check", "Show applications category")
-            enabled: false // MS3 step 10
             checked: root.cfg_recentApps
             onToggled: root.cfg_recentApps = checked
         }
         QQC2.CheckBox {
             text: i18nc("@option:check", "Show files category")
-            enabled: false // MS3 step 10
             checked: root.cfg_recentFiles
             onToggled: root.cfg_recentFiles = checked
         }
         QQC2.ComboBox {
             Kirigami.FormData.label: i18nc("@label:listbox", "Order:")
-            enabled: false // MS3 step 10; then: root.cfg_recentApps || root.cfg_recentFiles
+            enabled: root.cfg_recentApps || root.cfg_recentFiles
             model: [i18nc("@item:inlistbox", "Recently used"), i18nc("@item:inlistbox", "Often used")]
             currentIndex: root.cfg_recentOrdering
             onActivated: index => root.cfg_recentOrdering = index

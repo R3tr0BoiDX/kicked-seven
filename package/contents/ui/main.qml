@@ -62,8 +62,9 @@ PlasmoidItem {
 
         showAllApps: true
         showAllAppsCategorized: false
-        showRecentApps: false
-        showRecentDocs: false
+        showRecentApps: Plasmoid.configuration.recentApps
+        showRecentDocs: Plasmoid.configuration.recentFiles
+        recentOrdering: Plasmoid.configuration.recentOrdering // 0 recently used, 1 often used
         showPowerSession: false
         showFavoritesPlaceholder: false // Kicked Seven: favourites live on the home view, not in the category list
         highlightNewlyInstalledApps: Plasmoid.configuration.highlightNewlyInstalledApps
@@ -78,6 +79,16 @@ PlasmoidItem {
                 Plasmoid.configuration.favoritesPortedToKAstats = true;
             }
         }
+    }
+
+    // Kicked Seven: the rootModel row of "All Applications" (the recent categories come before it)
+    function allAppsRow(): int {
+        for (let row = 0; row < rootModel.count; row++) {
+            if (rootModel.modelForRow(row)?.description === "KICKER_ALL_MODEL") {
+                return row;
+            }
+        }
+        return 0;
     }
 
     readonly property Kicker.RunnerModel runnerModel: Kicker.RunnerModel {

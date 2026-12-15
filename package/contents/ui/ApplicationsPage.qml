@@ -6,6 +6,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml.Models
 import QtQuick.Templates as T
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.kirigami as Kirigami
@@ -26,13 +27,34 @@ BasePage {
     sideBarComponent: KickoffListView {
         id: sideBar
         focus: true // needed for Loaders
-        model: kickoff.rootModel
         isSidebar: true
         // needed otherwise app displayed at top-level will show a first character as group.
         section.property: ""
+        // Kicked Seven: rootModel puts the recent categories before All Applications; show them after it
+        model: DelegateModel {
+            id: categories
+            model: kickoff.rootModel
+            function reorder(): void {
+                for (let i = 0; i < items.count; i++) {
+                    if (kickoff.rootModel.modelForRow(items.get(i).model.index)?.description === "KICKER_ALL_MODEL") {
+                        if (i > 0) {
+                            items.move(i, 0);
+                        }
+                        return;
+                    }
+                }
+            }
+            Component.onCompleted: reorder()
+            onCountChanged: reorder()
+            readonly property Connections refreshed: Connections {
+                target: kickoff.rootModel
+                function onRefreshed() { categories.reorder(); }
+            }
+        }
+        // set on the view, which hands it to the DelegateModel (a delegate set on the DelegateModel gets replaced)
         delegate: KickoffListDelegate {
             id: sideBarDelegate
-            width: view.availableWidth
+            width: sideBar.view.availableWidth
             isCategoryListItem: true
             background: PlasmaExtras.Highlight {
                 // I have to do this for it to actually fill the item for some reason
@@ -43,6 +65,10 @@ BasePage {
                     && !sideBarDelegate.isSeparator && !sideBarDelegate.ListView.isCurrentItem
                     && hovered
             }
+        }
+        // the rootModel row of the category shown at index
+        function sourceRow(index: int): int {
+            return index >= 0 && index < categories.items.count ? categories.items.get(index).model.index : 0;
         }
     }
 
@@ -92,8 +118,9 @@ BasePage {
         readonly property Component preferredAppsViewComponent: Plasmoid.configuration.applicationsGrid ? applicationsGridViewComponent : applicationsListViewComponent
         // NOTE: The 0 index modelForRow isn't supposed to be used. That's just how it works.
         // But to trigger model data update, set initial value to 0
-        property int appsModelRow: 0
-        readonly property Kicker.AppsModel appsModel: kickoff.rootModel.modelForRow(appsModelRow)
+        property int appsModelRow: kickoff.allAppsRow()
+        readonly property bool allApps: appsModel?.description === "KICKER_ALL_MODEL"
+        readonly property var appsModel: kickoff.rootModel.modelForRow(appsModelRow) // an AppsModel, or a RecentUsageModel for the recent categories
         Connections {
             target: kickoff.rootModel
             function onRefreshed() { // recalculate appsModel binding on rootModel refresh;
@@ -108,9 +135,9 @@ BasePage {
             if (depth > 1) {
                 pop(); // leave the A-Z section view
             }
-            const name = row === 0 ? preferredAllAppsViewObjectName : preferredAppsViewObjectName;
+            const name = allApps ? preferredAllAppsViewObjectName : preferredAppsViewObjectName;
             if (currentItem.objectName !== name) {
-                replace(row === 0 ? preferredAllAppsViewComponent : preferredAppsViewComponent, {}, T.StackView.Immediate);
+                replace(allApps ? preferredAllAppsViewComponent : preferredAppsViewComponent, {}, T.StackView.Immediate);
             }
         }
 
@@ -153,7 +180,7 @@ BasePage {
                 // we want to semantically switch between group and "", disabling grouping, workaround for QTBUG-121797
                 section.property: model && model.description === "KICKER_ALL_MODEL" ? "group" : "_unset"
                 section.criteria: ViewSection.FirstCharacter
-                hasSectionView: stackView.appsModelRow === 0
+                hasSectionView: stackView.allApps
 
                 onShowSectionViewRequested: sectionName => {
                     stackView.showSectionView(sectionName, this);
@@ -209,7 +236,7 @@ BasePage {
         Connections {
             target: root.sideBarItem
             function onCurrentIndexChanged() {
-                stackView.showRow(root.sideBarItem.currentIndex)
+                stackView.showRow(root.sideBarItem.sourceRow(root.sideBarItem.currentIndex))
             }
         }
         Connections {
