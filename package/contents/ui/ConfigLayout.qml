@@ -96,7 +96,6 @@ KCM.SimpleKCM {
         Choice {
             Kirigami.FormData.label: i18nc("@label", "Show as:")
             compact: root.cfg_favoritesCompact
-            enabled: false // MS3 step 5
             value: root.cfg_favoritesGrid
             options: [
                 {text: i18nc("@option:radio show as", "List"), value: false, columns: root.pair("list", "side", root.cfg_sidebarLeft)},

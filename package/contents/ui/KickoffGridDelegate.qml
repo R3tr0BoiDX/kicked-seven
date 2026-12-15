@@ -20,16 +20,21 @@ import org.kde.kirigami as Kirigami
 AbstractKickoffItemDelegate {
     id: root
 
+    // Kicked Seven: smaller icons, and a description under a one-line name
+    property bool compact: false
+    property bool showDescription: false
+
     leftPadding: KickoffSingleton.listItemMetrics.margins.left
     rightPadding: KickoffSingleton.listItemMetrics.margins.right
     topPadding: Kirigami.Units.smallSpacing * 2
     bottomPadding: Kirigami.Units.smallSpacing * 2
 
-    icon.width: Kirigami.Units.iconSizes.large
-    icon.height: Kirigami.Units.iconSizes.large
+    icon.width: compact ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.large
+    icon.height: compact ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.large
 
     labelTruncated: label.truncated
-    descriptionVisible: false
+    descriptionTruncated: descriptionLabel.truncated
+    descriptionVisible: showDescription
 
     dragIconItem: iconItem
 
@@ -66,16 +71,31 @@ AbstractKickoffItemDelegate {
             id: label
             Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
             Layout.fillWidth: true
-            Layout.preferredHeight: label.lineCount === 1 ? label.implicitHeight * 2 : label.implicitHeight
+            Layout.preferredHeight: root.showDescription || label.lineCount !== 1 ? label.implicitHeight : label.implicitHeight * 2
 
             text: root.text
             textFormat: Text.PlainText
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignTop
-            maximumLineCount: 2
+            maximumLineCount: root.showDescription ? 1 : 2
             wrapMode: Text.Wrap
             color: root.iconAndLabelsShouldlookSelected ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+        }
+
+        PC3.Label {
+            id: descriptionLabel
+            Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
+            Layout.fillWidth: true
+            visible: root.showDescription // keeps its line when empty, so all cells line up
+            text: root.description !== root.text ? root.description : ""
+            textFormat: Text.PlainText
+            font: Kirigami.Theme.smallFont
+            opacity: 0.75
+            elide: Text.ElideRight
+            horizontalAlignment: Text.AlignHCenter
+            maximumLineCount: 1
+            color: label.color
         }
     }
 }

@@ -21,14 +21,45 @@ BasePage {
         focus: true // needed for Loaders
     }
 
-    contentAreaComponent: DropAreaListView {
-        objectName: "favoritesListView"
-        mainContentView: true
-        focus: true
-        model: kickoff.rootModel.favoritesModel
-        delegate: KickoffListDelegate {
-            width: view.availableWidth
-            favorite: true
+    contentAreaComponent: Plasmoid.configuration.favoritesGrid ? favoritesGrid : favoritesList
+
+    // Delete removes the selected favourite
+    function removeCurrent(view: Item): void {
+        if (view.currentItem) {
+            kickoff.rootModel.favoritesModel.removeFavorite(view.currentItem.model.favoriteId);
+        }
+    }
+
+    Component {
+        id: favoritesList
+        DropAreaListView {
+            id: list
+            objectName: "favoritesListView"
+            mainContentView: true
+            focus: true
+            model: kickoff.rootModel.favoritesModel
+            delegate: KickoffListDelegate {
+                width: ListView.view.availableWidth
+                favorite: true
+            }
+            Keys.onDeletePressed: root.removeCurrent(list)
+        }
+    }
+    Component {
+        id: favoritesGrid
+        DropAreaGridView {
+            id: grid
+            objectName: "favoritesGridView"
+            focus: true
+            model: kickoff.rootModel.favoritesModel
+            cellSize: kickoff.favoritesCellSize
+            delegate: KickoffGridDelegate {
+                width: GridView.view.cellWidth
+                compact: kickoff.favoritesCompact
+                showDescription: kickoff.favoritesGridDescriptions
+                Accessible.role: Accessible.Cell
+            }
+            Keys.onDeletePressed: root.removeCurrent(grid)
         }
     }
 

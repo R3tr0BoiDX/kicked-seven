@@ -27,6 +27,7 @@ EmptyPage {
     property alias delegate: view.delegate
     property alias blockTargetWheel: wheelHandler.blockTargetWheel
     property alias view: view
+    property real cellSize: KickoffSingleton.gridCellSize // Kicked Seven: smaller for compact grids
 
     clip: view.height < view.contentHeight
 
@@ -117,8 +118,8 @@ EmptyPage {
         leftMargin: kickoff.backgroundMetrics.leftPadding
         rightMargin: kickoff.backgroundMetrics.rightPadding
 
-        cellHeight: KickoffSingleton.gridCellSize
-        cellWidth: KickoffSingleton.gridCellSize
+        cellHeight: root.cellSize
+        cellWidth: root.cellSize
 
         currentIndex: count > 0 ? 0 : -1
         focus: true

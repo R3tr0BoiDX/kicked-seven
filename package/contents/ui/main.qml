@@ -190,6 +190,36 @@ PlasmoidItem {
         indicator: null
     }
 
+    // Kicked Seven: grid cells for the favourites and All Programs settings (compact, descriptions)
+    readonly property bool favoritesCompact: Plasmoid.configuration.favoritesCompact && !Kirigami.Settings.tabletMode
+    readonly property bool favoritesGridDescriptions: Plasmoid.configuration.favoritesDescriptions && !favoritesCompact
+    readonly property bool applicationsCompact: Plasmoid.configuration.compactMode && !Kirigami.Settings.tabletMode
+    readonly property real favoritesCellSize: favoritesCell.implicitHeight
+    readonly property real applicationsCellSize: applicationsCell.implicitHeight
+    component CellMetrics: KickoffGridDelegate {
+        visible: false
+        enabled: false
+        model: null
+        index: -1
+        text: "asdf"
+        url: ""
+        decoration: "start-here-kde"
+        description: "asdf"
+        width: implicitHeight
+        action: null
+        indicator: null
+        isMultilineText: false
+    }
+    CellMetrics {
+        id: favoritesCell
+        compact: kickoff.favoritesCompact
+        showDescription: kickoff.favoritesGridDescriptions
+    }
+    CellMetrics {
+        id: applicationsCell
+        compact: kickoff.applicationsCompact
+    }
+
     // Used to show smaller Kickoff on small screens
     readonly property int minimumGridRowCount: Math.min(Screen.desktopAvailableWidth, Screen.desktopAvailableHeight) * Screen.devicePixelRatio < KickoffSingleton.gridCellSize * 4 + (fullRepresentationItem ? fullRepresentationItem.normalPage.preferredSideBarWidth : KickoffSingleton.gridCellSize * 2) ? 2 : 4
     //END
