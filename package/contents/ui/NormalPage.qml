@@ -45,6 +45,9 @@ EmptyPage {
         Connections {
             target: kickoff
             function onAllProgramsChanged() {
+                if (Plasmoid.configuration.allProgramsStyle === 2) {
+                    return; // Tree: the home page shows it in place of the favourites
+                }
                 stackView.replace(kickoff.allPrograms ? applicationsPage : homePage)
             }
         }

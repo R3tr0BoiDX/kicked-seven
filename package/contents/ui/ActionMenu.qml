@@ -77,8 +77,8 @@ Item {
 
             onClicked: {
                 const modelActionTriggered = Tools.triggerAction(
-                    menu.visualParent.view.model,
-                    menu.visualParent.index,
+                    menu.visualParent.sourceModel,
+                    menu.visualParent.sourceRow,
                     modelData.actionId,
                     modelData.actionArgument
                 )

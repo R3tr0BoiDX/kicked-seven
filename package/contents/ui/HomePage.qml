@@ -11,7 +11,7 @@ import org.kde.plasma.plasmoid
 // Kicked Seven: favourites on the left, places/shortcuts sidebar on the right.
 BasePage {
     id: root
-    rightOpensAllPrograms: true
+    rightOpensAllPrograms: !kickoff.allPrograms
     paneSwap: !Plasmoid.configuration.sidebarLeft
 
     // back from All Programs: focus the favourites
@@ -21,7 +21,14 @@ BasePage {
         focus: true // needed for Loaders
     }
 
-    contentAreaComponent: Plasmoid.configuration.favoritesGrid ? favoritesGrid : favoritesList
+    // Tree: All Programs replaces only the favourites, the sidebar stays
+    contentAreaComponent: kickoff.allPrograms && Plasmoid.configuration.allProgramsStyle === 2 ? tree
+        : Plasmoid.configuration.favoritesGrid ? favoritesGrid : favoritesList
+
+    Component {
+        id: tree
+        AppsTree {}
+    }
 
     // Delete removes the selected favourite
     function removeCurrent(view: Item): void {

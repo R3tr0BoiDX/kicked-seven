@@ -39,6 +39,9 @@ T.ItemDelegate {
     required property bool isMultilineText
 
     readonly property Flickable view: ListView.view ?? GridView.view
+    // Kicked Seven: the model and row this item stands for; the tree view shows rows of other models
+    property var sourceModel: view?.model ?? null
+    property int sourceRow: index
     property bool isCategoryListItem: false
     readonly property bool hasActionList: model && (model.favoriteId !== null || ("hasActionList" in model && model.hasActionList === true))
     property bool isSearchResult: false
@@ -82,7 +85,7 @@ T.ItemDelegate {
         let actions = Array.from(model.actionList);
         const favoriteActions = Tools.createFavoriteActions(
             i18n, //i18n() function callback // qmllint disable unqualified
-            root.view.model.favoritesModel,
+            root.sourceModel.favoritesModel ?? kickoff.rootModel.favoritesModel,
             model.favoriteId,
         );
         if (favoriteActions) {
@@ -151,7 +154,7 @@ T.ItemDelegate {
             }
             root.view.currentIndex = root.index
             // if successfully triggered, close popup
-            if (root.view.model.trigger && root.view.model.trigger(root.index, "", null)) {
+            if (root.sourceModel.trigger && root.sourceModel.trigger(root.sourceRow, "", null)) {
                 if (kickoff.hideOnWindowDeactivate) {
                     kickoff.expanded = false;
                 }
