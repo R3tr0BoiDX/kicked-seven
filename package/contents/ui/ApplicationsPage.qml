@@ -14,6 +14,7 @@ import org.kde.plasma.extras as PlasmaExtras
 
 BasePage {
     id: root
+    paneSwap: !Plasmoid.configuration.categoriesLeft
 
     sideBarComponent: KickoffListView {
         id: sideBar

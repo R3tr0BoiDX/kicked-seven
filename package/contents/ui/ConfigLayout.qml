@@ -136,7 +136,7 @@ KCM.SimpleKCM {
         Choice {
             Kirigami.FormData.label: i18nc("@label", "Category side:")
             compact: root.cfg_compactMode
-            enabled: false // MS3 step 4; then: !root.tree && !root.threeColumns
+            enabled: !root.tree && !root.threeColumns // Three columns: the categories always sit between
             value: root.cfg_categoriesLeft
             options: [
                 {text: i18nc("@option:radio category position", "Left"), value: true, columns: root.pair(root.appsKind, "cats", true)},

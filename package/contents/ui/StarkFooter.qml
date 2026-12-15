@@ -42,6 +42,13 @@ PlasmaExtras.PlasmoidHeading {
             onClicked: kickoff.allPrograms = !kickoff.allPrograms
             Keys.onUpPressed: event => kickoff.contentArea.forceActiveFocus(Qt.BacktabFocusReason)
             Keys.onBacktabPressed: event => kickoff.lastCentralPane.forceActiveFocus(Qt.BacktabFocusReason)
+            Keys.onTabPressed: event => {
+                if (powerRow.visible) {
+                    event.accepted = false;
+                } else {
+                    kickoff.firstHeaderItem.forceActiveFocus(Qt.TabFocusReason);
+                }
+            }
         }
 
         Item { Layout.fillWidth: true }
