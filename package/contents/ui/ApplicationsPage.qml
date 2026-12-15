@@ -56,6 +56,8 @@ BasePage {
             id: sideBarDelegate
             width: sideBar.view.availableWidth
             isCategoryListItem: true
+            viewIndex: DelegateModel.itemsIndex
+            shownDecoration: kickoff.recentIcon(index) || decoration
             background: PlasmaExtras.Highlight {
                 // I have to do this for it to actually fill the item for some reason
                 anchors.fill: parent

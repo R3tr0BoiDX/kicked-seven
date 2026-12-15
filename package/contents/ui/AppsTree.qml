@@ -45,7 +45,7 @@ KickoffListView {
             source: model, row, depth, folder, isOpen, parentRow,
             data: {
                 display: model.data(index, Qt.DisplayRole),
-                decoration: folder ? (isOpen ? "folder-open" : "folder") : model.data(index, Qt.DecorationRole),
+                decoration: folder ? ((depth === 0 && kickoff.recentIcon(row)) || (isOpen ? "folder-open" : "folder")) : model.data(index, Qt.DecorationRole),
                 description: folder ? "" : (get("description") ?? ""),
                 url: folder ? "" : (get("url") ?? ""),
                 favoriteId: folder ? null : (get("favoriteId") ?? null),

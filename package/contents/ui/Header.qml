@@ -117,8 +117,9 @@ PlasmaExtras.PlasmoidHeading {
                     // Kicked Seven: avatarSwap crossfades to the sidebar entry under the mouse or keyboard
                     Kirigami.Icon {
                         id: swapIcon
-                        readonly property bool shown: Plasmoid.configuration.avatarSwap && kickoff.sidebarIcon !== ""
+                        readonly property bool shown: Plasmoid.configuration.avatarSwap && kickoff.sidebarEntry !== null
                         property string lastIcon // kept while fading out
+                        property string lastLabel
                         anchors.fill: parent
                         source: lastIcon
                         opacity: shown ? 1 : 0
@@ -128,9 +129,10 @@ PlasmaExtras.PlasmoidHeading {
                         }
                         Connections {
                             target: kickoff
-                            function onSidebarIconChanged() {
-                                if (kickoff.sidebarIcon !== "") {
-                                    swapIcon.lastIcon = kickoff.sidebarIcon
+                            function onSidebarEntryChanged() {
+                                if (kickoff.sidebarEntry) {
+                                    swapIcon.lastIcon = kickoff.sidebarEntry.icon
+                                    swapIcon.lastLabel = kickoff.sidebarEntry.label ?? ""
                                 }
                             }
                         }
@@ -152,7 +154,7 @@ PlasmaExtras.PlasmoidHeading {
                     Kirigami.Heading {
                         id: nameLabel
                         anchors.fill: parent
-                        opacity: parent.containsMouse ? 0 : 1
+                        opacity: parent.containsMouse ? 0 : 1 - swapIcon.opacity
                         color: Kirigami.Theme.textColor
                         level: 4
                         text: kuser.fullName
@@ -167,6 +169,20 @@ PlasmaExtras.PlasmoidHeading {
                                 easing.type: Easing.InOutQuad
                             }
                         }
+                    }
+
+                    // Kicked Seven: the swapped-in sidebar entry's name, crossfading with the user's
+                    Kirigami.Heading {
+                        anchors.fill: parent
+                        opacity: parent.containsMouse ? 0 : swapIcon.opacity
+                        visible: opacity > 0
+                        color: Kirigami.Theme.textColor
+                        level: 4
+                        text: swapIcon.lastLabel
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        horizontalAlignment: nameLabel.horizontalAlignment
+                        verticalAlignment: Text.AlignVCenter
                     }
 
                     Kirigami.Heading {

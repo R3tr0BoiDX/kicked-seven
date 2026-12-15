@@ -42,6 +42,7 @@ T.ItemDelegate {
     // Kicked Seven: the model and row this item stands for; the tree view shows rows of other models
     property var sourceModel: view?.model ?? null
     property int sourceRow: index
+    property int viewIndex: index // the row in the view, which differs from index when a DelegateModel reorders
     property bool isCategoryListItem: false
     readonly property bool hasActionList: model && (model.favoriteId !== null || ("hasActionList" in model && model.hasActionList === true))
     property bool isSearchResult: false
@@ -76,7 +77,7 @@ T.ItemDelegate {
         }
         // No need to check currentIndex first because it's
         // built into QQuickListView::setCurrentIndex() already
-        root.view.currentIndex = root.index
+        root.view.currentIndex = root.viewIndex
     }
 
     function openActionMenu(x = undefined, y = undefined) {
@@ -152,7 +153,7 @@ T.ItemDelegate {
             if ((!root.activeFocus && !root.isSearchResult) || dragHandler.active || touchDragHandler.active) {
                 return;
             }
-            root.view.currentIndex = root.index
+            root.view.currentIndex = root.viewIndex
             // if successfully triggered, close popup
             if (root.sourceModel.trigger && root.sourceModel.trigger(root.sourceRow, "", null)) {
                 if (kickoff.hideOnWindowDeactivate) {
@@ -246,7 +247,7 @@ T.ItemDelegate {
 
         onPressed: mouse => {
             // Select and focus on press to improve responsiveness and touch feedback
-            root.view.currentIndex = root.index
+            root.view.currentIndex = root.viewIndex
             root.forceActiveFocus(Qt.MouseFocusReason)
 
             // We normally try to open right click menus on press like Qt Widgets

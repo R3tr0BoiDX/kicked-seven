@@ -36,12 +36,12 @@ ListView {
     }
     property bool hoveredEntry: false
 
-    // Kicked Seven: the hovered or keyboard-picked entry's icon, which the header can show instead of the avatar
-    readonly property string shownIcon: kickoff.expanded && (activeFocus || hoveredEntry) ? (model[currentIndex]?.icon ?? "") : ""
+    // Kicked Seven: the hovered or keyboard-picked entry, which the header can show instead of the avatar and name
+    readonly property var shownEntry: kickoff.expanded && (activeFocus || hoveredEntry) && model[currentIndex]?.icon ? model[currentIndex] : null
     Binding {
         target: kickoff
-        property: "sidebarIcon"
-        value: root.shownIcon
+        property: "sidebarEntry"
+        value: root.shownEntry
         when: root.visible
         restoreMode: Binding.RestoreBindingOrValue
     }

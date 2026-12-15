@@ -135,6 +135,7 @@ EmptyPage {
             pressed: ((view.currentItem as T.AbstractButton)?.down ?? false)
                 && !((view.currentItem as AbstractKickoffItemDelegate)?.isCategoryListItem ?? false)
 
+            visible: !(view.footerItem?.activeFocus ?? false) // Kicked Seven: hidden while the web search entry has focus
             active: view.activeFocus
                 || (kickoff.contentArea === root
                     && kickoff.searchField.activeFocus)

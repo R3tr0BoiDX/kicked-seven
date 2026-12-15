@@ -85,6 +85,12 @@ PlasmoidItem {
     }
 
     // Kicked Seven: the rootModel row of "All Applications" (the recent categories come before it)
+    // Kicked Seven: Kicker gives both recent categories the same clock; the icon a rootModel row shows instead, or ""
+    function recentIcon(row: int): string {
+        const shown = rootModel.modelForRow(row)?.shownItems;
+        return shown === 1 ? "view-history" : shown === 2 ? "document-open-recent" : "";
+    }
+
     function allAppsRow(): int {
         for (let row = 0; row < rootModel.count; row++) {
             if (rootModel.modelForRow(row)?.description === "KICKER_ALL_MODEL") {
@@ -174,7 +180,7 @@ PlasmoidItem {
         }
     }
     readonly property SidebarConfig sidebarConfig: SidebarConfig {}
-    property string sidebarIcon // set by Sidebar.qml: the icon of the entry under the mouse or keyboard
+    property var sidebarEntry: null // set by Sidebar.qml: the entry ({icon, label}) under the mouse or keyboard
     readonly property bool sideBarOnRight: (Application.layoutDirection == Qt.RightToLeft) != paneSwap
     // References to items according to their focus chain order
     readonly property Item firstHeaderItem: header ? (paneSwap ? header.pinButton : header.avatar) : null

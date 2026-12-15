@@ -35,6 +35,7 @@ AbstractKickoffItemDelegate {
     topPadding: compact && !isCategoryListItem ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing
     bottomPadding: compact && !isCategoryListItem ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing
 
+    property var shownDecoration: decoration // Kicked Seven: lets a view swap the model's icon
     readonly property int iconSize: compact || root.isCategoryListItem ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.medium
     icon.width: iconSize
     icon.height: iconSize
@@ -57,7 +58,7 @@ AbstractKickoffItemDelegate {
 
             animated: false
             selected: root.iconAndLabelsShouldlookSelected
-            source: root.decoration || root.icon.name || root.icon.source
+            source: root.shownDecoration || root.icon.name || root.icon.source
         }
 
         Item {
