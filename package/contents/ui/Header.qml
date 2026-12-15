@@ -151,10 +151,20 @@ PlasmaExtras.PlasmoidHeading {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
 
+                    // Kicked Seven: 1 while the login info shows; the name labels fade by it and by the avatar swap
+                    property real infoShown: containsMouse ? 1 : 0
+                    Behavior on infoShown {
+                        NumberAnimation {
+                            duration: Kirigami.Units.longDuration
+                            easing.type: Easing.InOutQuad
+                        }
+                    }
+
                     Kirigami.Heading {
                         id: nameLabel
                         anchors.fill: parent
-                        opacity: parent.containsMouse ? 0 : 1 - swapIcon.opacity
+                        // the user's name fades out in the first half of the avatar swap, the entry's name in in the second
+                        opacity: (1 - parent.infoShown) * Math.max(0, 1 - 2 * swapIcon.opacity)
                         color: Kirigami.Theme.textColor
                         level: 4
                         text: kuser.fullName
@@ -162,19 +172,12 @@ PlasmaExtras.PlasmoidHeading {
                         elide: Text.ElideRight
                         horizontalAlignment: kickoff.paneSwap ? Text.AlignRight : Text.AlignLeft
                         verticalAlignment: Text.AlignVCenter
-
-                        Behavior on opacity {
-                            NumberAnimation {
-                                duration: Kirigami.Units.longDuration
-                                easing.type: Easing.InOutQuad
-                            }
-                        }
                     }
 
-                    // Kicked Seven: the swapped-in sidebar entry's name, crossfading with the user's
+                    // Kicked Seven: the swapped-in sidebar entry's name
                     Kirigami.Heading {
                         anchors.fill: parent
-                        opacity: parent.containsMouse ? 0 : swapIcon.opacity
+                        opacity: (1 - parent.infoShown) * Math.max(0, 2 * swapIcon.opacity - 1)
                         visible: opacity > 0
                         color: Kirigami.Theme.textColor
                         level: 4
@@ -189,20 +192,13 @@ PlasmaExtras.PlasmoidHeading {
                         id: infoLabel
                         anchors.fill: parent
                         level: 5
-                        opacity: parent.containsMouse ? 1 : 0
+                        opacity: parent.infoShown
                         color: Kirigami.Theme.textColor
                         text: kuser.os !== "" ? `${kuser.loginName}@${kuser.host} (${kuser.os})` : `${kuser.loginName}@${kuser.host}`
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         horizontalAlignment: kickoff.paneSwap ? Text.AlignRight : Text.AlignLeft
                         verticalAlignment: Text.AlignVCenter
-
-                        Behavior on opacity {
-                            NumberAnimation {
-                                duration: Kirigami.Units.longDuration
-                                easing.type: Easing.InOutQuad
-                            }
-                        }
                     }
 
                     PC3.ToolTip.text: infoLabel.text

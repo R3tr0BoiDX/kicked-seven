@@ -70,7 +70,12 @@ PlasmoidItem {
         recentOrdering: Plasmoid.configuration.recentOrdering // 0 recently used, 1 often used
         showPowerSession: false
         showFavoritesPlaceholder: false // Kicked Seven: favourites live on the home view, not in the category list
+        // Kicked Seven: Kicker 6.6 crashes with both on: while it tracks newly installed apps it walks every category on
+        // each app launch (RootModel::onResourceScoresChanged) and dereferences the recent categories' rows as its own
+        // entries, which they are not. So the recent categories turn the green "new" dots off.
+        // ponytail: loses the dots with recents on; own RecentUsageModels outside rootModel would keep both
         highlightNewlyInstalledApps: Plasmoid.configuration.highlightNewlyInstalledApps
+            && !Plasmoid.configuration.recentApps && !Plasmoid.configuration.recentFiles
 
         Component.onCompleted: {
             favoritesModel.initForClient("org.kde.plasma.kickoff.favorites.instance-" + Plasmoid.id)
@@ -85,10 +90,13 @@ PlasmoidItem {
     }
 
     // Kicked Seven: the rootModel row of "All Applications" (the recent categories come before it)
-    // Kicked Seven: Kicker gives both recent categories the same clock; the icon a rootModel row shows instead, or ""
+    // Kicked Seven: Kicker gives both recent categories the same clock, whatever the order; the icon a rootModel row
+    // shows instead, or "". Distinct in Breeze and Papirus alike (document-open-recent is a plain clock in Papirus)
     function recentIcon(row: int): string {
-        const shown = rootModel.modelForRow(row)?.shownItems;
-        return shown === 1 ? "view-history" : shown === 2 ? "document-open-recent" : "";
+        const shown = rootModel.modelForRow(row)?.shownItems; // 1 apps, 2 files
+        const often = Plasmoid.configuration.recentOrdering === 1;
+        return shown === 1 ? (often ? "view-statistics" : "view-history")
+            : shown === 2 ? (often ? "document-multiple" : "folder-open-recent") : "";
     }
 
     function allAppsRow(): int {
