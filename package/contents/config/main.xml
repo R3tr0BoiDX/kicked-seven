@@ -77,9 +77,13 @@
             <label>Kicked Seven: the sidebar entries as a JSON list; empty means the built-in defaults</label>
             <default></default>
         </entry>
+        <entry name="hoverDelayEnabled" type="Bool">
+            <label>Kicked Seven: whether a category opens only after the mouse rested on it for hoverDelay</label>
+            <default>false</default>
+        </entry>
         <entry name="hoverDelay" type="Int">
             <label>Kicked Seven: how long (ms) the mouse has to rest on a category before it opens</label>
-            <default>0</default>
+            <default>300</default>
         </entry>
         <entry name="favoritesStyle" type="Int">
             <label>Kicked Seven: favorites style: 0 = name and description, 1 = name only, 2 = compact</label>

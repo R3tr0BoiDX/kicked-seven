@@ -36,9 +36,9 @@ msgstr "Cambia categoria passandoci sopra con il mouse"
 
 #. machine-drafted
 #, kde-format
-msgctxt "@label:spinbox"
-msgid "Hover delay:"
-msgstr "Ritardo al passaggio del mouse:"
+msgctxt "@option:check followed by a time"
+msgid "Wait before switching:"
+msgstr "Attendi prima di cambiare:"
 
 #. machine-drafted
 #, kde-format

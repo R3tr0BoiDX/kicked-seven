@@ -30,9 +30,9 @@ msgid "Switch categories when hovering over them"
 msgstr "Kategorien beim Überfahren wechseln"
 
 #, kde-format
-msgctxt "@label:spinbox"
-msgid "Hover delay:"
-msgstr "Verzögerung beim Überfahren:"
+msgctxt "@option:check followed by a time"
+msgid "Wait before switching:"
+msgstr "Vor dem Wechseln warten:"
 
 #, kde-format
 msgctxt "@item:valuesuffix milliseconds"

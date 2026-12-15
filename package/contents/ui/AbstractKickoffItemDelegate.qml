@@ -227,7 +227,7 @@ T.ItemDelegate {
                 return
             }
             // Kicked Seven: a category opens once the mouse rested on it for the hover delay
-            if (root.isCategoryListItem && Plasmoid.configuration.hoverDelay > 0) {
+            if (root.isCategoryListItem && Plasmoid.configuration.hoverDelayEnabled) {
                 hoverDelayTimer.restart()
             } else {
                 root.selectOnHover()

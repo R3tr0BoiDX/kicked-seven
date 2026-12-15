@@ -36,6 +36,7 @@ KCM.SimpleKCM {
     property alias cfg_compactMode: compactModeCheckbox.checked
     property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledAppsCheckbox.checked
     property alias cfg_switchCategoryOnHover: switchCategoryOnHoverCheckbox.checked
+    property alias cfg_hoverDelayEnabled: hoverDelayEnabled.checked
     property alias cfg_hoverDelay: hoverDelay.value
     property alias cfg_favoritesStyle: favoritesStyle.currentIndex
     property int cfg_favoritesIconSize: Plasmoid.configuration.favoritesIconSize
@@ -209,11 +210,13 @@ KCM.SimpleKCM {
         RowLayout {
             spacing: Kirigami.Units.smallSpacing
             enabled: switchCategoryOnHoverCheckbox.checked
-            QQC2.Label {
-                text: i18nc("@label:spinbox", "Hover delay:")
+            QQC2.CheckBox {
+                id: hoverDelayEnabled
+                text: i18nc("@option:check followed by a time", "Wait before switching:")
             }
             QQC2.SpinBox {
                 id: hoverDelay
+                enabled: hoverDelayEnabled.checked
                 from: 0
                 to: 2000
                 stepSize: 50
