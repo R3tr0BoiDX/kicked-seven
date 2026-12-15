@@ -59,6 +59,17 @@ Every step ends with a check through `tools/shot.sh` and one commit.
 13. **Translations**: Check: German and one draft language show the Layout page strings.
 14. **Real use** on your panels, alongside MS2's step 9.
 
+## Status (2026-12-15)
+
+Steps 1–13 are done, one commit each. Step 14 (real use) is open, and so is approving the pictograms from step 1. Where the build differs from the plan:
+
+- **Reset menu size** needs one more key, `resetSize`. Plasma reads the saved popup size only at load and saves it on hide, so the button sets the key and the menu shrinks to its minimum the next time it opens. It's untested on a real panel, because the offscreen viewer can't resize popups.
+- **Three columns** greys out Category side as well, because the categories always sit between the apps and the sidebar.
+- **Recent categories**: RootModel lists them before All Applications, so the category list reorders them with a DelegateModel.
+- **Web search** (step 11) reads `DefaultWebShortcut` from `kuriikwsfilterrc` and that provider's `Query=` template, and falls back to DuckDuckGo. A RunnerModel limited to the web shortcuts runner returned nothing. `kioclient exec` wasn't tried because it would open a browser.
+- **Delete** removes the selected favourite in both the list and the grid. It's new: the list didn't have it before.
+- Tab to the sidebar used to stop on its Loader, so the sidebar never took keys. Fixed in step 3.
+
 ## MS4: search position
 
 Moving the search field into the header or to the bottom next to the panel (Win7 style), including the keyboard flow. It gets grilled once MS3 is done.
