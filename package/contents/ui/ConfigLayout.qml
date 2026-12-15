@@ -121,7 +121,6 @@ KCM.SimpleKCM {
         Choice {
             Kirigami.FormData.label: i18nc("@label", "Style:")
             compact: root.cfg_compactMode
-            enabled: false // MS3 step 7
             value: root.cfg_allProgramsStyle
             options: [
                 {text: i18nc("@option:radio All Programs style", "Replace"), value: 0, columns: root.pair(root.appsKind, "cats", root.cfg_categoriesLeft)},

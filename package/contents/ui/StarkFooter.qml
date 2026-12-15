@@ -57,7 +57,7 @@ PlasmaExtras.PlasmoidHeading {
         LeaveButtons {
             id: powerRow
             Layout.fillWidth: false // its own spacer would push the buttons away from the sidebar side
-            visible: !kickoff.allPrograms
+            visible: !kickoff.allPrograms || Plasmoid.configuration.allProgramsStyle !== 0 // Replace hides them
             maximumWidth: root.availableWidth - allProgramsButton.width - parent.spacing
             Keys.onUpPressed: event => {
                 kickoff.outerPane.forceActiveFocus(Qt.BacktabFocusReason);

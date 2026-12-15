@@ -7,6 +7,7 @@
 
 import QtQuick
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 // Kicked Seven: home (favourites + sidebar) or All Programs (apps + categories),
 // both the same size so the popup never resizes when switching.
@@ -14,6 +15,10 @@ EmptyPage {
     id: root
     readonly property real preferredSideBarWidth: Kirigami.Units.gridUnit * 12 + kickoff.backgroundMetrics.rightPadding
     readonly property real preferredContentWidth: Kirigami.Units.gridUnit * 18
+    // Three columns: apps | categories | sidebar, so home's favourites take the categories' width too
+    readonly property bool threeColumns: Plasmoid.configuration.allProgramsStyle === 1
+    readonly property real preferredHomeContentWidth: preferredContentWidth
+        + (threeColumns ? preferredSideBarWidth + KickoffSingleton.lineSvg.vertLineWidth : 0)
     // tall enough for the whole sidebar
     readonly property real preferredPageHeight: Math.max(Kirigami.Units.gridUnit * 25, homePage.implicitSideBarHeight)
 
@@ -25,7 +30,7 @@ EmptyPage {
         initialItem: HomePage {
             id: homePage
             preferredSideBarWidth: root.preferredSideBarWidth
-            preferredContentWidth: root.preferredContentWidth
+            preferredContentWidth: root.preferredHomeContentWidth
             preferredSideBarHeight: root.preferredPageHeight
         }
         Component {

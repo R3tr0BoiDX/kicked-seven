@@ -14,7 +14,14 @@ import org.kde.plasma.extras as PlasmaExtras
 
 BasePage {
     id: root
-    paneSwap: !Plasmoid.configuration.categoriesLeft
+    // Three columns: the home sidebar stays outermost on its side, the categories sit between
+    readonly property bool threeColumns: Plasmoid.configuration.allProgramsStyle === 1
+    paneSwap: threeColumns ? !Plasmoid.configuration.sidebarLeft : !Plasmoid.configuration.categoriesLeft
+    extraComponent: threeColumns ? sidebarComponent : null
+    Component {
+        id: sidebarComponent
+        Sidebar {}
+    }
 
     sideBarComponent: KickoffListView {
         id: sideBar
