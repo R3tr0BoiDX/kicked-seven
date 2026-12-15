@@ -30,62 +30,8 @@ msgstr "Избранное"
 
 #. machine-drafted
 #, kde-format
-msgctxt "@label:listbox"
-msgid "Style:"
-msgstr "Стиль:"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Name and description"
-msgstr "Название и описание"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Name only"
-msgstr "Только название"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Compact"
-msgstr "Компактно"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Icon size:"
-msgstr "Размер значков:"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Small"
-msgstr "Маленький"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Medium"
-msgstr "Средний"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Large"
-msgstr "Большой"
-
-#. machine-drafted
-#, kde-format
 msgid "All Programs"
 msgstr "Все программы"
-
-#. machine-drafted
-#, kde-format
-msgctxt "@info:whatsthis"
-msgid "Also applies to search results. Favorites have their own style."
-msgstr "Также применяется к результатам поиска. Для избранного задаётся собственный стиль."
 
 #. machine-drafted
 #, kde-format
@@ -364,3 +310,165 @@ msgstr "Элементу %1 нужны \"label\" и \"open\" или \"run\", л�
 #, kde-format
 msgid "Back"
 msgstr "Назад"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@title:group for configuration dialog page"
+msgid "Layout"
+msgstr "Расположение"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Show the hovered sidebar entry's icon in place of the avatar"
+msgstr "Показывать значок пункта боковой панели под курсором вместо аватара"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Compact"
+msgstr "Компактно"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@title:group the home view"
+msgid "Home"
+msgstr "Главная"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label"
+msgid "Sidebar side:"
+msgstr "Сторона боковой панели:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label"
+msgid "Show as:"
+msgstr "Показывать как:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio show as"
+msgid "List"
+msgstr "Список"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio show as"
+msgid "Grid"
+msgstr "Сетка"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Show descriptions"
+msgstr "Показывать описания"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label"
+msgid "Style:"
+msgstr "Стиль:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Replace"
+msgstr "Заменять"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Three columns"
+msgstr "Три столбца"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Tree"
+msgstr "Дерево"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label"
+msgid "Category side:"
+msgstr "Сторона категорий:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio category position"
+msgid "Left"
+msgstr "Слева"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio category position"
+msgid "Right"
+msgstr "Справа"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Show applications category"
+msgstr "Показывать категорию приложений"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Show files category"
+msgstr "Показывать категорию файлов"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Order:"
+msgstr "Порядок:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Recently used"
+msgstr "Недавно использованные"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Often used"
+msgstr "Часто используемые"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@title:group"
+msgid "Search"
+msgstr "Поиск"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:check"
+msgid "Offer a web search entry"
+msgstr "Предлагать поиск в интернете"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@title:group"
+msgid "Window"
+msgstr "Окно"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset menu size"
+msgstr "Сбросить размер меню"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "Drag the menu's edges to make it bigger. This button makes it as small as it can be again, the next time it opens."
+msgstr "Потяните за края меню, чтобы увеличить его. Эта кнопка при следующем открытии делает его как можно меньше."
+
+#. machine-drafted
+#, kde-format
+msgctxt "@action:button %1 is what was typed into the search field"
+msgid "Search the web for “%1”"
+msgstr "Искать «%1» в интернете"

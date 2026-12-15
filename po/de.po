@@ -25,53 +25,8 @@ msgid "Favorites"
 msgstr "Favoriten"
 
 #, kde-format
-msgctxt "@label:listbox"
-msgid "Style:"
-msgstr "Stil:"
-
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Name and description"
-msgstr "Name und Beschreibung"
-
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Name only"
-msgstr "Nur Name"
-
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Compact"
-msgstr "Kompakt"
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Icon size:"
-msgstr "Symbolgröße:"
-
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Small"
-msgstr "Klein"
-
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Medium"
-msgstr "Mittel"
-
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Large"
-msgstr "Groß"
-
-#, kde-format
 msgid "All Programs"
 msgstr "Alle Programme"
-
-#, kde-format
-msgctxt "@info:whatsthis"
-msgid "Also applies to search results. Favorites have their own style."
-msgstr "Gilt auch für Suchergebnisse. Favoriten haben einen eigenen Stil."
 
 #, kde-format
 msgctxt "@option:check"
@@ -297,3 +252,138 @@ msgstr "Eintrag %1 braucht ein \"label\" und entweder \"open\" oder \"run\", ode
 #, kde-format
 msgid "Back"
 msgstr "Zurück"
+
+#, kde-format
+msgctxt "@title:group for configuration dialog page"
+msgid "Layout"
+msgstr "Layout"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show the hovered sidebar entry's icon in place of the avatar"
+msgstr "Beim Überfahren das Symbol des Seitenleisten-Eintrags statt des Avatars zeigen"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Compact"
+msgstr "Kompakt"
+
+#, kde-format
+msgctxt "@title:group the home view"
+msgid "Home"
+msgstr "Startseite"
+
+#, kde-format
+msgctxt "@label"
+msgid "Sidebar side:"
+msgstr "Position der Seitenleiste:"
+
+#, kde-format
+msgctxt "@label"
+msgid "Show as:"
+msgstr "Anzeigen als:"
+
+#, kde-format
+msgctxt "@option:radio show as"
+msgid "List"
+msgstr "Liste"
+
+#, kde-format
+msgctxt "@option:radio show as"
+msgid "Grid"
+msgstr "Raster"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show descriptions"
+msgstr "Beschreibungen anzeigen"
+
+#, kde-format
+msgctxt "@label"
+msgid "Style:"
+msgstr "Stil:"
+
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Replace"
+msgstr "Ersetzen"
+
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Three columns"
+msgstr "Drei Spalten"
+
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Tree"
+msgstr "Baum"
+
+#, kde-format
+msgctxt "@label"
+msgid "Category side:"
+msgstr "Position der Kategorien:"
+
+#, kde-format
+msgctxt "@option:radio category position"
+msgid "Left"
+msgstr "Links"
+
+#, kde-format
+msgctxt "@option:radio category position"
+msgid "Right"
+msgstr "Rechts"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show applications category"
+msgstr "Kategorie für Anwendungen anzeigen"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show files category"
+msgstr "Kategorie für Dateien anzeigen"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Order:"
+msgstr "Reihenfolge:"
+
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Recently used"
+msgstr "Zuletzt verwendet"
+
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Often used"
+msgstr "Häufig verwendet"
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Search"
+msgstr "Suche"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Offer a web search entry"
+msgstr "Eintrag für die Websuche anbieten"
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Window"
+msgstr "Fenster"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset menu size"
+msgstr "Menügröße zurücksetzen"
+
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid "Drag the menu's edges to make it bigger. This button makes it as small as it can be again, the next time it opens."
+msgstr "Ziehen Sie an den Rändern des Menüs, um es zu vergrößern. Dieser Knopf macht es beim nächsten Öffnen wieder so klein wie möglich."
+
+#, kde-format
+msgctxt "@action:button %1 is what was typed into the search field"
+msgid "Search the web for “%1”"
+msgstr "Im Web nach „%1“ suchen"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kicked-seven\n"
 "Report-Msgid-Bugs-To: https://github.com/r3tr0boidx/kicked-seven/issues\n"
-"POT-Creation-Date: 2026-12-15 14:09+0100\n"
+"POT-Creation-Date: 2026-12-15 17:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,10 +26,16 @@ msgstr ""
 #: contents/config/config.qml:18
 #, kde-format
 msgctxt "@title:group for configuration dialog page"
-msgid "Sidebar"
+msgid "Layout"
 msgstr ""
 
 #: contents/config/config.qml:23
+#, kde-format
+msgctxt "@title:group for configuration dialog page"
+msgid "Sidebar"
+msgstr ""
+
+#: contents/config/config.qml:28
 #, kde-format
 msgctxt "@title:group for configuration dialog page"
 msgid "Power"
@@ -60,19 +66,19 @@ msgstr ""
 msgid "Show in Favorites"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:48
+#: contents/ui/ConfigGeneral.qml:43
 #, kde-format
 msgctxt "@label prefix for icon-only button"
 msgid "Icon:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:54
+#: contents/ui/ConfigGeneral.qml:49
 #, kde-format
 msgctxt "@action:button"
 msgid "Change Application Launcher's icon"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:55
+#: contents/ui/ConfigGeneral.qml:50
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -80,180 +86,97 @@ msgid ""
 "to the default icon."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:59
+#: contents/ui/ConfigGeneral.qml:54
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Icon name is \"%1\""
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:94
+#: contents/ui/ConfigGeneral.qml:89
 #, kde-format
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose…"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:96
+#: contents/ui/ConfigGeneral.qml:91
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid "Choose an icon for Application Launcher"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:100
+#: contents/ui/ConfigGeneral.qml:95
 #, kde-format
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Reset to default icon"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:106
+#: contents/ui/ConfigGeneral.qml:101
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove icon"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:117
+#: contents/ui/ConfigGeneral.qml:112
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Text label:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:119
+#: contents/ui/ConfigGeneral.qml:114
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Type here to add a text label"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:133
+#: contents/ui/ConfigGeneral.qml:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset menu label"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:146
+#: contents/ui/ConfigGeneral.qml:141
 #, kde-format
 msgctxt "@info"
 msgid "A text label cannot be set when the Panel is vertical."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:158
+#: contents/ui/ConfigGeneral.qml:153
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Show applications as:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:160
+#: contents/ui/ConfigGeneral.qml:155
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Name only"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:160
+#: contents/ui/ConfigGeneral.qml:155
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Description only"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:160
+#: contents/ui/ConfigGeneral.qml:155
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Name (Description)"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:160
+#: contents/ui/ConfigGeneral.qml:155
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Description (Name)"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:166
-#, kde-format
-msgctxt "@action:button opens plasmasearch kcm"
-msgid "Configure Search Plugins…"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:172
-#, kde-format
-msgctxt "@title:group"
-msgid "Favorites"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:177
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Style:"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:178
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Name and description"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:179
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Name only"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:180
-#, kde-format
-msgctxt "@item:inlistbox favorites style"
-msgid "Compact"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:184
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Icon size:"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:186
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Small"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:186
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Medium"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:186
-#, kde-format
-msgctxt "@item:inlistbox icon size"
-msgid "Large"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:193
-#, kde-format
-msgctxt "@title:group prefix for radio button group"
-msgid "Show favorites:"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:194
-#, kde-format
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
-msgid "In a grid"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:202
-#, kde-format
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
-msgid "In a list"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:211 contents/ui/StarkFooter.qml:37
-#, kde-format
-msgid "All Programs"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:218
+#: contents/ui/ConfigGeneral.qml:162
 #, kde-format
 msgctxt "@option:check"
 msgid "Sort applications alphabetically"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:222
+#: contents/ui/ConfigGeneral.qml:166
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -261,94 +184,215 @@ msgid ""
 "the favorites page."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:230
-#, kde-format
-msgctxt "@option:check"
-msgid "Use compact list item style"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:235
-#, kde-format
-msgctxt "@info:whatsthis"
-msgid "Also applies to search results. Favorites have their own style."
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:240
-#, kde-format
-msgctxt "@info:usagetip under a checkbox when Touch Mode is on"
-msgid "Automatically disabled when in Touch Mode"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:248
+#: contents/ui/ConfigGeneral.qml:172
 #, kde-format
 msgctxt "@option:check"
 msgid "Highlight newly installed applications"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:253
+#: contents/ui/ConfigGeneral.qml:177
 #, kde-format
 msgctxt "@option:check"
 msgid "Switch categories when hovering over them"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:261
+#: contents/ui/ConfigGeneral.qml:185
 #, kde-format
 msgctxt "@option:check followed by a time"
 msgid "Wait before switching:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:269
+#: contents/ui/ConfigGeneral.qml:193
 #, kde-format
 msgctxt "@item:valuesuffix milliseconds"
 msgid "%1 ms"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:273
+#: contents/ui/ConfigGeneral.qml:197
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid "How long the mouse has to rest on a category before it opens."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:279
+#: contents/ui/ConfigGeneral.qml:203
 #, kde-format
-msgctxt "@title:group prefix for radio button group"
-msgid "Show other applications:"
+msgctxt "@option:check"
+msgid "Show the hovered sidebar entry's icon in place of the avatar"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:280
+#: contents/ui/ConfigGeneral.qml:209
 #, kde-format
-msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
-msgid "In a grid"
+msgctxt "@action:button opens plasmasearch kcm"
+msgid "Configure Search Plugins…"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:288
+#: contents/ui/ConfigLayout.qml:70
 #, kde-format
-msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
-msgid "In a list"
+msgctxt "@option:check"
+msgid "Compact"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:296
+#: contents/ui/ConfigLayout.qml:79
 #, kde-format
-msgctxt "@label:group prefix for radio button group"
-msgid "Sidebar position:"
+msgctxt "@title:group the home view"
+msgid "Home"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:297 contents/ui/ConfigGeneral.qml:305
+#: contents/ui/ConfigLayout.qml:82
+#, kde-format
+msgctxt "@label"
+msgid "Sidebar side:"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:86
+#, kde-format
+msgctxt "@option:radio sidebar position"
+msgid "Left"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:87
 #, kde-format
 msgctxt "@option:radio sidebar position"
 msgid "Right"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:297
+#: contents/ui/ConfigLayout.qml:94
 #, kde-format
-msgctxt "option:radio sidebar position"
+msgctxt "@title:group"
+msgid "Favorites"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:97 contents/ui/ConfigLayout.qml:146
+#, kde-format
+msgctxt "@label"
+msgid "Show as:"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:101 contents/ui/ConfigLayout.qml:151
+#, kde-format
+msgctxt "@option:radio show as"
+msgid "List"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:102 contents/ui/ConfigLayout.qml:152
+#, kde-format
+msgctxt "@option:radio show as"
+msgid "Grid"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:111
+#, kde-format
+msgctxt "@option:check"
+msgid "Show descriptions"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:119 contents/ui/StarkFooter.qml:40
+#, kde-format
+msgid "All Programs"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:122
+#, kde-format
+msgctxt "@label"
+msgid "Style:"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:126
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Replace"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:127
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Three columns"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:130
+#, kde-format
+msgctxt "@option:radio All Programs style"
+msgid "Tree"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:135
+#, kde-format
+msgctxt "@label"
+msgid "Category side:"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:140
+#, kde-format
+msgctxt "@option:radio category position"
 msgid "Left"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:305
+#: contents/ui/ConfigLayout.qml:141
 #, kde-format
-msgctxt "@option:radio sidebar position"
-msgid "Left"
+msgctxt "@option:radio category position"
+msgid "Right"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:161
+#, kde-format
+msgctxt "@option:check"
+msgid "Show applications category"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:166
+#, kde-format
+msgctxt "@option:check"
+msgid "Show files category"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:171
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Order:"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:173
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Recently used"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:173
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Often used"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:180
+#, kde-format
+msgctxt "@title:group"
+msgid "Search"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:187
+#, kde-format
+msgctxt "@option:check"
+msgid "Offer a web search entry"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:194
+#, kde-format
+msgctxt "@title:group"
+msgid "Window"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:201
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset menu size"
+msgstr ""
+
+#: contents/ui/ConfigLayout.qml:206
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid ""
+"Drag the menu's edges to make it bigger. This button makes it as small as it "
+"can be again, the next time it opens."
 msgstr ""
 
 #: contents/ui/ConfigPower.qml:26
@@ -515,7 +559,13 @@ msgctxt "@title:tab kickoff sidebar tab"
 msgid "Places"
 msgstr ""
 
-#: contents/ui/FullRepresentation.qml:133
+#: contents/ui/FullRepresentation.qml:134
+#, kde-format
+msgctxt "@action:button %1 is what was typed into the search field"
+msgid "Search the web for “%1”"
+msgstr ""
+
+#: contents/ui/FullRepresentation.qml:171
 #, kde-format
 msgctxt "@info:status"
 msgid "No matches"
@@ -527,7 +577,7 @@ msgctxt "@action:button icon-only, for tooltip/Accessible"
 msgid "Open user settings"
 msgstr ""
 
-#: contents/ui/Header.qml:276
+#: contents/ui/Header.qml:308
 #, kde-format
 msgctxt ""
 "@action:button Pin widget open if it loses focus, icon-only button, for "
@@ -535,37 +585,37 @@ msgctxt ""
 msgid "Keep Open"
 msgstr ""
 
-#: contents/ui/KickoffGridDelegate.qml:59
+#: contents/ui/KickoffGridDelegate.qml:64
 #, kde-format
 msgctxt "@label Newly installed app, badge, keep short"
 msgid "New!"
 msgstr ""
 
-#: contents/ui/KickoffGridDelegate.qml:60
+#: contents/ui/KickoffGridDelegate.qml:65
 #, kde-format
 msgctxt "@label Accessible name for badge"
 msgid "Newly installed application"
 msgstr ""
 
-#: contents/ui/KickoffGridView.qml:105
+#: contents/ui/KickoffGridView.qml:106
 #, kde-format
 msgctxt "@info:whatsthis Accessible description"
 msgid "Grid with %1 rows, %2 columns"
 msgstr ""
 
-#: contents/ui/KickoffListDelegate.qml:125
+#: contents/ui/KickoffListDelegate.qml:124
 #, kde-format
 msgctxt "Newly installed app, badge, keep short"
 msgid "New!"
 msgstr ""
 
-#: contents/ui/KickoffListDelegate.qml:126
+#: contents/ui/KickoffListDelegate.qml:125
 #, kde-format
 msgctxt "@info:whatsthis Accessible description for badge"
 msgid "There is a newly installed application in this category"
 msgstr ""
 
-#: contents/ui/KickoffListDelegate.qml:127
+#: contents/ui/KickoffListDelegate.qml:126
 #, kde-format
 msgctxt "@info:whatsthis Accessible description for badge"
 msgid "Newly installed application"
@@ -577,7 +627,7 @@ msgctxt "@title:menu menubutton"
 msgid "More"
 msgstr ""
 
-#: contents/ui/main.qml:366
+#: contents/ui/main.qml:430
 #, kde-format
 msgctxt "@action:inmenu launches kmenuedit"
 msgid "Edit Applications…"
@@ -708,7 +758,7 @@ msgid ""
 "true."
 msgstr ""
 
-#: contents/ui/StarkFooter.qml:37
+#: contents/ui/StarkFooter.qml:40
 #, kde-format
 msgid "Back"
 msgstr ""
