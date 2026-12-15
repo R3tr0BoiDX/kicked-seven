@@ -116,21 +116,13 @@ Every step ends with a check in plasmoidviewer and one commit.
    - Check: German locale shows Kickoff's existing translations where the strings are identical.
 9. **Real use**: install with `kpackagetool6`, add the widget to a second test panel, and use it for a few days. Swap it into the main panel only when you decide to.
 
-## MS2: Full configurability and release
+## MS2 and later
 
-Out of scope for now. Documenting features for completion and as cautious precaution.
-
-- Settings pages (`config.qml`) for everything: sidebar editor with groups, icons, drag to reorder and show/hide per group (replacing hand-edited `sidebar.json`, which gets migrated); favourites style (description, name only, compact); icon sizes; power actions and Lock button; hover delay; labels; panel button icon and label.
-- Alternative layouts: different layout of columns; avatar swap on hover; Recent Files and Frequently used as optional categories; web-search entries; search position (header or next to the panel).
-- Anything else that can reasonably be a setting: popup size defaults, the category column side, and whether the sidebar shows in All Programs.
-- Translations (`Messages.sh`, .po files); settle `<account>` and the final ID; GitHub repo; KDE Store package (`.plasmoid`) with screenshots.
-
-At the end of MS2, Kickoff files we don't need get deleted, not carried along and the repo is cleaned up from unneeded files.
-
+See [PLAN-MS2.md](PLAN-MS2.md) (grilled 2026-12-15): settings dialog and release prep in MS2, alternative layouts in MS3, the public release after that.
 
 ## Risks
 
-- **Switching from Kickoff via "Alternatives"** copies Kickoff's saved settings into Kicked Seven. A saved `systemFavorites` overrides our Lock + Shut Down default, as happened on the main screen on 2026-12-14. MS2: decide whether to reset the footer keys on first load or keep the user's Kickoff choice.
+- **Switching from Kickoff via "Alternatives"** copies Kickoff's saved settings. Resolved in MS2: the power buttons get their own `powerButtons` key.
 
 - **Private API**: the kicker plugin has no stability promise. Pin to the installed version and retest after every Plasma update; a major break triggers the C++ plugin path.
 - **Popup resizing while open** (the All Programs widen) may jump or flicker. Fallback: a fixed wide popup, with the sidebar area showing categories.
