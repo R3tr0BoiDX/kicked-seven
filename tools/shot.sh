@@ -1,5 +1,5 @@
 #!/bin/sh
-# Screenshot the open menu in a hidden, nested KWin session (your desktop is not touched).
+# Screenshot the open menu: plasmoidviewer runs offscreen and the popup grabs itself (your desktop is not touched).
 # usage: [SHOT_JS="kickoff.allPrograms = true"] [SHOT_JS2=...] [SHOT_JS3=...] tools/shot.sh OUT.png [WIDTHxHEIGHT]
 set -e
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -7,28 +7,29 @@ out=$(realpath -m "$1"); size=${2:-1000x760}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 "$root/tools/build.sh" "$tmp/package"
-# open the popup by itself, so no click is needed
-SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
+# open the popup by itself, run the SHOT_JS steps, then grab the popup window and quit
+OUT="$out" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
 import os, sys; p = sys.argv[1]; s = open(p).read(); i = s.rfind('}')
-js = os.environ["SHOT_JS"]
 t = "    Timer { running: true; interval: 1500; onTriggered: kickoff.expanded = true }\n"
-if js: t += "    Timer { running: true; interval: 3000; onTriggered: { %s } }\n" % js
-js2 = os.environ["SHOT_JS2"]  # runs after SHOT_JS has settled
-if js2: t += "    Timer { running: true; interval: 4500; onTriggered: { %s } }\n" % js2
-js3 = os.environ["SHOT_JS3"]
-if js3: t += "    Timer { running: true; interval: 6000; onTriggered: { %s } }\n" % js3
+for n, key in enumerate(["SHOT_JS", "SHOT_JS2", "SHOT_JS3"]):  # each runs after the previous one settled
+    if os.environ[key]:
+        t += "    Timer { running: true; interval: %d; onTriggered: { %s } }\n" % (3000 + 1500 * n, os.environ[key])
+t += """    Timer { running: true; interval: 8000; onTriggered: {
+        let item = kickoff.fullRepresentationItem // up to the popup's background, below the window's root item
+        while (item.parent && item.parent.parent) item = item.parent
+        // the popup frame is drawn outside QML, so put the theme's background colour behind the content
+        Qt.createQmlObject('import QtQuick; import org.kde.kirigami as K; Rectangle { anchors.fill: parent; z: -100; color: K.Theme.backgroundColor }', item)
+        item.grabToImage(r => { console.log("SHOT saved", r.saveToFile(%s)); Qt.quit() })
+    } }
+    Timer { running: true; interval: 10000; onTriggered: Qt.quit() }
+""" % repr(os.environ["OUT"]).replace("'", '"')
 open(p, 'w').write(s[:i] + t + s[i:])
 EOP
-cat > "$tmp/run.sh" <<EOS
-#!/bin/sh
-plasmoidviewer -a "$tmp/package" -f horizontal -l bottomedge -s $size > "$tmp/pv.log" 2>&1 &
-sleep 8
-spectacle -b -n -f -o "$out" >/dev/null 2>&1
-sleep 1
-kill %1 2>/dev/null
-EOS
-chmod +x "$tmp/run.sh"
-w=${size%x*}; h=${size#*x}
-timeout 40 dbus-run-session -- kwin_wayland --virtual --no-lockscreen --width $((w+80)) --height $((h+120)) --socket "ks-$$" --exit-with-session "$tmp/run.sh" >/dev/null 2>&1 || true
+# the desktop session's menu and theme settings, so favourites and colours match the real menu
+env=$(tr '\0' '\n' < "/proc/$(pgrep -u "$(id -u)" -x plasmashell | head -1)/environ" 2>/dev/null \
+    | grep -E '^(XDG_(MENU_PREFIX|CURRENT_DESKTOP|CONFIG_DIRS|DATA_DIRS)|KDE_FULL_SESSION|KDE_SESSION_VERSION|LANG|LANGUAGE)=' || true)
+rm -f "$out"
+env $env QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$tmp/package" -f horizontal -l bottomedge -s "$size" \
+    </dev/null >"$tmp/pv.log" 2>&1 || true
 grep -E "package\/contents|ReferenceError|TypeError: .*kickoff|qml: SHOT" "$tmp/pv.log" | grep -v desktopcontainment || true
 [ -s "$out" ] && echo "shot: $out"

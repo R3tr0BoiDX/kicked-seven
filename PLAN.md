@@ -83,7 +83,7 @@ Deviations from the plan, as built:
 - While searching, the footer hides together with both columns (today's Kickoff behaviour, decision 5). There is no "N results found" label.
 - The popup never resizes. Both views are 18 + 12 grid units wide, as in the prototype, so the widen/flicker risk is gone.
 - The "Computer" entry opens `/` in the default file manager. The "Network" entry runs `dolphin remote:/`. App entries start through `kstart --application`.
-- tools/: `install.sh` builds and installs; `build.sh` bundles translations; `shot.sh` screenshots the open popup in a hidden nested KWin session.
+- tools/: `install.sh` builds and installs; `build.sh` bundles translations; `shot.sh` screenshots the open popup from an offscreen plasmoidviewer (the nested KWin route broke: KWin refused Spectacle, and D-Bus-activated daemons outlived the session).
 
 Only checkable on the real panel: Shut Down, Sleep and Restart (the test session offers only Lock, Log Out and Switch User), the sideways power menu, German strings, drag and drop, and the hover feel.
 
