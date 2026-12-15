@@ -1,6 +1,8 @@
 #!/bin/sh
 # Screenshot the open menu: plasmoidviewer runs offscreen and the popup grabs itself (your desktop is not touched).
 # usage: [SHOT_JS="kickoff.allPrograms = true"] [SHOT_JS2=...] [SHOT_JS3=...] tools/shot.sh OUT.png [WIDTHxHEIGHT]
+# SHOT_PAGE=ConfigSidebar.qml shoots that settings page instead (as kickoff.shotPage, its cfg_ values loaded).
+# SHOT_JS can then edit the page, and "Plasmoid.configuration.sidebar = kickoff.shotPage.cfg_sidebar" plays Apply.
 set -e
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=$(realpath -m "$1"); size=${2:-1000x760}
@@ -8,15 +10,28 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 "$root/tools/build.sh" "$tmp/package"
 # open the popup by itself, run the SHOT_JS steps, then grab the popup window and quit
-OUT="$out" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
+OUT="$out" SHOT_PAGE="${SHOT_PAGE:-}" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
 import os, sys; p = sys.argv[1]; s = open(p).read(); i = s.rfind('}')
-t = "    Timer { running: true; interval: 1500; onTriggered: kickoff.expanded = true }\n"
+t = "    property var shotPage: null\n"
+page = os.environ["SHOT_PAGE"]
+if page:
+    t += """    Timer { running: true; interval: 1000; onTriggered: {
+        const win = Qt.createQmlObject('import QtQuick; Window { width: 760; height: 560; visible: true }', kickoff)
+        const page = Qt.createComponent("%s").createObject(win.contentItem, {width: 760, height: 560})
+        for (const key of Plasmoid.configuration.keys()) {
+            if ("cfg_" + key in page) page["cfg_" + key] = Plasmoid.configuration[key]
+        }
+        kickoff.shotPage = page
+    } }
+""" % page
+else:
+    t += "    Timer { running: true; interval: 1500; onTriggered: kickoff.expanded = true }\n"
 for n, key in enumerate(["SHOT_JS", "SHOT_JS2", "SHOT_JS3"]):  # each runs after the previous one settled
     if os.environ[key]:
         t += "    Timer { running: true; interval: %d; onTriggered: { %s } }\n" % (3000 + 1500 * n, os.environ[key])
 t += """    Timer { running: true; interval: 8000; onTriggered: {
-        let item = kickoff.fullRepresentationItem // up to the popup's background, below the window's root item
-        while (item.parent && item.parent.parent) item = item.parent
+        let item = kickoff.shotPage || kickoff.fullRepresentationItem // up to the popup's background, below the window's root item
+        while (!kickoff.shotPage && item.parent && item.parent.parent) item = item.parent
         // the popup frame is drawn outside QML, so put the theme's background colour behind the content
         Qt.createQmlObject('import QtQuick; import org.kde.kirigami as K; Rectangle { anchors.fill: parent; z: -100; color: K.Theme.backgroundColor }', item)
         item.grabToImage(r => { console.log("SHOT saved", r.saveToFile(%s)); Qt.quit() })
@@ -29,7 +44,7 @@ EOP
 env=$(tr '\0' '\n' < "/proc/$(pgrep -u "$(id -u)" -x plasmashell | head -1)/environ" 2>/dev/null \
     | grep -E '^(XDG_(MENU_PREFIX|CURRENT_DESKTOP|CONFIG_DIRS|DATA_DIRS)|KDE_FULL_SESSION|KDE_SESSION_VERSION|LANG|LANGUAGE)=' || true)
 rm -f "$out"
-env $env QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$tmp/package" -f horizontal -l bottomedge -s "$size" \
+env $env QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$tmp/package" -f horizontal -l bottomedge -s "$size" \
     </dev/null >"$tmp/pv.log" 2>&1 || true
 grep -E "package\/contents|ReferenceError|TypeError: .*kickoff|qml: SHOT" "$tmp/pv.log" | grep -v desktopcontainment || true
 [ -s "$out" ] && echo "shot: $out"
