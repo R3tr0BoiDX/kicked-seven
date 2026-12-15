@@ -90,9 +90,21 @@ msgstr "Taille des icônes :"
 
 #. machine-drafted
 #, kde-format
-msgctxt "@item:inlistbox icon size in pixels"
-msgid "%1 px"
-msgstr "%1 px"
+msgctxt "@item:inlistbox icon size"
+msgid "Small"
+msgstr "Petite"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox icon size"
+msgid "Medium"
+msgstr "Moyenne"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox icon size"
+msgid "Large"
+msgstr "Grande"
 
 #. machine-drafted
 #, kde-format

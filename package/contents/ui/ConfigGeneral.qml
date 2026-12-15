@@ -251,7 +251,7 @@ KCM.SimpleKCM {
         QQC2.ComboBox {
             Kirigami.FormData.label: i18nc("@label:listbox", "Icon size:")
             readonly property var sizes: [24, 32, 48]
-            model: sizes.map(size => i18nc("@item:inlistbox icon size in pixels", "%1 px", size))
+            model: [i18nc("@item:inlistbox icon size", "Small"), i18nc("@item:inlistbox icon size", "Medium"), i18nc("@item:inlistbox icon size", "Large")]
             currentIndex: Math.max(0, sizes.indexOf(root.cfg_favoritesIconSize))
             onActivated: index => root.cfg_favoritesIconSize = sizes[index]
         }

@@ -90,9 +90,21 @@ msgstr "Размер значков:"
 
 #. machine-drafted
 #, kde-format
-msgctxt "@item:inlistbox icon size in pixels"
-msgid "%1 px"
-msgstr "%1 пикс."
+msgctxt "@item:inlistbox icon size"
+msgid "Small"
+msgstr "Маленький"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox icon size"
+msgid "Medium"
+msgstr "Средний"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@item:inlistbox icon size"
+msgid "Large"
+msgstr "Большой"
 
 #. machine-drafted
 #, kde-format

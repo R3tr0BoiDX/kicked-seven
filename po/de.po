@@ -75,9 +75,19 @@ msgid "Icon size:"
 msgstr "Symbolgröße:"
 
 #, kde-format
-msgctxt "@item:inlistbox icon size in pixels"
-msgid "%1 px"
-msgstr "%1 px"
+msgctxt "@item:inlistbox icon size"
+msgid "Small"
+msgstr "Klein"
+
+#, kde-format
+msgctxt "@item:inlistbox icon size"
+msgid "Medium"
+msgstr "Mittel"
+
+#, kde-format
+msgctxt "@item:inlistbox icon size"
+msgid "Large"
+msgstr "Groß"
 
 #, kde-format
 msgctxt "@option:check power action"
