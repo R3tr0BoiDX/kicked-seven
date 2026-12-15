@@ -146,7 +146,7 @@ KCM.SimpleKCM {
         Choice {
             Kirigami.FormData.label: i18nc("@label", "Show as:")
             compact: root.cfg_compactMode
-            enabled: false // MS3 step 6; then: !root.tree
+            enabled: !root.tree
             value: root.cfg_applicationsGrid
             options: [
                 {text: i18nc("@option:radio show as", "List"), value: false, columns: root.pair("list", "cats", root.cfg_categoriesLeft)},

@@ -29,6 +29,7 @@ KickoffGridView {
         }
     }
 
+    cellSize: kickoff.applicationsCellSize // only All Programs uses it
     view.height: view.cellHeight * Math.ceil(count / view.columns)
     view.implicitHeight: view.contentHeight
     blockTargetWheel: false
@@ -50,6 +51,7 @@ KickoffGridView {
     delegate: KickoffGridDelegate {
         id: itemDelegate
         width: view.cellWidth
+        compact: kickoff.applicationsCompact
         Accessible.role: Accessible.Cell
 
         Connections {

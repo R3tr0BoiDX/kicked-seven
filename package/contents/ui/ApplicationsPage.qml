@@ -94,8 +94,18 @@ BasePage {
             }
         }
         focus: true
-        // Kicked Seven: always a list; row 0 is "All Applications" (no favourites row)
-        initialItem: applicationsListViewComponent
+        // Kicked Seven: row 0 is "All Applications" (no favourites row); a grid of letter sections there, a plain grid elsewhere
+        initialItem: preferredAllAppsViewComponent
+        function showRow(row: int): void {
+            appsModelRow = row;
+            if (depth > 1) {
+                pop(); // leave the A-Z section view
+            }
+            const name = row === 0 ? preferredAllAppsViewObjectName : preferredAppsViewObjectName;
+            if (currentItem.objectName !== name) {
+                replace(row === 0 ? preferredAllAppsViewComponent : preferredAppsViewComponent, {}, T.StackView.Immediate);
+            }
+        }
 
         function showSectionView(sectionName: string, parentView: KickoffListView): void {
             stackView.push(applicationsSectionViewComponent, {
@@ -165,6 +175,12 @@ BasePage {
                 id: applicationsGridView
                 objectName: "applicationsGridView"
                 model: stackView.appsModel
+                cellSize: kickoff.applicationsCellSize
+                delegate: KickoffGridDelegate {
+                    width: GridView.view.cellWidth
+                    compact: kickoff.applicationsCompact
+                    Accessible.role: Accessible.Cell
+                }
             }
         }
 
@@ -186,10 +202,7 @@ BasePage {
         Connections {
             target: root.sideBarItem
             function onCurrentIndexChanged() {
-                stackView.appsModelRow = root.sideBarItem.currentIndex
-                if (stackView.depth > 1) {
-                    stackView.pop() // leave the A-Z section view
-                }
+                stackView.showRow(root.sideBarItem.currentIndex)
             }
         }
         Connections {
