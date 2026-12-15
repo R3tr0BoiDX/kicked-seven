@@ -213,6 +213,19 @@ EmptyPage {
         }
     }
 
+    // Kicked Seven: "Reset menu size" on the Layout page; Plasma saves the popup's size when it hides
+    Connections {
+        target: kickoff
+        function onExpandedChanged() {
+            const window = root.Window.window;
+            if (kickoff.expanded && Plasmoid.configuration.resetSize && window) {
+                window.width = window.minimumWidth;
+                window.height = window.minimumHeight;
+                Plasmoid.configuration.resetSize = false;
+            }
+        }
+    }
+
     // Kicked Seven: Escape clears the search, then leaves All Programs, then closes
     Keys.onEscapePressed: event => {
         if (kickoff.searchField && kickoff.searchField.text.length > 0) {

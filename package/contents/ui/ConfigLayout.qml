@@ -200,7 +200,6 @@ KCM.SimpleKCM {
             spacing: Kirigami.Units.smallSpacing
             QQC2.Button {
                 id: resetButton
-                enabled: false // MS3 step 9
                 icon.name: "view-restore"
                 text: i18nc("@action:button", "Reset menu size")
                 // takes effect at once, like the pin button: the menu shrinks the next time it opens
