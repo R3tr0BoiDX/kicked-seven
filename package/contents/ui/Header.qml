@@ -109,11 +109,7 @@ PlasmaExtras.PlasmoidHeading {
                         }
                     }
                     Keys.onDownPressed: event => {
-                        if (kickoff.sideBar) {
-                            kickoff.sideBar.forceActiveFocus(Qt.TabFocusReason)
-                        } else {
-                            kickoff.contentArea.forceActiveFocus(Qt.TabFocusReason)
-                        }
+                        kickoff.lastCentralPane.forceActiveFocus(Qt.TabFocusReason) // the rightmost pane
                     }
 
                     onClicked: KCM.KCMLauncher.openSystemSettings("kcm_users")

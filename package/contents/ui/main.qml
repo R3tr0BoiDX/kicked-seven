@@ -127,13 +127,13 @@ PlasmoidItem {
     // Set in FullRepresentation.qml, ApplicationPage.qml, PlacesPage.qml
     property Item sideBar: null // is null when searching
     property Item contentArea: null // is searchView when searching
+    property BasePage page: null // Kicked Seven: the page shown, null when searching
 
     // Set in NormalPage.qml
     property Item footer: null
 
-    // True when central pane (and header) LayoutMirroring diverges from global
-    // LayoutMirroring, in order to achieve the desired sidebar position
-    // Kicked Seven: the sidebar always sits on the right
+    // True when the header's LayoutMirroring diverges from global LayoutMirroring.
+    // Kicked Seven: the header never moves; the pages have their own paneSwap
     readonly property bool paneSwap: true
     // Kicked Seven: true while "All Programs" is shown instead of favourites + sidebar
     property bool allPrograms: false
@@ -147,8 +147,10 @@ PlasmoidItem {
     // References to items according to their focus chain order
     readonly property Item firstHeaderItem: header ? (paneSwap ? header.pinButton : header.avatar) : null
     readonly property Item lastHeaderItem: header ? (paneSwap ? header.avatar : header.pinButton) : null
-    readonly property Item firstCentralPane: paneSwap ? contentArea : sideBar
-    readonly property Item lastCentralPane: paneSwap ? sideBar : contentArea
+    readonly property Item firstCentralPane: page ? page.panes[0].item : contentArea
+    readonly property Item lastCentralPane: page ? page.panes[page.panes.length - 1].item : contentArea
+    // the pane above the power buttons: outermost on the sidebar's side
+    readonly property Item outerPane: page ? (page.paneSwap ? lastCentralPane : firstCentralPane) : contentArea
 
     readonly property Item dragSource: Item {
         id: dragSource // BUG 449426

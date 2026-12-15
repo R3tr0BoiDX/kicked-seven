@@ -81,7 +81,6 @@ KCM.SimpleKCM {
         Choice {
             Kirigami.FormData.label: i18nc("@label", "Sidebar side:")
             compact: root.cfg_favoritesCompact
-            enabled: false // MS3 step 3
             value: root.cfg_sidebarLeft
             options: [
                 {text: i18nc("@option:radio sidebar position", "Left"), value: true, columns: root.pair(root.favKind, "side", true)},

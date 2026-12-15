@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import org.kde.plasma.components as PC3
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 
 // "All Programs" / "Back" on the left, Kickoff's session action buttons on the right.
 PlasmaExtras.PlasmoidHeading {
@@ -29,14 +30,18 @@ PlasmaExtras.PlasmoidHeading {
     bottomInset: 0
     position: PC3.ToolBar.Footer
 
+    // mirrors with the home sidebar: All Programs under the favourites, the power buttons under the sidebar
     contentItem: RowLayout {
         spacing: kickoff.backgroundMetrics.spacing
+        LayoutMirroring.enabled: Plasmoid.configuration.sidebarLeft
 
         PC3.ToolButton {
             id: allProgramsButton
             text: kickoff.allPrograms ? i18n("Back") : i18n("All Programs")
             icon.name: kickoff.allPrograms ? "go-previous" : "go-next"
             onClicked: kickoff.allPrograms = !kickoff.allPrograms
+            Keys.onUpPressed: event => kickoff.contentArea.forceActiveFocus(Qt.BacktabFocusReason)
+            Keys.onBacktabPressed: event => kickoff.lastCentralPane.forceActiveFocus(Qt.BacktabFocusReason)
         }
 
         Item { Layout.fillWidth: true }
@@ -44,10 +49,11 @@ PlasmaExtras.PlasmoidHeading {
         // Kickoff's own action buttons; by default Lock and Shut Down, the rest in its overflow menu
         LeaveButtons {
             id: powerRow
+            Layout.fillWidth: false // its own spacer would push the buttons away from the sidebar side
             visible: !kickoff.allPrograms
             maximumWidth: root.availableWidth - allProgramsButton.width - parent.spacing
             Keys.onUpPressed: event => {
-                kickoff.lastCentralPane.forceActiveFocus(Qt.BacktabFocusReason);
+                kickoff.outerPane.forceActiveFocus(Qt.BacktabFocusReason);
             }
         }
     }

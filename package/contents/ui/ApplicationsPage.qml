@@ -208,6 +208,13 @@ BasePage {
     // NormalPage is Activated again.
     Binding {
         target: kickoff
+        property: "page"
+        value: root
+        when: root.T.StackView.status === T.StackView.Active && root.visible
+        restoreMode: Binding.RestoreBinding
+    }
+    Binding {
+        target: kickoff
         property: "sideBar"
         value: root.sideBarItem
         when: root.T.StackView.status === T.StackView.Active && root.visible

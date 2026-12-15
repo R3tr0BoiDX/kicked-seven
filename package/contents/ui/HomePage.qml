@@ -6,11 +6,13 @@
 
 import QtQuick
 import QtQuick.Templates as T
+import org.kde.plasma.plasmoid
 
 // Kicked Seven: favourites on the left, places/shortcuts sidebar on the right.
 BasePage {
     id: root
     rightOpensAllPrograms: true
+    paneSwap: !Plasmoid.configuration.sidebarLeft
 
     // back from All Programs: focus the favourites
     T.StackView.onActivated: if (root.contentAreaItem) root.contentAreaItem.forceActiveFocus()
@@ -30,6 +32,13 @@ BasePage {
         }
     }
 
+    Binding {
+        target: kickoff
+        property: "page"
+        value: root
+        when: root.T.StackView.status === T.StackView.Active && root.visible
+        restoreMode: Binding.RestoreBinding
+    }
     Binding {
         target: kickoff
         property: "sideBar"
