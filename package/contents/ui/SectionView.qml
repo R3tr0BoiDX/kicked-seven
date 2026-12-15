@@ -65,7 +65,7 @@ KickoffGridView {
         }
 
         onClicked: {
-            const isGridView = Plasmoid.configuration.applicationsDisplay === 0
+            const isGridView = Plasmoid.configuration.applicationsGrid
             const destinationIndex = isGridView ? index : firstIndex
             root.hideSectionViewRequested(destinationIndex)
         }

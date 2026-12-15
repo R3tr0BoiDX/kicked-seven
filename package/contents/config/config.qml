@@ -15,6 +15,11 @@ PlasmaConfig.ConfigModel {
         source: "ConfigGeneral.qml"
     }
     PlasmaConfig.ConfigCategory {
+        name: i18nc("@title:group for configuration dialog page", "Layout") // qmllint disable unqualified
+        icon: "view-split-left-right"
+        source: "ConfigLayout.qml"
+    }
+    PlasmaConfig.ConfigCategory {
         name: i18nc("@title:group for configuration dialog page", "Sidebar") // qmllint disable unqualified
         icon: "sidebar-expand-right"
         source: "ConfigSidebar.qml"

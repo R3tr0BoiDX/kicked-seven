@@ -22,10 +22,10 @@ import org.kde.plasma.plasmoid
 AbstractKickoffItemDelegate {
     id: root
 
-    // Kicked Seven: favourites have their own style and icon size; compact mode is for All Programs and search
+    // Kicked Seven: favourites, All Programs and search each have their own compact setting, off in Touch Mode
     property bool favorite: false
-    property bool compact: favorite ? Plasmoid.configuration.favoritesStyle === 2
-        : Kirigami.Settings.tabletMode ? false : Plasmoid.configuration.compactMode
+    property bool compact: !Kirigami.Settings.tabletMode && (favorite ? Plasmoid.configuration.favoritesCompact
+        : isSearchResult ? Plasmoid.configuration.searchCompact : Plasmoid.configuration.compactMode)
 
     leftPadding: KickoffSingleton.listItemMetrics.margins.left
         + (mirrored ? KickoffSingleton.fontMetrics.descent : 0)
@@ -35,8 +35,7 @@ AbstractKickoffItemDelegate {
     topPadding: compact && !isCategoryListItem ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing
     bottomPadding: compact && !isCategoryListItem ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing
 
-    readonly property int iconSize: favorite ? Plasmoid.configuration.favoritesIconSize
-        : compact || root.isCategoryListItem ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.medium
+    readonly property int iconSize: compact || root.isCategoryListItem ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.medium
     icon.width: iconSize
     icon.height: iconSize
 
@@ -97,7 +96,7 @@ AbstractKickoffItemDelegate {
                     Layout.fillWidth: true
                     visible: {
                         if (root.favorite) {
-                            return Plasmoid.configuration.favoritesStyle !== 1 && text.length > 0 && text !== label.text
+                            return Plasmoid.configuration.favoritesDescriptions && text.length > 0 && text !== label.text
                         }
                         let isApplicationSearchResult = root.model?.group === "Applications" || root.model?.group === "System Settings"
                         let isSearchResultWithDescription = root.isSearchResult && (Plasmoid.configuration?.appNameFormat > 1 || !isApplicationSearchResult)

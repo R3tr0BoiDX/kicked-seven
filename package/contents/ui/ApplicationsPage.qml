@@ -75,13 +75,13 @@ BasePage {
             }
         }
 
-        readonly property string preferredFavoritesViewObjectName: Plasmoid.configuration.favoritesDisplay === 0 ? "favoritesGridView" : "favoritesListView"
-        readonly property Component preferredFavoritesViewComponent: Plasmoid.configuration.favoritesDisplay === 0 ? favoritesGridViewComponent : favoritesListViewComponent
-        readonly property string preferredAllAppsViewObjectName: Plasmoid.configuration.applicationsDisplay === 0 ? "listOfGridsView" : "applicationsListView"
-        readonly property Component preferredAllAppsViewComponent: Plasmoid.configuration.applicationsDisplay === 0 ? listOfGridsViewComponent : applicationsListViewComponent
+        readonly property string preferredFavoritesViewObjectName: Plasmoid.configuration.favoritesGrid ? "favoritesGridView" : "favoritesListView"
+        readonly property Component preferredFavoritesViewComponent: Plasmoid.configuration.favoritesGrid ? favoritesGridViewComponent : favoritesListViewComponent
+        readonly property string preferredAllAppsViewObjectName: Plasmoid.configuration.applicationsGrid ? "listOfGridsView" : "applicationsListView"
+        readonly property Component preferredAllAppsViewComponent: Plasmoid.configuration.applicationsGrid ? listOfGridsViewComponent : applicationsListViewComponent
 
-        readonly property string preferredAppsViewObjectName: Plasmoid.configuration.applicationsDisplay === 0 ? "applicationsGridView" : "applicationsListView"
-        readonly property Component preferredAppsViewComponent: Plasmoid.configuration.applicationsDisplay === 0 ? applicationsGridViewComponent : applicationsListViewComponent
+        readonly property string preferredAppsViewObjectName: Plasmoid.configuration.applicationsGrid ? "applicationsGridView" : "applicationsListView"
+        readonly property Component preferredAppsViewComponent: Plasmoid.configuration.applicationsGrid ? applicationsGridViewComponent : applicationsListViewComponent
         // NOTE: The 0 index modelForRow isn't supposed to be used. That's just how it works.
         // But to trigger model data update, set initial value to 0
         property int appsModelRow: 0

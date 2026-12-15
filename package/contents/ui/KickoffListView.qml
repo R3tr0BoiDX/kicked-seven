@@ -104,7 +104,7 @@ EmptyPage {
             // use grid cells to determine size
             let h = KickoffSingleton.gridCellSize * kickoff.minimumGridRowCount
             // If no grids are used, use the number of items that would fit in the grid height
-            if (Plasmoid.configuration.favoritesDisplay !== 0 && Plasmoid.configuration.applicationsDisplay !== 0) {
+            if (!Plasmoid.configuration.favoritesGrid && !Plasmoid.configuration.applicationsGrid) {
                 h = Math.floor(h / kickoff.listDelegateHeight) * kickoff.listDelegateHeight
             }
             return h + topMargin + bottomMargin

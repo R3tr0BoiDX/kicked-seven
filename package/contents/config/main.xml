@@ -85,13 +85,61 @@
             <label>Kicked Seven: how long (ms) the mouse has to rest on a category before it opens</label>
             <default>300</default>
         </entry>
-        <entry name="favoritesStyle" type="Int">
-            <label>Kicked Seven: favorites style: 0 = name and description, 1 = name only, 2 = compact</label>
+        <entry name="sidebarLeft" type="Bool">
+            <label>Kicked Seven: whether the home sidebar (and the power buttons under it) sits on the left</label>
+            <default>false</default>
+        </entry>
+        <entry name="categoriesLeft" type="Bool">
+            <label>Kicked Seven: whether the All Programs categories sit left of the applications</label>
+            <default>false</default>
+        </entry>
+        <entry name="favoritesGrid" type="Bool">
+            <label>Kicked Seven: show favorites in a grid instead of a list</label>
+            <default>false</default>
+        </entry>
+        <entry name="favoritesCompact" type="Bool">
+            <label>Kicked Seven: smaller favorites icons</label>
+            <default>false</default>
+        </entry>
+        <entry name="favoritesDescriptions" type="Bool">
+            <label>Kicked Seven: show the favorites' descriptions</label>
+            <default>true</default>
+        </entry>
+        <entry name="applicationsGrid" type="Bool">
+            <label>Kicked Seven: show All Programs applications in a grid instead of a list</label>
+            <default>false</default>
+        </entry>
+        <entry name="searchCompact" type="Bool">
+            <label>Kicked Seven: smaller search result icons</label>
+            <default>false</default>
+        </entry>
+        <entry name="allProgramsStyle" type="Int">
+            <label>Kicked Seven: All Programs style: 0 = replace the home view, 1 = three columns, 2 = tree</label>
             <default>0</default>
         </entry>
-        <entry name="favoritesIconSize" type="Int">
-            <label>Kicked Seven: favorites icon size in pixels</label>
-            <default>32</default>
+        <entry name="recentApps" type="Bool">
+            <label>Kicked Seven: show a recent (or frequent) applications category</label>
+            <default>false</default>
+        </entry>
+        <entry name="recentFiles" type="Bool">
+            <label>Kicked Seven: show a recent (or frequent) files category</label>
+            <default>false</default>
+        </entry>
+        <entry name="recentOrdering" type="Int">
+            <label>Kicked Seven: order of the recent categories: 0 = recently used, 1 = often used</label>
+            <default>0</default>
+        </entry>
+        <entry name="webSearchEntry" type="Bool">
+            <label>Kicked Seven: offer a web search as the last search result</label>
+            <default>false</default>
+        </entry>
+        <entry name="avatarSwap" type="Bool">
+            <label>Kicked Seven: show the hovered sidebar entry's icon in place of the avatar</label>
+            <default>false</default>
+        </entry>
+        <entry name="resetSize" type="Bool">
+            <label>Kicked Seven: shrink the menu to its minimum size the next time it opens</label>
+            <default>false</default>
         </entry>
         <entry name="highlightNewlyInstalledApps" type="Bool">
             <label>Whether to highlight newly installed applications</label>

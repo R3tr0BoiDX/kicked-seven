@@ -29,17 +29,12 @@ KCM.SimpleKCM {
     property string cfg_menuLabel: menuLabel.text
     property string cfg_icon: Plasmoid.configuration.icon
     property alias cfg_appNameFormat: appNameFormat.currentIndex
-    property bool cfg_paneSwap: Plasmoid.configuration.paneSwap
-    property int cfg_favoritesDisplay: Plasmoid.configuration.favoritesDisplay
-    property int cfg_applicationsDisplay: Plasmoid.configuration.applicationsDisplay
     property alias cfg_alphaSort: alphaSort.checked
-    property alias cfg_compactMode: compactModeCheckbox.checked
     property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledAppsCheckbox.checked
     property alias cfg_switchCategoryOnHover: switchCategoryOnHoverCheckbox.checked
     property alias cfg_hoverDelayEnabled: hoverDelayEnabled.checked
     property alias cfg_hoverDelay: hoverDelay.value
-    property alias cfg_favoritesStyle: favoritesStyle.currentIndex
-    property int cfg_favoritesIconSize: Plasmoid.configuration.favoritesIconSize
+    property alias cfg_avatarSwap: avatarSwap.checked
 
     Kirigami.FormLayout {
         QQC2.Button {
@@ -160,57 +155,6 @@ KCM.SimpleKCM {
             model: [i18nc("@item:inlistbox", "Name only"), i18nc("@item:inlistbox", "Description only"), i18nc("@item:inlistbox", "Name (Description)"), i18nc("@item:inlistbox", "Description (Name)")] // qmllint disable unqualified
         }
 
-        QQC2.Button {
-            enabled: KConfig.KAuthorized.authorizeControlModule("kcm_plasmasearch")
-            icon.name: "settings-configure"
-            text: i18nc("@action:button opens plasmasearch kcm", "Configure Search Plugins…") // qmllint disable unqualified
-            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_plasmasearch")
-        }
-
-        Kirigami.Separator {
-            Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: i18nc("@title:group", "Favorites")
-        }
-
-        QQC2.ComboBox {
-            id: favoritesStyle
-            Kirigami.FormData.label: i18nc("@label:listbox", "Style:")
-            model: [i18nc("@item:inlistbox favorites style", "Name and description"),
-                i18nc("@item:inlistbox favorites style", "Name only"),
-                i18nc("@item:inlistbox favorites style", "Compact")]
-        }
-
-        QQC2.ComboBox {
-            Kirigami.FormData.label: i18nc("@label:listbox", "Icon size:")
-            readonly property var sizes: [24, 32, 48]
-            model: [i18nc("@item:inlistbox icon size", "Small"), i18nc("@item:inlistbox icon size", "Medium"), i18nc("@item:inlistbox icon size", "Large")]
-            currentIndex: Math.max(0, sizes.indexOf(root.cfg_favoritesIconSize))
-            onActivated: index => root.cfg_favoritesIconSize = sizes[index]
-        }
-
-        QQC2.RadioButton {
-            id: showFavoritesInGrid
-            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Show favorites:") // qmllint disable unqualified
-            text: i18nc("@option:radio Part of a sentence: 'Show favorites in a grid'", "In a grid") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: favoritesDisplayGroup
-            property int index: 0
-            checked: Plasmoid.configuration.favoritesDisplay === index
-        }
-
-        QQC2.RadioButton {
-            id: showFavoritesInList
-            text: i18nc("@option:radio Part of a sentence: 'Show favorites in a list'", "In a list") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: favoritesDisplayGroup
-            property int index: 1
-            checked: Plasmoid.configuration.favoritesDisplay === index
-        }
-
-
-        Kirigami.Separator {
-            Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: i18n("All Programs")
-        }
-
         RowLayout {
             spacing: Kirigami.Units.smallSpacing
             QQC2.CheckBox {
@@ -221,26 +165,6 @@ KCM.SimpleKCM {
             Kirigami.ContextualHelpButton {
                 toolTipText: i18nc("@info:whatsthis", "This doesn't affect how applications are sorted in either search results or the favorites page.") // qmllint disable unqualified
             }
-        }
-
-        RowLayout {
-            spacing: Kirigami.Units.smallSpacing
-            QQC2.CheckBox {
-                id: compactModeCheckbox
-                text: i18nc("@option:check", "Use compact list item style") // qmllint disable unqualified
-                checked: Kirigami.Settings.tabletMode ? true : Plasmoid.configuration.compactMode
-                enabled: !Kirigami.Settings.tabletMode
-            }
-            Kirigami.ContextualHelpButton {
-                toolTipText: i18nc("@info:whatsthis", "Also applies to search results. Favorites have their own style.")
-            }
-        }
-        QQC2.Label {
-            visible: Kirigami.Settings.tabletMode
-            text: i18nc("@info:usagetip under a checkbox when Touch Mode is on", "Automatically disabled when in Touch Mode") // qmllint disable unqualified
-            Layout.fillWidth: true
-            wrapMode: Text.Wrap
-            font: Kirigami.Theme.smallFont
         }
 
         QQC2.CheckBox {
@@ -274,65 +198,17 @@ KCM.SimpleKCM {
             }
         }
 
-        QQC2.RadioButton {
-            id: showAppsInGrid
-            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Show other applications:") // qmllint disable unqualified
-            text: i18nc("@option:radio Part of a sentence: 'Show other applications in a grid'", "In a grid") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: applicationsDisplayGroup
-            property int index: 0
-            checked: Plasmoid.configuration.applicationsDisplay === index
+        QQC2.CheckBox {
+            id: avatarSwap
+            enabled: false // MS3 step 12
+            text: i18nc("@option:check", "Show the hovered sidebar entry's icon in place of the avatar")
         }
 
-        QQC2.RadioButton {
-            id: showAppsInList
-            text: i18nc("@option:radio Part of a sentence: 'Show other applications in a list'", "In a list") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: applicationsDisplayGroup
-            property int index: 1
-            checked: Plasmoid.configuration.applicationsDisplay === index
-        }
-
-        QQC2.RadioButton {
-            id: paneSwapOff
-            Kirigami.FormData.label: i18nc("@label:group prefix for radio button group", "Sidebar position:") // qmllint disable unqualified
-            text: mirrored ? i18nc("@option:radio sidebar position", "Right") : i18nc("option:radio sidebar position", "Left") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: paneSwapGroup
-            property int index: 0
-            checked: !Plasmoid.configuration.paneSwap
-        }
-
-        QQC2.RadioButton {
-            id: paneSwapOn
-            text: mirrored ? i18nc("@option:radio sidebar position", "Left") : i18nc("@option:radio sidebar position", "Right") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: paneSwapGroup
-            property int index: 1
-            checked: Plasmoid.configuration.paneSwap
-        }
-    }
-
-    QQC2.ButtonGroup {
-        id: paneSwapGroup
-        onCheckedButtonChanged: {
-            if (checkedButton) {
-                root.cfg_paneSwap = checkedButton.index === 1
-            }
-        }
-    }
-
-    QQC2.ButtonGroup {
-        id: favoritesDisplayGroup
-        onCheckedButtonChanged: {
-            if (checkedButton) {
-                root.cfg_favoritesDisplay = checkedButton.index
-            }
-        }
-    }
-
-    QQC2.ButtonGroup {
-        id: applicationsDisplayGroup
-        onCheckedButtonChanged: {
-            if (checkedButton) {
-                root.cfg_applicationsDisplay = checkedButton.index
-            }
+        QQC2.Button {
+            enabled: KConfig.KAuthorized.authorizeControlModule("kcm_plasmasearch")
+            icon.name: "settings-configure"
+            text: i18nc("@action:button opens plasmasearch kcm", "Configure Search Plugins…") // qmllint disable unqualified
+            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_plasmasearch")
         }
     }
 }
