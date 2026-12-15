@@ -81,7 +81,8 @@ QtObject {
 
     function activate(entry: var): void {
         if (entry.run) {
-            runner.connectSource("setsid -f sh -c " + quote(entry.run));
+            // detached, and not on the engine's pipes: it closes them at once, and a later write would kill the app
+            runner.connectSource("setsid -f sh -c " + quote(entry.run) + " </dev/null >/dev/null 2>&1");
         } else if (entry.open) {
             Qt.openUrlExternally(resolve(entry.open));
         }

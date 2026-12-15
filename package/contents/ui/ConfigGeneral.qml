@@ -221,7 +221,7 @@ KCM.SimpleKCM {
                 valueFromText: (text, locale) => parseInt(text) || 0
             }
             Kirigami.ContextualHelpButton {
-                toolTipText: i18nc("@info:whatsthis", "How long the categories ignore the mouse while it moves diagonally towards the program list.")
+                toolTipText: i18nc("@info:whatsthis", "How long the mouse has to rest on a category before it opens.")
             }
         }
 

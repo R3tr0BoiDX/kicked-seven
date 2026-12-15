@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kicked-seven\n"
 "Report-Msgid-Bugs-To: https://github.com/r3tr0boidx/kicked-seven/issues\n"
-"POT-Creation-Date: 2026-12-15 12:42+0100\n"
+"POT-Creation-Date: 2026-12-15 13:10+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -231,9 +231,7 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:224
 #, kde-format
 msgctxt "@info:whatsthis"
-msgid ""
-"How long the categories ignore the mouse while it moves diagonally towards "
-"the program list."
+msgid "How long the mouse has to rest on a category before it opens."
 msgstr ""
 
 #: contents/ui/ConfigGeneral.qml:231

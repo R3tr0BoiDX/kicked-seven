@@ -70,8 +70,9 @@ Deviations, as built:
 - **Panels**: your three bottom panels still run the old `io.github.local.kickedseven` package, which stays installed until they move over. The new ID is installed next to it. Your sidebar, converted to the flat format (`app` entries became `run`), still has to go into those instances' `sidebar` key.
 - **Defaults**: the built-in sidebar is already generic: Home, Documents, Pictures, Music, Downloads | Computer, Network | System Settings, Printers, Default Applications. That covers MS4's first item. The presets add Desktop, Videos, Recent Files, Trash, Discover, Terminal, System Monitor, Help and Run Command.
 - **powerButtons** keeps the menu order too: plain ids are buttons, ids starting with `-` go to the menu (`lock-screen,shutdown,-reboot,…`). Missing ids go to the menu in the default order.
-- **Hover delay** is the category TriangleMouseFilter's timeout (300 ms, the only delay that existed). It only applies while the mouse moves diagonally towards the apps. Straight moves along the categories still switch at once.
+- **Hover delay** is how long the mouse has to rest on a category before it opens (default 0 ms, the instant switching from before). The TriangleMouseFilter keeps its built-in 300 ms for diagonal moves.
 - **Translations**: each `po/<lang>.po` holds only the strings Kickoff's catalog doesn't cover. Plasma finds a widget's own catalog only when the widget is installed, so `shot.sh` installs a throwaway `….shot` copy for each run.
+- `run` entries start detached, with input and output on /dev/null. They used to inherit the executable engine's pipes, which get closed right away, so an app that printed anything (System Settings, for one) died a few seconds after starting.
 - `tools/check.js` checks the powerButtons parsing (`node tools/check.js`).
 
 ## MS3: alternative layouts and extra settings

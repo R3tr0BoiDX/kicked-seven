@@ -40,7 +40,6 @@ FocusScope {
     TriangleMouseFilter {
         id: sideBarFilter
         active: Plasmoid.configuration.switchCategoryOnHover
-        filterTimeOut: Plasmoid.configuration.hoverDelay
         anchors {
             top: parent.top
             left: parent.left

@@ -78,8 +78,8 @@
             <default></default>
         </entry>
         <entry name="hoverDelay" type="Int">
-            <label>Kicked Seven: how long (ms) the categories ignore the mouse while it moves towards the program list</label>
-            <default>300</default>
+            <label>Kicked Seven: how long (ms) the mouse has to rest on a category before it opens</label>
+            <default>0</default>
         </entry>
         <entry name="favoritesStyle" type="Int">
             <label>Kicked Seven: favorites style: 0 = name and description, 1 = name only, 2 = compact</label>

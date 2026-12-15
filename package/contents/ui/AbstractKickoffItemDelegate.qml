@@ -62,6 +62,20 @@ T.ItemDelegate {
 
     down: mouseArea.pressed || dragHandler.active
 
+    // hovering selects the item (see mouseArea)
+    function selectOnHover(): void {
+        // forceActiveFocus() touches multiple items, so check for
+        // activeFocus first to be more efficient. Keep activeFocus
+        // stable if it's on the searchField to avoid unintentional
+        // activation with Space key presses.
+        if (!root.activeFocus && !kickoff.searchField?.activeFocus) {
+            root.forceActiveFocus(Qt.MouseFocusReason)
+        }
+        // No need to check currentIndex first because it's
+        // built into QQuickListView::setCurrentIndex() already
+        root.view.currentIndex = root.index
+    }
+
     function openActionMenu(x = undefined, y = undefined) {
         if (!hasActionList) { return; }
 
@@ -212,18 +226,21 @@ T.ItemDelegate {
                 || (root.isCategoryListItem && !Plasmoid.configuration.switchCategoryOnHover)) {
                 return
             }
-
-            // forceActiveFocus() touches multiple items, so check for
-            // activeFocus first to be more efficient. Keep activeFocus
-            // stable if it's on the searchField to avoid unintentional
-            // activation with Space key presses.
-            if (!root.activeFocus && !kickoff.searchField?.activeFocus) {
-                root.forceActiveFocus(Qt.MouseFocusReason)
+            // Kicked Seven: a category opens once the mouse rested on it for the hover delay
+            if (root.isCategoryListItem && Plasmoid.configuration.hoverDelay > 0) {
+                hoverDelayTimer.restart()
+            } else {
+                root.selectOnHover()
             }
-            // No need to check currentIndex first because it's
-            // built into QQuickListView::setCurrentIndex() already
-            root.view.currentIndex = root.index
         }
+        onExited: hoverDelayTimer.stop()
+
+        Timer {
+            id: hoverDelayTimer
+            interval: Plasmoid.configuration?.hoverDelay ?? 0
+            onTriggered: if (mouseArea.containsMouse) root.selectOnHover()
+        }
+
         onPressed: mouse => {
             // Select and focus on press to improve responsiveness and touch feedback
             root.view.currentIndex = root.index

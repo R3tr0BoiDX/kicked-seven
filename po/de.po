@@ -41,8 +41,8 @@ msgstr "%1 ms"
 
 #, kde-format
 msgctxt "@info:whatsthis"
-msgid "How long the categories ignore the mouse while it moves diagonally towards the program list."
-msgstr "Wie lange die Kategorien die Maus ignorieren, während sie sich schräg zur Programmliste bewegt."
+msgid "How long the mouse has to rest on a category before it opens."
+msgstr "Wie lange die Maus auf einer Kategorie ruhen muss, bevor sie sich öffnet."
 
 #, kde-format
 msgctxt "@title:group"
