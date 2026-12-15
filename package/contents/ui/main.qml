@@ -138,9 +138,7 @@ PlasmoidItem {
     // Kicked Seven: true while "All Programs" is shown instead of favourites + sidebar
     property bool allPrograms: false
     onExpandedChanged: {
-        if (kickoff.expanded) {
-            kickoff.sidebarConfig.reload()
-        } else {
+        if (!kickoff.expanded) {
             kickoff.allPrograms = false
         }
     }

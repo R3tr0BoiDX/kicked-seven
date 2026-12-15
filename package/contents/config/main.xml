@@ -69,6 +69,10 @@
             <label>Whether to allow switching category items on hover</label>
             <default>true</default>
         </entry>
+        <entry name="sidebar" type="String">
+            <label>Kicked Seven: the sidebar entries as a JSON list; empty means the built-in defaults</label>
+            <default></default>
+        </entry>
         <entry name="highlightNewlyInstalledApps" type="Bool">
             <label>Whether to highlight newly installed applications</label>
             <default>true</default>

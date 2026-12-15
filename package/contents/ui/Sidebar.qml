@@ -12,14 +12,11 @@ import org.kde.plasma.components as PC3
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 
-// Kicked Seven: the right sidebar. Entries come from SidebarConfig (sidebar.json).
+// Kicked Seven: the right sidebar. Entries come from SidebarConfig (the sidebar setting).
 ListView {
     id: root
 
-    property var entries: kickoff.sidebarConfig.groups
-
-    // groups flattened, with a separator entry between them
-    model: entries.reduce((all, group, i) => all.concat(i > 0 ? [{separator: true}] : [], group), [])
+    model: kickoff.sidebarConfig.entries
     clip: true
     boundsBehavior: Flickable.StopAtBounds
     topMargin: Kirigami.Units.smallSpacing
