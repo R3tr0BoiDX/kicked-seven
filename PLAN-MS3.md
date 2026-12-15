@@ -13,7 +13,7 @@ MS3 adds the alternative layouts and the extra settings that MS2 left out. As in
 ## Decisions
 
 1. **A new Layout page** sits between General and Sidebar. Each layout choice is a clickable card with a pictogram instead of a radio button.
-   - The pictograms are drawn in QML from Kirigami theme colours (`LayoutPictogram.qml`, no asset files), but only after you approve a proof of concept. If it looks bad, they become SVGs.
+   - The pictograms are drawn in QML from Kirigami theme colours (`LayoutPictogram.qml`, no asset files), but only after the user approve a proof of concept. If it looks bad, they become SVGs.
    - Sections: **Home** (sidebar side), **Favorites**, **All Programs**, **Search**, **Window**. The layout is drawn in artboard D.
    - General keeps the panel icon and label, the name format, sort, highlight new apps, hover switching and its delay, Configure Search Plugins, and the new avatar checkbox. The three options left broken in MS2 (Sidebar position, the two grid/list radios) leave General.
 2. **Own keys, not Kickoff's.** `paneSwap`, `favoritesDisplay` and `applicationsDisplay` get copied over when someone switches from Kickoff via Alternatives, and `favoritesDisplay` defaults to grid there. So MS3 reads new keys, the same way `powerButtons` replaced `systemFavorites`. The old keys stay dead until the MS5 cleanup. `compactMode` stays, since its meaning is unchanged (All Programs).
@@ -33,7 +33,7 @@ MS3 adds the alternative layouts and the extra settings that MS2 left out. As in
 8. **All Programs style** (default Replace). The interplay is drawn in artboard D.
    - **Replace** (today): the body becomes apps | categories, the power buttons hide, 30 grid units minimum.
    - **Three columns**: apps | categories | sidebar, with the power buttons in the footer. The sidebar stays outermost on the home sidebar's side, and the categories sit between. The minimum is 42 grid units on **both** pages: home gives the extra 12 to the favourites.
-   - **Tree** (Win7): only the left column changes, to the apps followed by the categories as folders that expand in place. The sidebar and power buttons stay. Category side and List/Grid are greyed out, and Compact still applies. Keys: ↑/↓ move, →/Enter on a folder expands it and steps in, ← collapses or jumps to the parent, Tab goes to the sidebar. Folders start collapsed.
+   - **Tree** (Win7): only the left column changes, to the apps followed by the categories as folders that expand in place. The sidebar and power buttons stay. Category side and List/Grid are greyed out, and Compact still applies. Keys: ↑/↓ move, →/Enter on a folder expands it and steps in, ← collapses or jumps to the parent, Tab goes to the sidebar. Folders start collapsed. Dont call it "Win7 style" in the UI. Just call it Tree.
 9. **Resizable window**: drag-resizable like Kickoff, using Plasma's own popup size memory. Today's size (or 42 grid units in Three columns) is the minimum. The sidebar and category columns keep their 12 grid units and the favourites/apps column takes the extra space, so grids gain columns. Home and All Programs share one size. "Reset menu size" on the Layout page goes back to the minimum.
 10. **Recent/Frequent categories** through RootModel's own `showRecentApps`/`showRecentDocs`/`recentOrdering`: "Show applications category" and "Show files category" (both off) plus [Recently used | Often used], placed right after All Applications. In Tree they show up as folders.
 11. **Web search entry** (off by default): a fixed last result, "Search the web for "…"", which opens the query through KDE's default web shortcut, or DuckDuckGo when none is set. Step 11 settles how (KUriFilter through `kioclient exec`, or the webshortcuts runner's own match).
@@ -66,6 +66,7 @@ Moving the search field into the header or to the bottom next to the panel (Win7
 ## MS5: release, repo polishing
 
 - Delete unused Kickoff files and dead config keys (`paneSwap`, `favoritesDisplay`, `applicationsDisplay`, `systemFavorites`, `primaryActions`, …), checking that nothing still loaded depends on them.
+- Delete the old installed version from MS1.
 - The README.md, with common flags and labels, a custom icon and other common gimmicks found on GitHub. Also note in the README that the repo is looking for people to proof-read the labels in other languages.
 - Version, tag, GitHub release with the `.plasmoid`. No KDE Store for now.
 - (The old MS4's first item, generic sidebar defaults, was already done in MS2.)
