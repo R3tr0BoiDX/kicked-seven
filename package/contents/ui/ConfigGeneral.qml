@@ -200,7 +200,6 @@ KCM.SimpleKCM {
 
         QQC2.CheckBox {
             id: avatarSwap
-            enabled: false // MS3 step 12
             text: i18nc("@option:check", "Show the hovered sidebar entry's icon in place of the avatar")
         }
 

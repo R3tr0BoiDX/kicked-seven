@@ -174,6 +174,7 @@ PlasmoidItem {
         }
     }
     readonly property SidebarConfig sidebarConfig: SidebarConfig {}
+    property string sidebarIcon // set by Sidebar.qml: the icon of the entry under the mouse or keyboard
     readonly property bool sideBarOnRight: (Application.layoutDirection == Qt.RightToLeft) != paneSwap
     // References to items according to their focus chain order
     readonly property Item firstHeaderItem: header ? (paneSwap ? header.pinButton : header.avatar) : null

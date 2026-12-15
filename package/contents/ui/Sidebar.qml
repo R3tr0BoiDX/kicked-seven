@@ -35,6 +35,16 @@ ListView {
         visible: root.activeFocus || root.hoveredEntry
     }
     property bool hoveredEntry: false
+
+    // Kicked Seven: the hovered or keyboard-picked entry's icon, which the header can show instead of the avatar
+    readonly property string shownIcon: kickoff.expanded && (activeFocus || hoveredEntry) ? (model[currentIndex]?.icon ?? "") : ""
+    Binding {
+        target: kickoff
+        property: "sidebarIcon"
+        value: root.shownIcon
+        when: root.visible
+        restoreMode: Binding.RestoreBindingOrValue
+    }
     onActiveFocusChanged: {
         if (activeFocus && currentIndex < 0) {
             currentIndex = 0;

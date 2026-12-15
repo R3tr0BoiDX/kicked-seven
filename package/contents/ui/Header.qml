@@ -113,6 +113,33 @@ PlasmaExtras.PlasmoidHeading {
                     }
 
                     onClicked: KCM.KCMLauncher.openSystemSettings("kcm_users")
+
+                    // Kicked Seven: avatarSwap crossfades to the sidebar entry under the mouse or keyboard
+                    Kirigami.Icon {
+                        id: swapIcon
+                        readonly property bool shown: Plasmoid.configuration.avatarSwap && kickoff.sidebarIcon !== ""
+                        property string lastIcon // kept while fading out
+                        anchors.fill: parent
+                        source: lastIcon
+                        opacity: shown ? 1 : 0
+                        visible: opacity > 0
+                        Behavior on opacity {
+                            NumberAnimation { duration: Kirigami.Units.longDuration; easing.type: Easing.InOutQuad }
+                        }
+                        Connections {
+                            target: kickoff
+                            function onSidebarIconChanged() {
+                                if (kickoff.sidebarIcon !== "") {
+                                    swapIcon.lastIcon = kickoff.sidebarIcon
+                                }
+                            }
+                        }
+                    }
+                    Binding {
+                        target: avatar.contentItem
+                        property: "opacity"
+                        value: 1 - swapIcon.opacity
+                    }
                 }
 
                 MouseArea {
