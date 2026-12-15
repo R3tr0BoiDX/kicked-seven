@@ -19,4 +19,9 @@ PlasmaConfig.ConfigModel {
         icon: "sidebar-expand-right"
         source: "ConfigSidebar.qml"
     }
+    PlasmaConfig.ConfigCategory {
+        name: i18nc("@title:group for configuration dialog page", "Power") // qmllint disable unqualified
+        icon: "system-shutdown"
+        source: "ConfigPower.qml"
+    }
 }

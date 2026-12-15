@@ -33,9 +33,6 @@ KCM.SimpleKCM {
     property int cfg_favoritesDisplay: Plasmoid.configuration.favoritesDisplay
     property int cfg_applicationsDisplay: Plasmoid.configuration.applicationsDisplay
     property alias cfg_alphaSort: alphaSort.checked
-    property var cfg_systemFavorites: String(Plasmoid.configuration.systemFavorites)
-    property int cfg_primaryActions: Plasmoid.configuration.primaryActions
-    property alias cfg_showActionButtonCaptions: showActionButtonCaptions.checked
     property alias cfg_compactMode: compactModeCheckbox.checked
     property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledAppsCheckbox.checked
     property alias cfg_switchCategoryOnHover: switchCategoryOnHoverCheckbox.checked
@@ -262,42 +259,6 @@ KCM.SimpleKCM {
             checked: Plasmoid.configuration.applicationsDisplay === index
         }
 
-        Item {
-            Kirigami.FormData.isSection: true
-        }
-
-        QQC2.RadioButton {
-            id: powerActionsButton
-            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Show buttons for:") // qmllint disable unqualified
-            text: i18nc("@option:radio Show buttons for", "Power") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: radioGroup
-            property string actions: "suspend,hibernate,reboot,shutdown"
-            property int index: 0
-            checked: Plasmoid.configuration.primaryActions === index
-        }
-
-        QQC2.RadioButton {
-            id: sessionActionsButton
-            text: i18nc("@option:radio Show buttons for", "Session") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: radioGroup
-            property string actions: "lock-screen,logout,save-session,switch-user"
-            property int index: 1
-            checked: Plasmoid.configuration.primaryActions === index
-        }
-
-        QQC2.RadioButton {
-            id: allActionsButton
-            text: i18nc("@option:radio Show buttons for", "Power and session") // qmllint disable unqualified
-            QQC2.ButtonGroup.group: radioGroup
-            property string actions: "lock-screen,logout,save-session,switch-user,suspend,hibernate,reboot,shutdown"
-            property int index: 3
-            checked: Plasmoid.configuration.primaryActions === index
-        }
-
-        QQC2.CheckBox {
-            id: showActionButtonCaptions
-            text: i18nc("@option:check", "Show action button captions") // qmllint disable unqualified
-        }
     }
 
     QQC2.ButtonGroup {
@@ -323,16 +284,6 @@ KCM.SimpleKCM {
         onCheckedButtonChanged: {
             if (checkedButton) {
                 root.cfg_applicationsDisplay = checkedButton.index
-            }
-        }
-    }
-
-    QQC2.ButtonGroup {
-        id: radioGroup
-        onCheckedButtonChanged: {
-            if (checkedButton) {
-                root.cfg_primaryActions = checkedButton.index
-                root.cfg_systemFavorites = checkedButton.actions
             }
         }
     }

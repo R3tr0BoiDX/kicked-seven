@@ -17,38 +17,58 @@ import org.kde.kirigami as Kirigami
 import org.kde.kitemmodels as KItemModels
 import org.kde.plasma.plasmoid
 
+import "code/power.js" as PowerActions
+
 RowLayout {
     id: root
 
     required property real maximumWidth
 
-    // When all actions are configured as primary, none of them should be
-    // hidden into the overflow menu as long as the available space allows
-    // it.
+    // Kicked Seven: the actions SystemModel offers, in the powerButtons order (see ConfigPower.qml):
+    // [{row, display, decoration, favoriteId, button}], "button" ones as buttons and the rest in the overflow menu
+    property int revision: 0 // bumped whenever SystemModel changes
+    readonly property var actions: {
+        revision; // dependency
+        const order = PowerActions.order(Plasmoid.configuration.powerButtons);
+        const idRole = systemModel.KItemModels.KRoleNames.role("favoriteId");
+        const all = [];
+        for (let row = 0; row < systemModel.count; row++) {
+            const index = systemModel.index(row, 0);
+            const id = systemModel.data(index, idRole);
+            const at = order.findIndex(o => o.id === id);
+            all.push({
+                row, favoriteId: id,
+                display: systemModel.data(index, Qt.DisplayRole),
+                decoration: systemModel.data(index, Qt.DecorationRole),
+                button: at >= 0 && order[at].button,
+                position: at >= 0 ? at : order.length, // anything unknown (save-session) goes last
+            });
+        }
+        return all.sort((a, b) => a.position - b.position);
+    }
+    readonly property var buttonActions: actions.filter(a => a.button)
+    readonly property var menuActions: __layout.collapseActionButtons ? actions : actions.filter(a => !a.button)
+
+    function trigger(action: var): void {
+        systemModel.trigger(action.row, "", null);
+        if (kickoff.hideOnWindowDeactivate) {
+            kickoff.expanded = false;
+        }
+    }
+
     readonly property var __layout: {
-        const allActionsArePrimary = Plasmoid.configuration.primaryActions === 3;
-        const actionButtonsImplicitWidth = buttonsRepeaterRow.implicitWidth;
-
-        let configuredImplicitWidth_IconOnly = actionButtonsImplicitWidth;
-        let configuredImplicitWidth_TextBesideIcon = actionButtonsImplicitWidth;
-
+        const allActionsArePrimary = buttonActions.length === actions.length;
+        let configuredImplicitWidth_IconOnly = buttonsRepeaterRow.implicitWidth;
         if (!allActionsArePrimary) {
             configuredImplicitWidth_IconOnly += overflowMenuButtonIconOnly.implicitWidth + spacing;
-            configuredImplicitWidth_TextBesideIcon += overflowMenuButtonTextBesideIcon.implicitWidth + spacing;
         }
-
         const collapseActionButtons = configuredImplicitWidth_IconOnly > maximumWidth;
-        // Kicked Seven: in custom mode the overflow button is always icon-only, like Kickoff's power mode
-        const collapseOverflowMenuButton = !collapseActionButtons && (Plasmoid.configuration.primaryActions === 2 || configuredImplicitWidth_TextBesideIcon > maximumWidth);
-
-        // Can't rely on the transient Item::visible property
-        const overflowMenuButtonIsVisible = collapseActionButtons || !allActionsArePrimary;
-
         return {
             allActionsArePrimary,
             collapseActionButtons,
-            collapseOverflowMenuButton,
-            overflowMenuButtonIsVisible,
+            // the overflow button is always icon-only
+            collapseOverflowMenuButton: true,
+            overflowMenuButtonIsVisible: collapseActionButtons || !allActionsArePrimary,
         };
     }
 
@@ -57,47 +77,14 @@ RowLayout {
     Kicker.SystemModel {
         id: systemModel
         favoritesModel: kickoff.rootModel.systemFavoritesModel
-    }
-
-    component FilteredModel : KItemModels.KSortFilterProxyModel {
-        sourceModel: systemModel
-
-        function systemFavoritesContainsRow(sourceRow, sourceParent) {
-            const FavoriteIdRole = sourceModel.KItemModels.KRoleNames.role("favoriteId");
-            const favoriteId = sourceModel.data(sourceModel.index(sourceRow, 0, sourceParent), FavoriteIdRole);
-            return String(Plasmoid.configuration.systemFavorites).includes(favoriteId);
-        }
-
-        function trigger(index) {
-            const sourceIndex = mapToSource(this.index(index, 0));
-            systemModel.trigger(sourceIndex.row, "", null);
-        }
-
-        Component.onCompleted: {
-            Plasmoid.configuration.valueChanged.connect((key, value) => {
-                if (key === "systemFavorites") {
-                    invalidateFilter();
-                }
-            });
-        }
-    }
-
-    FilteredModel {
-        id: filteredButtonsModel
-        filterRowCallback: (sourceRow, sourceParent) =>
-            systemFavoritesContainsRow(sourceRow, sourceParent)
-    }
-
-    FilteredModel {
-        id: filteredMenuItemsModel
-        filterRowCallback: root.__layout.collapseActionButtons
-            ? null /*i.e. keep all rows*/
-            : (sourceRow, sourceParent) => !systemFavoritesContainsRow(sourceRow, sourceParent)
+        onModelReset: root.revision++
+        onRowsInserted: root.revision++
+        onRowsRemoved: root.revision++
+        onDataChanged: root.revision++
     }
 
     Item {
-        Layout.fillWidth: (!Plasmoid.configuration.showActionButtonCaptions && root.__layout.allActionsArePrimary)
-            || Plasmoid.configuration.primaryActions === 2 // Kicked Seven: keep the buttons together on the right
+        Layout.fillWidth: true // Kicked Seven: keep the buttons together on the right
     }
 
     RowLayout {
@@ -111,21 +98,15 @@ RowLayout {
         Repeater {
             id: buttonRepeater
 
-            model: filteredButtonsModel
+            model: root.buttonActions
             delegate: PC3.ToolButton {
                 required property int index
-                required property var model
+                required property var modelData
 
-                text: model.display
-                icon.name: model.decoration
-                onClicked: {
-                    filteredButtonsModel.trigger(index);
-                    if (kickoff.hideOnWindowDeactivate) {
-                        kickoff.expanded = false;
-                    }
-                }
+                text: modelData.display
+                icon.name: modelData.decoration
+                onClicked: root.trigger(modelData)
                 display: Plasmoid.configuration.showActionButtonCaptions ? PC3.AbstractButton.TextBesideIcon : PC3.AbstractButton.IconOnly;
-                Layout.rightMargin: model.favoriteId === "switch-user" && root.__layout.allActionsArePrimary ? Kirigami.Units.gridUnit : undefined
 
                 PC3.ToolTip.text: text
                 PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
@@ -158,11 +139,6 @@ RowLayout {
         }
     }
 
-    Item {
-        Layout.fillWidth: (!Plasmoid.configuration.showActionButtonCaptions || !root.__layout.allActionsArePrimary)
-            && Plasmoid.configuration.primaryActions !== 2
-    }
-
     // Just like Kirigami.ActionToolBar, it takes two actual instances of a
     // button with different display modes to calculate the layout properly
     // without binding loops.
@@ -170,8 +146,8 @@ RowLayout {
         Accessible.role: Accessible.ButtonMenu
         icon.width: Kirigami.Units.iconSizes.smallMedium
         icon.height: Kirigami.Units.iconSizes.smallMedium
-        icon.name: ["system-log-out", "system-shutdown", "system-log-out" /* Kicked Seven */, "view-more-symbolic"][Plasmoid.configuration.primaryActions]
-        text: [i18nc("@title:menu menubutton","Session"), i18nc("@title:menu menubutton", "Power"), i18nc("@title:menu menubutton", "More"), i18nc("@title:menu menubutton", "Session and Power")][Plasmoid.configuration.primaryActions] // qmllint disable unqualified
+        icon.name: "system-log-out"
+        text: i18nc("@title:menu menubutton", "More") // qmllint disable unqualified
         // Make it look pressed while the menu is open
         down: contextMenu.status === PlasmaExtras.Menu.Open || pressed
         Keys.onTabPressed: event => {
@@ -194,12 +170,6 @@ RowLayout {
     }
 
     OverflowMenuButton {
-        id: overflowMenuButtonTextBesideIcon
-        display: PC3.AbstractButton.TextBesideIcon
-        visible: root.__layout.overflowMenuButtonIsVisible && !root.__layout.collapseOverflowMenuButton
-    }
-
-    OverflowMenuButton {
         id: overflowMenuButtonIconOnly
         display: PC3.AbstractButton.IconOnly
         visible: root.__layout.overflowMenuButtonIsVisible && root.__layout.collapseOverflowMenuButton
@@ -210,19 +180,13 @@ RowLayout {
     }
 
     Instantiator {
-        model: filteredMenuItemsModel
+        model: root.menuActions
         delegate: PlasmaExtras.MenuItem {
-            required property int index
-            required property var model
+            required property var modelData
 
-            text: model.display
-            icon: model.decoration
-            onClicked: {
-                filteredMenuItemsModel.trigger(index)
-                if (kickoff.hideOnWindowDeactivate) {
-                    kickoff.expanded = false;
-                }
-            }
+            text: modelData.display
+            icon: modelData.decoration
+            onClicked: root.trigger(modelData)
         }
         onObjectAdded: (index, object) => contextMenu.addMenuItem(object)
         onObjectRemoved: (index, object) => contextMenu.removeMenuItem(object)

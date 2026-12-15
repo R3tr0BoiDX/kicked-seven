@@ -7,7 +7,10 @@ set -e
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=$(realpath -m "$1"); size=${2:-1000x760}
 tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+# plasmoidviewer saves the widget's settings; restore them so SHOT_JS changes don't leak into the next shot
+cfg=${XDG_CONFIG_HOME:-$HOME/.config}/plasmoidviewer-appletsrc
+[ -f "$cfg" ] && cp "$cfg" "$tmp/appletsrc"
+trap '[ -f "$tmp/appletsrc" ] && cp "$tmp/appletsrc" "$cfg"; rm -rf "$tmp"' EXIT
 "$root/tools/build.sh" "$tmp/package"
 # open the popup by itself, run the SHOT_JS steps, then grab the popup window and quit
 OUT="$out" SHOT_PAGE="${SHOT_PAGE:-}" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
