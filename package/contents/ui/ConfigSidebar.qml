@@ -23,6 +23,7 @@ KCM.ScrollViewKCM {
     property string cfg_sidebarDefault
 
     readonly property SidebarConfig sidebarConfig: SidebarConfig {}
+    readonly property alias jsonDialog: jsonDialog
     property string written // the JSON this page wrote last, so its own writes don't reload the list
 
     function load(): void {
@@ -230,6 +231,71 @@ KCM.ScrollViewKCM {
             }
         }
         Item { Layout.fillWidth: true }
+        QQC2.Button {
+            icon.name: "code-context"
+            text: i18n("Edit as JSON…")
+            onClicked: jsonDialog.edit()
+        }
+    }
+
+    Kirigami.Dialog {
+        id: jsonDialog
+        readonly property alias textArea: jsonArea
+        title: i18n("Edit Sidebar as JSON")
+        preferredWidth: Kirigami.Units.gridUnit * 30
+        preferredHeight: Kirigami.Units.gridUnit * 28
+        padding: Kirigami.Units.largeSpacing
+
+        function edit(): void {
+            jsonArea.text = JSON.stringify(root.sidebarConfig.parse(root.cfg_sidebar), null, 2);
+            open();
+        }
+
+        // "" while the text is a valid sidebar, else what's wrong with it
+        readonly property string error: {
+            try {
+                root.sidebarConfig.check(jsonArea.text);
+                return "";
+            } catch (e) {
+                return e.message;
+            }
+        }
+
+        ColumnLayout {
+            spacing: Kirigami.Units.smallSpacing
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                type: Kirigami.MessageType.Error
+                visible: jsonDialog.error !== ""
+                text: jsonDialog.error
+            }
+            QQC2.ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                QQC2.TextArea {
+                    id: jsonArea
+                    font.family: "monospace"
+                    wrapMode: TextEdit.NoWrap
+                }
+            }
+        }
+
+        customFooterActions: [
+            Kirigami.Action {
+                text: i18n("Apply")
+                icon.name: "dialog-ok-apply"
+                enabled: jsonDialog.error === ""
+                onTriggered: {
+                    root.cfg_sidebar = JSON.stringify(root.sidebarConfig.check(jsonArea.text));
+                    jsonDialog.close();
+                }
+            },
+            Kirigami.Action {
+                text: i18n("Cancel")
+                icon.name: "dialog-cancel"
+                onTriggered: jsonDialog.close()
+            }
+        ]
     }
 
     KIconThemes.IconDialog {
