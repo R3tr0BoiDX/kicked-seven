@@ -223,6 +223,15 @@ PlasmaExtras.PlasmoidHeading {
                     Keys.onBacktabPressed: event => {
                         tabSetFocus(event, nextItemInFocusChain());
                     }
+                    // Kicked Seven: the results didn't take Down (past the last one): the web search entry
+                    Keys.onDownPressed: event => {
+                        const entry = kickoff.contentArea?.view?.footerItem ?? null;
+                        if (entry) {
+                            entry.forceActiveFocus(Qt.TabFocusReason);
+                        } else {
+                            event.accepted = false;
+                        }
+                    }
                     Keys.onLeftPressed: event => {
                         if (activeFocus) {
                             (sideBarOnRight ? configureButton : avatar).forceActiveFocus(

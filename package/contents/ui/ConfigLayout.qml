@@ -185,7 +185,6 @@ KCM.SimpleKCM {
         }
         QQC2.CheckBox {
             text: i18nc("@option:check", "Offer a web search entry")
-            enabled: false // MS3 step 11
             checked: root.cfg_webSearchEntry
             onToggled: root.cfg_webSearchEntry = checked
         }

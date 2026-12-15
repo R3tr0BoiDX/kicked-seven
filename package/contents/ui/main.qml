@@ -21,7 +21,10 @@ import org.kde.plasma.components as PC3
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.kirigami as Kirigami
 
+import org.kde.plasma.plasma5support as P5Support
+
 import "code/tools.js" as Tools
+import "code/websearch.js" as WebSearch
 
 PlasmoidItem {
     id: kickoff
@@ -89,6 +92,23 @@ PlasmoidItem {
             }
         }
         return 0;
+    }
+
+    // Kicked Seven: the "Search the web" entry opens query with KDE's default web shortcut, or DuckDuckGo
+    function webSearch(query: string): void {
+        webSearchSource.query = query;
+        webSearchSource.connectSource(WebSearch.command);
+    }
+    readonly property P5Support.DataSource webSearchSource: P5Support.DataSource {
+        property string query
+        engine: "executable"
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            Qt.openUrlExternally(WebSearch.url(data.stdout ?? "", query));
+            if (kickoff.hideOnWindowDeactivate) {
+                kickoff.expanded = false;
+            }
+        }
     }
 
     readonly property Kicker.RunnerModel runnerModel: Kicker.RunnerModel {

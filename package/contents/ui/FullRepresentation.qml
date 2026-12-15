@@ -18,6 +18,7 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.extras as PlasmaExtras
+import org.kde.plasma.components as PC3
 
 EmptyPage {
     id: root
@@ -111,6 +112,43 @@ EmptyPage {
                 }
                 Keys.onUpPressed: event => {
                     kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+                }
+                // Kicked Seven: Down past the last result goes to the web search entry
+                Keys.onDownPressed: event => {
+                    if (searchView.view.footerItem) {
+                        searchView.view.footerItem.forceActiveFocus(Qt.TabFocusReason)
+                    }
+                }
+                view.footer: Plasmoid.configuration.webSearchEntry ? webSearchEntry : null
+                Component {
+                    id: webSearchEntry
+                    PC3.ItemDelegate {
+                        id: webSearchItem
+                        width: searchView.view.availableWidth
+                        leftPadding: KickoffSingleton.listItemMetrics.margins.left
+                        topPadding: Kirigami.Units.smallSpacing * 2
+                        bottomPadding: Kirigami.Units.smallSpacing * 2
+                        icon.name: "internet-web-browser"
+                        icon.width: Kirigami.Units.iconSizes.medium
+                        icon.height: Kirigami.Units.iconSizes.medium
+                        text: i18nc("@action:button %1 is what was typed into the search field", "Search the web for “%1”", kickoff.searchField.text)
+                        hoverEnabled: true
+                        background: PlasmaExtras.Highlight {
+                            hovered: true
+                            visible: webSearchItem.activeFocus || webSearchItem.hovered
+                        }
+                        onClicked: kickoff.webSearch(kickoff.searchField.text)
+                        Keys.onReturnPressed: clicked()
+                        Keys.onEnterPressed: clicked()
+                        Keys.onUpPressed: {
+                            if (searchView.count > 0) {
+                                searchView.currentIndex = searchView.count - 1
+                                searchView.currentItem.forceActiveFocus(Qt.BacktabFocusReason)
+                            } else {
+                                kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+                            }
+                        }
+                    }
                 }
                 T.StackView.onActivated: {
                     kickoff.sideBar = null
