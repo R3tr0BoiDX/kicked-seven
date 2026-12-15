@@ -36,6 +36,9 @@ KCM.SimpleKCM {
     property alias cfg_compactMode: compactModeCheckbox.checked
     property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledAppsCheckbox.checked
     property alias cfg_switchCategoryOnHover: switchCategoryOnHoverCheckbox.checked
+    property alias cfg_hoverDelay: hoverDelay.value
+    property alias cfg_favoritesStyle: favoritesStyle.currentIndex
+    property int cfg_favoritesIconSize: Plasmoid.configuration.favoritesIconSize
 
     Kirigami.FormLayout {
         QQC2.Button {
@@ -173,11 +176,17 @@ KCM.SimpleKCM {
             }
         }
 
-        QQC2.CheckBox {
-            id: compactModeCheckbox
-            text: i18nc("@option:check", "Use compact list item style") // qmllint disable unqualified
-            checked: Kirigami.Settings.tabletMode ? true : Plasmoid.configuration.compactMode
-            enabled: !Kirigami.Settings.tabletMode
+        RowLayout {
+            spacing: Kirigami.Units.smallSpacing
+            QQC2.CheckBox {
+                id: compactModeCheckbox
+                text: i18nc("@option:check", "Use compact list item style") // qmllint disable unqualified
+                checked: Kirigami.Settings.tabletMode ? true : Plasmoid.configuration.compactMode
+                enabled: !Kirigami.Settings.tabletMode
+            }
+            Kirigami.ContextualHelpButton {
+                toolTipText: i18nc("@info:whatsthis", "Applies to All Programs and search results. Favorites have their own style below.")
+            }
         }
         QQC2.Label {
             visible: Kirigami.Settings.tabletMode
@@ -194,7 +203,26 @@ KCM.SimpleKCM {
 
         QQC2.CheckBox {
             id: switchCategoryOnHoverCheckbox
-            text: i18nc("@option:check", "Switch sidebar categories when hovering over them") // qmllint disable unqualified
+            text: i18nc("@option:check", "Switch categories when hovering over them")
+        }
+
+        RowLayout {
+            spacing: Kirigami.Units.smallSpacing
+            enabled: switchCategoryOnHoverCheckbox.checked
+            QQC2.Label {
+                text: i18nc("@label:spinbox", "Hover delay:")
+            }
+            QQC2.SpinBox {
+                id: hoverDelay
+                from: 0
+                to: 2000
+                stepSize: 50
+                textFromValue: (value, locale) => i18nc("@item:valuesuffix milliseconds", "%1 ms", value)
+                valueFromText: (text, locale) => parseInt(text) || 0
+            }
+            Kirigami.ContextualHelpButton {
+                toolTipText: i18nc("@info:whatsthis", "How long the categories ignore the mouse while it moves diagonally towards the program list.")
+            }
         }
 
         QQC2.Button {
@@ -202,6 +230,27 @@ KCM.SimpleKCM {
             icon.name: "settings-configure"
             text: i18nc("@action:button opens plasmasearch kcm", "Configure Search Plugins…") // qmllint disable unqualified
             onClicked: KCM.KCMLauncher.openSystemSettings("kcm_plasmasearch")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18nc("@title:group", "Favorites")
+        }
+
+        QQC2.ComboBox {
+            id: favoritesStyle
+            Kirigami.FormData.label: i18nc("@label:listbox", "Style:")
+            model: [i18nc("@item:inlistbox favorites style", "Name and description"),
+                i18nc("@item:inlistbox favorites style", "Name only"),
+                i18nc("@item:inlistbox favorites style", "Compact")]
+        }
+
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Icon size:")
+            readonly property var sizes: [24, 32, 48]
+            model: sizes.map(size => i18nc("@item:inlistbox icon size in pixels", "%1 px", size))
+            currentIndex: Math.max(0, sizes.indexOf(root.cfg_favoritesIconSize))
+            onActivated: index => root.cfg_favoritesIconSize = sizes[index]
         }
 
         Item {

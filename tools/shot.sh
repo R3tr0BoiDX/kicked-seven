@@ -19,8 +19,8 @@ t = "    property var shotPage: null\n"
 page = os.environ["SHOT_PAGE"]
 if page:
     t += """    Timer { running: true; interval: 1000; onTriggered: {
-        const win = Qt.createQmlObject('import QtQuick; Window { width: 760; height: 560; visible: true }', kickoff)
-        const page = Qt.createComponent("%s").createObject(win.contentItem, {width: 760, height: 560})
+        const win = Qt.createQmlObject('import QtQuick; Window { width: 760; height: 760; visible: true }', kickoff)
+        const page = Qt.createComponent("%s").createObject(win.contentItem, {width: 760, height: 760})
         for (const key of Plasmoid.configuration.keys()) {
             if ("cfg_" + key in page) page["cfg_" + key] = Plasmoid.configuration[key]
         }

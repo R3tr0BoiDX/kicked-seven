@@ -22,7 +22,10 @@ import org.kde.plasma.plasmoid
 AbstractKickoffItemDelegate {
     id: root
 
-    property bool compact: Kirigami.Settings.tabletMode ? false : Plasmoid.configuration.compactMode
+    // Kicked Seven: favourites have their own style and icon size; compact mode is for All Programs and search
+    property bool favorite: false
+    property bool compact: favorite ? Plasmoid.configuration.favoritesStyle === 2
+        : Kirigami.Settings.tabletMode ? false : Plasmoid.configuration.compactMode
 
     leftPadding: KickoffSingleton.listItemMetrics.margins.left
         + (mirrored ? KickoffSingleton.fontMetrics.descent : 0)
@@ -32,8 +35,10 @@ AbstractKickoffItemDelegate {
     topPadding: compact && !isCategoryListItem ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing
     bottomPadding: compact && !isCategoryListItem ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing
 
-    icon.width: compact || root.isCategoryListItem ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.medium
-    icon.height: compact || root.isCategoryListItem ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.medium
+    readonly property int iconSize: favorite ? Plasmoid.configuration.favoritesIconSize
+        : compact || root.isCategoryListItem ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.medium
+    icon.width: iconSize
+    icon.height: iconSize
 
     labelTruncated: label.truncated
     descriptionTruncated: descriptionLabel.truncated
@@ -91,6 +96,9 @@ AbstractKickoffItemDelegate {
                     id: descriptionLabel
                     Layout.fillWidth: true
                     visible: {
+                        if (root.favorite) {
+                            return Plasmoid.configuration.favoritesStyle !== 1 && text.length > 0 && text !== label.text
+                        }
                         let isApplicationSearchResult = root.model?.group === "Applications" || root.model?.group === "System Settings"
                         let isSearchResultWithDescription = root.isSearchResult && (Plasmoid.configuration?.appNameFormat > 1 || !isApplicationSearchResult)
                         return text.length > 0 && (isSearchResultWithDescription || (text !== label.text && !root.isCategoryListItem && Plasmoid.configuration?.appNameFormat > 1))

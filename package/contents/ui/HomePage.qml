@@ -24,6 +24,10 @@ BasePage {
         mainContentView: true
         focus: true
         model: kickoff.rootModel.favoritesModel
+        delegate: KickoffListDelegate {
+            width: view.availableWidth
+            favorite: true
+        }
     }
 
     Binding {
