@@ -2,6 +2,10 @@
     "KPlugin": {
         "Authors": [
             {
+                "Name": "Mirco Janisch",
+                "Email": "mirco@janisch.it"
+            },
+            {
                 "Name": "Martin Graesslin",
                 "Email": "plasma-devel@kde.org"
             },
@@ -18,7 +22,7 @@
         "License": "GPL-2.0+",
         "Name": "Kicked Seven",
         "Website": "",
-        "Id": "io.github.local.kickedseven",
+        "Id": "io.github.r3tr0boidx.kickedseven",
         "Version": "0.1"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

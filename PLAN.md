@@ -4,7 +4,7 @@ A Plasma 6 application launcher with the Windows 7 / CinnVIIStarkMenu workflow, 
 
 - Prototype canvas: https://claude.ai/artifact/NeGjZZpoFs7mV5UZFGna3f (source in `prototype/`)
 - Target: Plasma 6.6.7 on Ubuntu 26.04. Kickoff source: plasma-desktop tag `v6.6.7`, `applets/kickoff/`.
-- License GPL-2.0-or-later (inherited from Kickoff). ID `io.github.<account>.kickedseven`; `<account>` gets settled in MS2, and MS1 uses `io.github.local.kickedseven`.
+- License GPL-2.0-or-later (inherited from Kickoff). ID `io.github.r3tr0boidx.kickedseven` since MS2 (MS1 used `io.github.local.kickedseven`).
 
 ## Decisions (from the grilling, 2026-12-14)
 
