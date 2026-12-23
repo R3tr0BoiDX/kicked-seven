@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2014 Uri Herrera <uri_herrera@nitrux.in> and others (the Breeze icon theme)
+    SPDX-FileCopyrightText: 2026 Kicked Seven contributors
+
+    SPDX-License-Identifier: LGPL-3.0-or-later
+
+    The three dots come from Breeze's start-here-kde.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#2a2e32"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#fcfcfc" stroke-opacity=".2"/>
+  <g transform="translate(5.87 7.04) scale(.78)">
+    <circle cx="18.5" cy="10.5" r="4" fill="#fa8865"/>
+    <circle cx="11" cy="30" r="4.8" fill="#63c605"/>
+    <circle cx="25.5" cy="51.5" r="6.5" fill="#1b89f3"/>
+    <path d="M27 6H58V14L43 46H33L47.5 15H27Z" fill="#fcfcfc"/>
+  </g>
+</svg>

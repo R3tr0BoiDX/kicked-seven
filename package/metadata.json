@@ -18,7 +18,7 @@
         "Category": "Application Launchers",
         "Description": "Windows 7 style launcher based on Kickoff",
         "EnabledByDefault": false,
-        "Icon": "start-here-kde",
+        "Icon": "/icon.svg",
         "License": "GPL-2.0+",
         "Name": "Kicked Seven",
         "Website": "https://github.com/R3tr0BoiDX/kicked-seven",
