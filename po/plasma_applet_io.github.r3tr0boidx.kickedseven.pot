@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kicked-seven\n"
 "Report-Msgid-Bugs-To: https://github.com/r3tr0boidx/kicked-seven/issues\n"
-"POT-Creation-Date: 2026-12-23 22:53+0100\n"
+"POT-Creation-Date: 2026-12-24 00:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -570,18 +570,6 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: contents/ui/Footer.qml:101
-#, kde-format
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Applications"
-msgstr ""
-
-#: contents/ui/Footer.qml:117
-#, kde-format
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Places"
-msgstr ""
-
 #: contents/ui/FullRepresentation.qml:144
 #, kde-format
 msgctxt "@action:button %1 is what was typed into the search field"
@@ -650,28 +638,10 @@ msgctxt "@title:menu menubutton"
 msgid "More"
 msgstr ""
 
-#: contents/ui/main.qml:455
+#: contents/ui/main.qml:433
 #, kde-format
 msgctxt "@action:inmenu launches kmenuedit"
 msgid "Edit Applications…"
-msgstr ""
-
-#: contents/ui/PlacesPage.qml:64
-#, kde-format
-msgctxt "category in Places sidebar"
-msgid "Computer"
-msgstr ""
-
-#: contents/ui/PlacesPage.qml:65
-#, kde-format
-msgctxt "category in Places sidebar"
-msgid "History"
-msgstr ""
-
-#: contents/ui/PlacesPage.qml:66
-#, kde-format
-msgctxt "category in Places sidebar"
-msgid "Frequently Used"
 msgstr ""
 
 #: contents/ui/SidebarConfig.qml:21

@@ -137,28 +137,6 @@ PlasmoidItem {
         mergeResults: true
         favoritesModel: kickoff.rootModel.favoritesModel
     }
-
-    readonly property Kicker.ComputerModel computerModel: Kicker.ComputerModel {
-        appletInterface: kickoff
-        favoritesModel: kickoff.rootModel.favoritesModel
-        systemApplications: Plasmoid.configuration.systemApplications
-        Component.onCompleted: {
-            //systemApplications = Plasmoid.configuration.systemApplications;
-        }
-    }
-
-    readonly property alias recentUsageModel: recentUsageModel
-    Kicker.RecentUsageModel {
-        id: recentUsageModel
-        favoritesModel: kickoff.rootModel.favoritesModel
-    }
-
-    readonly property alias frequentUsageModel: frequentUsageModel
-    Kicker.RecentUsageModel {
-        id: frequentUsageModel
-        favoritesModel: kickoff.rootModel.favoritesModel
-        ordering: 1 // Popular / Frequently Used
-    }
     //END
 
     //BEGIN UI elements
@@ -170,7 +148,7 @@ PlasmoidItem {
     // "Cannot assign QObject* to TextField_QMLTYPE_8*"
     property Item searchField: null
 
-    // Set in FullRepresentation.qml, ApplicationPage.qml, PlacesPage.qml
+    // Set in FullRepresentation.qml, ApplicationsPage.qml, HomePage.qml
     property Item sideBar: null // is null when searching
     property Item contentArea: null // is searchView when searching
     property BasePage page: null // Kicked Seven: the page shown, null when searching

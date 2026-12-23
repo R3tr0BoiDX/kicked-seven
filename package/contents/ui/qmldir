@@ -8,7 +8,6 @@ ConfigGeneral 1.0 ConfigGeneral.qml
 DropAreaGridView 1.0 DropAreaGridView.qml
 DropAreaListView 1.0 DropAreaListView.qml
 EmptyPage 1.0 EmptyPage.qml
-Footer 1.0 Footer.qml
 FullRepresentation 1.0 FullRepresentation.qml
 Header 1.0 Header.qml
 HorizontalStackView 1.0 HorizontalStackView.qml
@@ -22,7 +21,6 @@ ListOfGridsViewDelegate 1.0 ListOfGridsViewDelegate.qml
 ListOfGridsView 1.0 ListOfGridsView.qml
 main 1.0 main.qml
 NormalPage 1.0 NormalPage.qml
-PlacesPage 1.0 PlacesPage.qml
 SectionView 1.0 SectionView.qml
 VerticalStackView 1.0 VerticalStackView.qml
 HomePage 1.0 HomePage.qml

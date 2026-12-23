@@ -51,12 +51,16 @@ t += """    Timer { running: true; interval: 8000; onTriggered: {
 open(p, 'w').write(s[:i] + t + s[i:])
 EOP
 # the desktop session's menu and theme settings, so favourites and colours match the real menu
-env=$(tr '\0' '\n' < "/proc/$(pgrep -u "$(id -u)" -x plasmashell | head -1)/environ" 2>/dev/null \
+env=$(cat "/proc/$(pgrep -u "$(id -u)" -x plasmashell | head -1)/environ" 2>/dev/null | tr '\0' '\n' \
     | grep -E '^(XDG_(MENU_PREFIX|CURRENT_DESKTOP|CONFIG_DIRS|DATA_DIRS)|KDE_FULL_SESSION|KDE_SESSION_VERSION|LANG|LANGUAGE)=' || true)
 rm -f "$out"
 kpackagetool6 -t Plasma/Applet -r "$shotid" >/dev/null 2>&1 || true
 kpackagetool6 -t Plasma/Applet -i "$tmp/package" >/dev/null
 env $env ${SHOT_LANG:+LANGUAGE=$SHOT_LANG} QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$shotid" -f horizontal -l bottomedge -s "$size" \
-    </dev/null >"$tmp/pv.log" 2>&1 || true; [ -n "$SHOT_LOG" ] && cp "$tmp/pv.log" "$SHOT_LOG"
+    </dev/null >"$tmp/pv.log" 2>&1 &
+viewer=$! # it ignores Qt.quit(), so stop it once the picture is there
+while kill -0 $viewer 2>/dev/null && ! grep -q "SHOT saved" "$tmp/pv.log"; do sleep 0.2; done
+kill $viewer 2>/dev/null || true; wait $viewer 2>/dev/null || true
+[ -n "$SHOT_LOG" ] && cp "$tmp/pv.log" "$SHOT_LOG"
 grep -E "contents\/ui\/|ReferenceError|TypeError: .*kickoff|qml: SHOT" "$tmp/pv.log" | grep -v desktopcontainment || true
 [ -s "$out" ] && echo "shot: $out"
