@@ -27,7 +27,7 @@ KickoffListView {
         width: root.width
 
         isCurrentSectionGrid: ListView.isCurrentItem
-        isSearchFieldActive: kickoff.contentArea === root && kickoff.searchField.activeFocus
+        isSearchFieldActive: kickoff.contentArea === root && (kickoff.searchField?.activeFocus ?? false)
         parentView: ListView.view
         gridIndex: index
 

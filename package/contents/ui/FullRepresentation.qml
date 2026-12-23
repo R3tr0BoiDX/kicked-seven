@@ -131,7 +131,7 @@ EmptyPage {
                         icon.name: "internet-web-browser"
                         icon.width: Kirigami.Units.iconSizes.medium
                         icon.height: Kirigami.Units.iconSizes.medium
-                        text: i18nc("@action:button %1 is what was typed into the search field", "Search the web for “%1”", kickoff.searchField.text)
+                        text: i18nc("@action:button %1 is what was typed into the search field", "Search the web for “%1”", kickoff.searchField?.text ?? "")
                         hoverEnabled: true
                         background: PlasmaExtras.Highlight {
                             hovered: true
@@ -229,23 +229,21 @@ EmptyPage {
         // to parent items. Don't want to send multiple events to searchField.
         Keys.forwardTo: kickoff.searchField
 
-        Connections {
-            target: root.header
-            function onSearchTextChanged() {
-                if ((root.header as Header).searchText.length === 0 &&
-                    contentItemStackView.currentItem.objectName !== "normalPage") {
+        // Kicked Seven: the field can sit in the header or at the bottom, and moves when the setting changes
+        readonly property string searchText: kickoff.searchField?.text ?? ""
+        onSearchTextChanged: {
+            if (searchText.length === 0 && currentItem.objectName !== "normalPage") {
+                root.blockingHoverFocus = true
+                reverseTransitions = true
+                replace(normalPage)
+            } else if (searchText.length > 0) {
+                if (currentItem.objectName !== "searchView") {
+                    reverseTransitions = false
+                    replace(searchViewComponent)
+                } else {
                     root.blockingHoverFocus = true
-                    contentItemStackView.reverseTransitions = true
-                    contentItemStackView.replace(normalPage)
-                } else if ((root.header as Header).searchText.length > 0) {
-                    if (contentItemStackView.currentItem.objectName !== "searchView") {
-                        contentItemStackView.reverseTransitions = false
-                        contentItemStackView.replace(searchViewComponent)
-                    } else {
-                        root.blockingHoverFocus = true
-                        root.interceptedPosition = null
-                        contentItemStackView.contentItem.currentIndex = 0
-                    }
+                    root.interceptedPosition = null
+                    contentItem.currentIndex = 0
                 }
             }
         }

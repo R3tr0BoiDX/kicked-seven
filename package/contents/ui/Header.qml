@@ -23,7 +23,6 @@ import org.kde.plasma.plasmoid
 PlasmaExtras.PlasmoidHeading {
     id: root
 
-    property alias searchText: searchField.text
     property Item configureButton: configureButton
     property Item pinButton: pinButton
     property Item avatar: avatar
@@ -56,7 +55,7 @@ PlasmaExtras.PlasmoidHeading {
         Item {
             id: layoutContainer
 
-            height: Math.max(searchField.implicitHeight, configureButton.implicitHeight)
+            height: Math.max(searchLoader.implicitHeight, configureButton.implicitHeight)
             anchors {
                 verticalCenter: parent.verticalCenter
                 left: parent.left
@@ -65,7 +64,7 @@ PlasmaExtras.PlasmoidHeading {
                 rightMargin: kickoff.backgroundMetrics.rightPadding
             }
 
-            Keys.forwardTo: searchField.activeFocus ? null : searchField
+            Keys.forwardTo: kickoff.searchField?.activeFocus ? null : kickoff.searchField
 
             RowLayout {
                 id: nameAndIcon
@@ -100,12 +99,12 @@ PlasmaExtras.PlasmoidHeading {
                     }
                     Keys.onLeftPressed: event => {
                         if (kickoff.sideBarOnRight) {
-                            searchField.forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
+                            kickoff.searchField.forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
                         }
                     }
                     Keys.onRightPressed: event => {
                         if (!kickoff.sideBarOnRight) {
-                            searchField.forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
+                            kickoff.searchField.forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
                         }
                     }
                     Keys.onDownPressed: event => {
@@ -219,70 +218,15 @@ PlasmaExtras.PlasmoidHeading {
                     kickoff.contentArea.forceActiveFocus(Qt.TabFocusReason);
                 }
 
-                PlasmaExtras.SearchField {
-                    id: searchField
+                // Kicked Seven: the search field, unless it sits at the bottom (SearchFooter.qml); empty it still takes the space
+                Loader {
+                    id: searchLoader
                     Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
                     Layout.fillWidth: true
                     Layout.leftMargin: kickoff.backgroundMetrics.leftPadding
                     focus: true
-
-                    Binding {
-                        target: kickoff
-                        property: "searchField"
-                        value: searchField
-                        // there's only one header ever, so don't waste resources
-                        restoreMode: Binding.RestoreNone
-                    }
-                    Connections {
-                        target: kickoff
-                        function onExpandedChanged() {
-                            if (!kickoff.expanded) {
-                                searchField.clear()
-                            }
-                        }
-                    }
-                    onTextEdited: {
-                        searchField.forceActiveFocus(Qt.ShortcutFocusReason)
-                    }
-                    Keys.priority: Keys.AfterItem
-                    Keys.forwardTo: {
-                        if (kickoff.contentArea === null) {
-                            return []
-                        }
-                        if (kickoff.contentArea instanceof ListOfGridsView) {
-                            // forward to grid inside of list, or down will skip the whole grid'
-                            return [kickoff.contentArea.view.currentItem?.view, kickoff.contentArea.view]
-                        }
-                        return kickoff.contentArea.view
-                    }
-
-                    Keys.onTabPressed: event => {
-                        tabSetFocus(event, nextItemInFocusChain(false));
-                    }
-                    Keys.onBacktabPressed: event => {
-                        tabSetFocus(event, nextItemInFocusChain());
-                    }
-                    // Kicked Seven: the results didn't take Down (past the last one): the web search entry
-                    Keys.onDownPressed: event => {
-                        const entry = kickoff.contentArea?.view?.footerItem ?? null;
-                        if (entry) {
-                            entry.forceActiveFocus(Qt.TabFocusReason);
-                        } else {
-                            event.accepted = false;
-                        }
-                    }
-                    Keys.onLeftPressed: event => {
-                        if (activeFocus) {
-                            (sideBarOnRight ? configureButton : avatar).forceActiveFocus(
-                                Application.layoutDirection === Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
-                        }
-                    }
-                    Keys.onRightPressed: event => {
-                        if (activeFocus) {
-                            (sideBarOnRight ? avatar : configureButton).forceActiveFocus(
-                                Application.layoutDirection === Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
-                        }
-                    }
+                    active: !Plasmoid.configuration.searchBottom
+                    sourceComponent: MenuSearchField {}
                 }
 
                 PC3.ToolButton {
@@ -303,11 +247,11 @@ PlasmaExtras.PlasmoidHeading {
                         tabSetFocus(event, nextItemInFocusChain());
                     }
                     Keys.onLeftPressed: event => {
-                        (kickoff.sideBarOnRight ? pinButton : searchField).forceActiveFocus(
+                        (kickoff.sideBarOnRight ? pinButton : kickoff.searchField).forceActiveFocus(
                             Application.layoutDirection == Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
                     }
                     Keys.onRightPressed: event => {
-                        (kickoff.sideBarOnRight ? searchField : pinButton).forceActiveFocus(
+                        (kickoff.sideBarOnRight ? kickoff.searchField : pinButton).forceActiveFocus(
                             Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
                     }
                     onClicked: Plasmoid.internalAction("configure").trigger()

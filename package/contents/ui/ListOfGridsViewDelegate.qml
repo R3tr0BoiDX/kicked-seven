@@ -45,7 +45,7 @@ KickoffGridView {
         height: root.view.cellHeight
         active: root.view.activeFocus
             || (kickoff.contentArea === root
-                && kickoff.searchField.activeFocus)
+                && (kickoff.searchField?.activeFocus ?? false))
     }
 
     delegate: KickoffGridDelegate {

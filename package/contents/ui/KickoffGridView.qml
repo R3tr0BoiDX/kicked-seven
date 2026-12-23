@@ -142,7 +142,7 @@ EmptyPage {
 
             active: view.activeFocus
                 || (kickoff.contentArea === root
-                    && kickoff.searchField.activeFocus)
+                    && (kickoff.searchField?.activeFocus ?? false))
 
             width: view.cellWidth
             height: view.cellHeight
