@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2021 Noah Davis <noahadvs@gmail.com>
+ * SPDX-FileCopyrightText: 2026 Kicked Seven contributors
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
 

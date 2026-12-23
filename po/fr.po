@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Kicked Seven contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
+# This file is distributed under the same license as Kicked Seven.
+#
 # French translations of the strings Kicked Seven adds on top of Kickoff.
 # Kickoff's own strings come from its installed catalog (see tools/build.sh).
 # Entries marked "machine-drafted" are drafts that still need a native speaker's review.

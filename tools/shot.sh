@@ -1,4 +1,7 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Kicked Seven contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
 # Screenshot the open menu: plasmoidviewer runs offscreen and the popup grabs itself (your desktop is not touched).
 # usage: [SHOT_JS="kickoff.allPrograms = true"] [SHOT_JS2=...] [SHOT_JS3=...] tools/shot.sh OUT.png [WIDTHxHEIGHT]
 # SHOT_LANG=fr shows another language. SHOT_PAGE=ConfigSidebar.qml shoots that settings page instead (as kickoff.shotPage, its cfg_ values loaded).

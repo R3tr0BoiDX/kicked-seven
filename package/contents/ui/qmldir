@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: The Kickoff authors (see main.qml)
+# SPDX-FileCopyrightText: 2026 Kicked Seven contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 singleton KickoffSingleton 1.0 KickoffSingleton.qml
 singleton ActionMenu 1.0 ActionMenu.qml
 AbstractKickoffItemDelegate 1.0 AbstractKickoffItemDelegate.qml

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Kicked Seven contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+//
 // Runnable checks for the plain-JS logic: node tools/check.js
 const fs = require("fs"), assert = require("assert");
 eval(fs.readFileSync(__dirname + "/../package/contents/ui/code/power.js", "utf8").replace(".pragma library", ""));

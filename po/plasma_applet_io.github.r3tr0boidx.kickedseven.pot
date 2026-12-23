@@ -1,14 +1,13 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the kicked-seven package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# SPDX-FileCopyrightText: 2026 Kicked Seven contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
+# This file is distributed under the same license as Kicked Seven.
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: kicked-seven\n"
-"Report-Msgid-Bugs-To: https://github.com/r3tr0boidx/kicked-seven/issues\n"
-"POT-Creation-Date: 2026-12-24 00:39+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/R3tr0BoiDX/kicked-seven/issues\n"
+"POT-Creation-Date: 2026-12-24 00:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,25 +16,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: contents/config/config.qml:13
+#: contents/config/config.qml:14
 #, kde-format
 msgctxt "@title:group for configuration dialog page"
 msgid "General"
 msgstr ""
 
-#: contents/config/config.qml:18
+#: contents/config/config.qml:19
 #, kde-format
 msgctxt "@title:group for configuration dialog page"
 msgid "Layout"
 msgstr ""
 
-#: contents/config/config.qml:23
+#: contents/config/config.qml:24
 #, kde-format
 msgctxt "@title:group for configuration dialog page"
 msgid "Sidebar"
 msgstr ""
 
-#: contents/config/config.qml:28
+#: contents/config/config.qml:29
 #, kde-format
 msgctxt "@title:group for configuration dialog page"
 msgid "Power"
@@ -76,19 +75,19 @@ msgstr ""
 msgid "Show in Favorites"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:43
+#: contents/ui/ConfigGeneral.qml:44
 #, kde-format
 msgctxt "@label prefix for icon-only button"
 msgid "Icon:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:49
+#: contents/ui/ConfigGeneral.qml:50
 #, kde-format
 msgctxt "@action:button"
 msgid "Change Application Launcher's icon"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:50
+#: contents/ui/ConfigGeneral.qml:51
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -96,97 +95,97 @@ msgid ""
 "to the default icon."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:54
+#: contents/ui/ConfigGeneral.qml:55
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Icon name is \"%1\""
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:89
+#: contents/ui/ConfigGeneral.qml:90
 #, kde-format
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose…"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:91
+#: contents/ui/ConfigGeneral.qml:92
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid "Choose an icon for Application Launcher"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:95
+#: contents/ui/ConfigGeneral.qml:96
 #, kde-format
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Reset to default icon"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:101
+#: contents/ui/ConfigGeneral.qml:102
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove icon"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:112
+#: contents/ui/ConfigGeneral.qml:113
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Text label:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:114
+#: contents/ui/ConfigGeneral.qml:115
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Type here to add a text label"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:128
+#: contents/ui/ConfigGeneral.qml:129
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset menu label"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:141
+#: contents/ui/ConfigGeneral.qml:142
 #, kde-format
 msgctxt "@info"
 msgid "A text label cannot be set when the Panel is vertical."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:153
+#: contents/ui/ConfigGeneral.qml:154
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Show applications as:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:155
+#: contents/ui/ConfigGeneral.qml:156
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Name only"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:155
+#: contents/ui/ConfigGeneral.qml:156
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Description only"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:155
+#: contents/ui/ConfigGeneral.qml:156
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Name (Description)"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:155
+#: contents/ui/ConfigGeneral.qml:156
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Description (Name)"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:162
+#: contents/ui/ConfigGeneral.qml:163
 #, kde-format
 msgctxt "@option:check"
 msgid "Sort applications alphabetically"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:166
+#: contents/ui/ConfigGeneral.qml:167
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -194,43 +193,43 @@ msgid ""
 "the favorites page."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:172
+#: contents/ui/ConfigGeneral.qml:173
 #, kde-format
 msgctxt "@option:check"
 msgid "Highlight newly installed applications"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:177
+#: contents/ui/ConfigGeneral.qml:178
 #, kde-format
 msgctxt "@option:check"
 msgid "Switch categories when hovering over them"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:185
+#: contents/ui/ConfigGeneral.qml:186
 #, kde-format
 msgctxt "@option:check followed by a time"
 msgid "Wait before switching:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:193
+#: contents/ui/ConfigGeneral.qml:194
 #, kde-format
 msgctxt "@item:valuesuffix milliseconds"
 msgid "%1 ms"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:197
+#: contents/ui/ConfigGeneral.qml:198
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid "How long the mouse has to rest on a category before it opens."
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:203
+#: contents/ui/ConfigGeneral.qml:204
 #, kde-format
 msgctxt "@option:check"
 msgid "Show the hovered sidebar entry's icon in place of the avatar"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:209
+#: contents/ui/ConfigGeneral.qml:210
 #, kde-format
 msgctxt "@action:button opens plasmasearch kcm"
 msgid "Configure Search Plugins…"
@@ -570,25 +569,25 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: contents/ui/FullRepresentation.qml:144
+#: contents/ui/FullRepresentation.qml:145
 #, kde-format
 msgctxt "@action:button %1 is what was typed into the search field"
 msgid "Search the web for “%1”"
 msgstr ""
 
-#: contents/ui/FullRepresentation.qml:202
+#: contents/ui/FullRepresentation.qml:203
 #, kde-format
 msgctxt "@info:status"
 msgid "No matches"
 msgstr ""
 
-#: contents/ui/Header.qml:89
+#: contents/ui/Header.qml:90
 #, kde-format
 msgctxt "@action:button icon-only, for tooltip/Accessible"
 msgid "Open user settings"
 msgstr ""
 
-#: contents/ui/Header.qml:268
+#: contents/ui/Header.qml:269
 #, kde-format
 msgctxt ""
 "@action:button Pin widget open if it loses focus, icon-only button, for "
@@ -596,49 +595,49 @@ msgctxt ""
 msgid "Keep Open"
 msgstr ""
 
-#: contents/ui/KickoffGridDelegate.qml:64
+#: contents/ui/KickoffGridDelegate.qml:65
 #, kde-format
 msgctxt "@label Newly installed app, badge, keep short"
 msgid "New!"
 msgstr ""
 
-#: contents/ui/KickoffGridDelegate.qml:65
+#: contents/ui/KickoffGridDelegate.qml:66
 #, kde-format
 msgctxt "@label Accessible name for badge"
 msgid "Newly installed application"
 msgstr ""
 
-#: contents/ui/KickoffGridView.qml:115
+#: contents/ui/KickoffGridView.qml:116
 #, kde-format
 msgctxt "@info:whatsthis Accessible description"
 msgid "Grid with %1 rows, %2 columns"
 msgstr ""
 
-#: contents/ui/KickoffListDelegate.qml:125
+#: contents/ui/KickoffListDelegate.qml:126
 #, kde-format
 msgctxt "Newly installed app, badge, keep short"
 msgid "New!"
 msgstr ""
 
-#: contents/ui/KickoffListDelegate.qml:126
+#: contents/ui/KickoffListDelegate.qml:127
 #, kde-format
 msgctxt "@info:whatsthis Accessible description for badge"
 msgid "There is a newly installed application in this category"
 msgstr ""
 
-#: contents/ui/KickoffListDelegate.qml:127
+#: contents/ui/KickoffListDelegate.qml:128
 #, kde-format
 msgctxt "@info:whatsthis Accessible description for badge"
 msgid "Newly installed application"
 msgstr ""
 
-#: contents/ui/LeaveButtons.qml:211
+#: contents/ui/LeaveButtons.qml:212
 #, kde-format
 msgctxt "@title:menu menubutton"
 msgid "More"
 msgstr ""
 
-#: contents/ui/main.qml:433
+#: contents/ui/main.qml:434
 #, kde-format
 msgctxt "@action:inmenu launches kmenuedit"
 msgid "Edit Applications…"

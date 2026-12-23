@@ -4,6 +4,7 @@
     SPDX-FileCopyrightText: 2021 Mikel Johnson <mikel5764@gmail.com>
     SPDX-FileCopyrightText: 2021 Noah Davis <noahadvs@gmail.com>
     SPDX-FileCopyrightText: 2024 ivan tkachenko <me@ratijas.tk>
+    SPDX-FileCopyrightText: 2026 Kicked Seven contributors
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
