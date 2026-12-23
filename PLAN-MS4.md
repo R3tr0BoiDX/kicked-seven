@@ -42,7 +42,7 @@ Every step ends with a check through `tools/shot.sh` and one commit.
 
 ## Status (2026-12-23)
 
-Steps 1–6 are done, one commit each. Step 7 (real use) is open. All checks so far ran in the offscreen viewer.
+All steps are done. Steps 1–6 were checked in the offscreen viewer; step 7 (real use on the panel, with Bottom switched on) passed without fixes.
 
 - The Tab order at the bottom is one list, `tab()` in `SearchFooter.qml`.
 - At the minimum size in German, two power buttons keep their captions; three or more lose them.
