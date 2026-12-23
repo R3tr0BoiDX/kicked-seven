@@ -42,6 +42,10 @@ PlasmaExtras.PlasmoidHeading {
         // Set input focus depending on whether layout order matches focus chain order
         // normalTarget is optional
         const reason = event.key == Qt.Key_Tab ? Qt.TabFocusReason : Qt.BacktabFocusReason
+        if (kickoff.searchAtBottom) { // Kicked Seven: it has its own order
+            kickoff.footer.tab(reason === Qt.BacktabFocusReason)
+            return
+        }
         if (kickoff.paneSwap) {
             invertedTarget.forceActiveFocus(reason)
         } else if (normalTarget !== undefined) {
@@ -99,12 +103,12 @@ PlasmaExtras.PlasmoidHeading {
                     }
                     Keys.onLeftPressed: event => {
                         if (kickoff.sideBarOnRight) {
-                            kickoff.searchField.forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
+                            (kickoff.searchAtBottom ? configureButton : kickoff.searchField).forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
                         }
                     }
                     Keys.onRightPressed: event => {
                         if (!kickoff.sideBarOnRight) {
-                            kickoff.searchField.forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
+                            (kickoff.searchAtBottom ? configureButton : kickoff.searchField).forceActiveFocus(Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
                         }
                     }
                     Keys.onDownPressed: event => {
@@ -247,11 +251,11 @@ PlasmaExtras.PlasmoidHeading {
                         tabSetFocus(event, nextItemInFocusChain());
                     }
                     Keys.onLeftPressed: event => {
-                        (kickoff.sideBarOnRight ? pinButton : kickoff.searchField).forceActiveFocus(
+                        (kickoff.sideBarOnRight ? pinButton : kickoff.searchAtBottom ? avatar : kickoff.searchField).forceActiveFocus(
                             Application.layoutDirection == Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
                     }
                     Keys.onRightPressed: event => {
-                        (kickoff.sideBarOnRight ? kickoff.searchField : pinButton).forceActiveFocus(
+                        (!kickoff.sideBarOnRight ? pinButton : kickoff.searchAtBottom ? avatar : kickoff.searchField).forceActiveFocus(
                             Application.layoutDirection == Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
                     }
                     onClicked: Plasmoid.internalAction("configure").trigger()

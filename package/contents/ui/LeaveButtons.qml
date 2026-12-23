@@ -60,6 +60,36 @@ RowLayout {
         }
     }
 
+    // Kicked Seven: what the keyboard can reach, in order
+    function focusItems(): var {
+        const items = [];
+        for (let i = 0; i < buttonRepeater.count && !__layout.collapseActionButtons; i++) {
+            items.push(buttonRepeater.itemAt(i));
+        }
+        return overflowMenuButtonIconOnly.visible ? items.concat(overflowMenuButtonIconOnly) : items;
+    }
+    // Kicked Seven: Left/Right with search at the bottom: past the end on the field's side to the field, at the other end
+    // nowhere. With search on top it returns false and does nothing.
+    function arrow(button: Item, toRight: bool): bool {
+        if (!kickoff.searchAtBottom) {
+            return false;
+        }
+        const items = focusItems();
+        const next = items[items.indexOf(button) + (toRight === (Application.layoutDirection == Qt.LeftToRight) ? 1 : -1)];
+        if (next) {
+            next.forceActiveFocus(Qt.TabFocusReason);
+        } else if (toRight !== kickoff.footer.powerOnRight) {
+            kickoff.searchField.forceActiveFocus(Qt.TabFocusReason);
+        }
+        return true;
+    }
+    function backtab(event: KeyEvent): void {
+        event.accepted = kickoff.searchAtBottom;
+        if (event.accepted) {
+            kickoff.footer.tab(true);
+        }
+    }
+
     readonly property var __layout: {
         const allActionsArePrimary = buttonActions.length === actions.length;
         let configuredImplicitWidth_IconOnly = buttonsRepeaterRow.implicitWidth;
@@ -122,6 +152,7 @@ RowLayout {
 
             model: root.buttonActions
             delegate: PC3.ToolButton {
+                id: actionButton
                 required property int index
                 required property var modelData
 
@@ -141,7 +172,11 @@ RowLayout {
                         event.accepted = false
                     }
                 }
+                Keys.onBacktabPressed: event => root.backtab(event)
                 Keys.onLeftPressed: event => {
+                    if (root.arrow(actionButton, false)) {
+                        return
+                    }
                     if (Application.layoutDirection === Qt.LeftToRight) {
                         nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
                     } else if (index < buttonRepeater.count - 1 || root.__layout.overflowMenuButtonIsVisible) {
@@ -149,6 +184,9 @@ RowLayout {
                     }
                 }
                 Keys.onRightPressed: event => {
+                    if (root.arrow(actionButton, true)) {
+                        return
+                    }
                     if (Application.layoutDirection === Qt.RightToLeft) {
                         nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
                     } else if (index < buttonRepeater.count - 1 || root.__layout.overflowMenuButtonIsVisible) {
@@ -165,6 +203,7 @@ RowLayout {
     // button with different display modes to calculate the layout properly
     // without binding loops.
     component OverflowMenuButton : PC3.ToolButton {
+        id: overflowButton
         Accessible.role: Accessible.ButtonMenu
         icon.width: Kirigami.Units.iconSizes.smallMedium
         icon.height: Kirigami.Units.iconSizes.smallMedium
@@ -175,13 +214,14 @@ RowLayout {
         Keys.onTabPressed: event => {
             kickoff.firstHeaderItem.forceActiveFocus(Qt.TabFocusReason);
         }
+        Keys.onBacktabPressed: event => root.backtab(event)
         Keys.onLeftPressed: event => {
-            if (!mirrored) {
+            if (!root.arrow(overflowButton, false) && !mirrored) {
                 nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
             }
         }
         Keys.onRightPressed: event => {
-            if (mirrored) {
+            if (!root.arrow(overflowButton, true) && mirrored) {
                 nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
             }
         }

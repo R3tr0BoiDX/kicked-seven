@@ -105,18 +105,28 @@ EmptyPage {
                 section.property: "group"
                 activeFocusOnTab: true
                 Keys.onTabPressed: event => {
-                    kickoff.firstHeaderItem.forceActiveFocus(Qt.TabFocusReason);
+                    if (kickoff.searchAtBottom) {
+                        kickoff.footer.tab(false)
+                    } else {
+                        kickoff.firstHeaderItem.forceActiveFocus(Qt.TabFocusReason);
+                    }
                 }
                 Keys.onBacktabPressed: event => {
-                    kickoff.lastHeaderItem.forceActiveFocus(Qt.BacktabFocusReason);
+                    if (kickoff.searchAtBottom) {
+                        kickoff.footer.tab(true)
+                    } else {
+                        kickoff.lastHeaderItem.forceActiveFocus(Qt.BacktabFocusReason);
+                    }
                 }
+                readonly property Item above: kickoff.searchAtBottom ? kickoff.header.pinButton : kickoff.searchField
                 Keys.onUpPressed: event => {
-                    kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+                    above.forceActiveFocus(Qt.BacktabFocusReason)
                 }
-                // Kicked Seven: Down past the last result goes to the web search entry
+                // Kicked Seven: Down past the last result goes to the web search entry, or to the field below
                 Keys.onDownPressed: event => {
-                    if (searchView.view.footerItem) {
-                        searchView.view.footerItem.forceActiveFocus(Qt.TabFocusReason)
+                    const below = searchView.view.footerItem ?? (kickoff.searchAtBottom ? kickoff.searchField : null)
+                    if (below) {
+                        below.forceActiveFocus(Qt.TabFocusReason)
                     }
                 }
                 view.footer: Plasmoid.configuration.webSearchEntry ? webSearchEntry : null
@@ -140,18 +150,39 @@ EmptyPage {
                         onClicked: kickoff.webSearch(kickoff.searchField.text)
                         Keys.onReturnPressed: clicked()
                         Keys.onEnterPressed: clicked()
+                        Keys.onTabPressed: event => {
+                            event.accepted = kickoff.searchAtBottom
+                            if (event.accepted) {
+                                kickoff.footer.tab(false)
+                            }
+                        }
+                        Keys.onBacktabPressed: event => {
+                            event.accepted = kickoff.searchAtBottom
+                            if (event.accepted) {
+                                kickoff.footer.tab(true)
+                            }
+                        }
+                        Keys.onDownPressed: event => {
+                            event.accepted = kickoff.searchAtBottom
+                            if (event.accepted) {
+                                kickoff.searchField.forceActiveFocus(Qt.TabFocusReason)
+                            }
+                        }
                         Keys.onUpPressed: {
                             if (searchView.count > 0) {
                                 searchView.currentIndex = searchView.count - 1
                                 searchView.currentItem.forceActiveFocus(Qt.BacktabFocusReason)
                             } else {
-                                kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+                                searchView.above.forceActiveFocus(Qt.BacktabFocusReason)
                             }
                         }
                     }
                 }
                 T.StackView.onActivated: {
                     kickoff.sideBar = null
+                    if (kickoff.searchAtBottom) { // the hidden page would take the keys; with search on top it still does
+                        kickoff.page = null
+                    }
                     kickoff.contentArea = searchView
                 }
 

@@ -29,6 +29,15 @@ EmptyPage {
     property alias view: view
     property real cellSize: KickoffSingleton.gridCellSize // Kicked Seven: smaller for compact grids
 
+    // Kicked Seven: Up from what's below, with search at the bottom
+    function focusLast(): void {
+        view.movedWithKeyboard = true // or the item that scrolls under the mouse gets selected
+        movedWithKeyboardTimer.restart()
+        currentIndex = count - 1
+        const last = currentItem ?? view
+        last.forceActiveFocus(Qt.BacktabFocusReason)
+    }
+
     clip: view.height < view.contentHeight
 
     header: MouseArea {

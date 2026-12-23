@@ -15,6 +15,11 @@ KickoffListView {
 
     required property Kicker.AppsModel gridModel
 
+    function focusLast(): void { // the last app of the last letter
+        currentIndex = count - 1
+        currentItem?.focusLast()
+    }
+
     highlight: null // highlight off since it otherwise highlights a whole section
     model: gridModel?.sections ?? null // avoid error while page is switched
     section.property: "section"

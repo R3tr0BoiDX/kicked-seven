@@ -55,6 +55,10 @@ FocusScope {
 
     // Tab and Backtab walk the panes, then go on to the footer or back to the header
     function tab(pane: Item, back: bool): void {
+        if (kickoff.searchAtBottom) {
+            kickoff.footer.tab(back);
+            return;
+        }
         const next = panes[panes.indexOf(pane) + (back ? -1 : 1)];
         if (next) {
             next.item.forceActiveFocus(back ? Qt.BacktabFocusReason : Qt.TabFocusReason); // not the Loader: it keeps the focus itself
@@ -72,6 +76,11 @@ FocusScope {
         } else {
             event.accepted = false;
         }
+    }
+    // Up goes to the search field, or to the header with search at the bottom: pin above the content, avatar above the other panes
+    function up(pane: Item): void {
+        (!kickoff.searchAtBottom ? kickoff.searchField : pane === contentAreaLoader ? kickoff.header.pinButton : kickoff.header.avatar)
+            .forceActiveFocus(Qt.BacktabFocusReason);
     }
     // Down goes to the footer: All Programs under the content, the power buttons under the other panes
     function down(pane: Item): void {
@@ -94,7 +103,7 @@ FocusScope {
             Keys.onBacktabPressed: event => root.tab(extraLoader, true)
             Keys.onLeftPressed: event => root.arrow(extraLoader, event, false)
             Keys.onRightPressed: event => root.arrow(extraLoader, event, true)
-            Keys.onUpPressed: event => kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+            Keys.onUpPressed: event => root.up(extraLoader)
             Keys.onDownPressed: event => root.down(extraLoader)
         }
         KSvg.SvgItem {
@@ -121,7 +130,7 @@ FocusScope {
                 Keys.onBacktabPressed: event => root.tab(sideBarLoader, true)
                 Keys.onLeftPressed: event => root.arrow(sideBarLoader, event, false)
                 Keys.onRightPressed: event => root.arrow(sideBarLoader, event, true)
-                Keys.onUpPressed: event => kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+                Keys.onUpPressed: event => root.up(sideBarLoader)
                 Keys.onDownPressed: event => root.down(sideBarLoader)
             }
         }
@@ -153,7 +162,7 @@ FocusScope {
                         root.arrow(contentAreaLoader, event, true);
                     }
                 }
-                Keys.onUpPressed: event => kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+                Keys.onUpPressed: event => root.up(contentAreaLoader)
                 Keys.onDownPressed: event => root.down(contentAreaLoader)
             }
             // Kicked Seven: with search at the bottom, All Programs / Back moves up here from the footer
@@ -171,6 +180,15 @@ FocusScope {
                 Layout.bottomMargin: Kirigami.Units.smallSpacing
                 Layout.leftMargin: kickoff.backgroundMetrics.leftPadding
                 Layout.rightMargin: kickoff.backgroundMetrics.rightPadding
+                Keys.onTabPressed: event => kickoff.footer.tab(false)
+                Keys.onBacktabPressed: event => kickoff.footer.tab(true)
+                Keys.onUpPressed: event => kickoff.contentArea.focusLast()
+                Keys.onDownPressed: event => kickoff.searchField.forceActiveFocus(Qt.TabFocusReason)
+                // to the pane next to it; at the edge nowhere, or the key would end up in the list
+                Keys.onLeftPressed: event => { root.arrow(contentAreaLoader, event, false); event.accepted = true; }
+                Keys.onRightPressed: event => { root.arrow(contentAreaLoader, event, true); event.accepted = true; }
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
             }
         }
     }

@@ -37,14 +37,31 @@ PlasmaExtras.SearchField {
     }
     Keys.priority: Keys.AfterItem
     Keys.forwardTo: {
+        const first = kickoff.searchAtBottom ? [upCatcher] : []
         if (kickoff.contentArea === null) {
-            return []
+            return first
         }
         if (kickoff.contentArea instanceof ListOfGridsView) {
             // forward to grid inside of list, or down will skip the whole grid'
-            return [kickoff.contentArea.view.currentItem?.view, kickoff.contentArea.view]
+            return [...first, kickoff.contentArea.view.currentItem?.view, kickoff.contentArea.view]
         }
-        return kickoff.contentArea.view
+        return [...first, kickoff.contentArea.view]
+    }
+    // Kicked Seven: at the bottom, Up goes to what's right above instead of moving the list's selection: All Programs,
+    // or while searching the web search entry or the last result. It gets the key before the list does.
+    Item {
+        id: upCatcher
+        Keys.onUpPressed: event => {
+            if (!root.activeFocus) {
+                return // forwarded from the header, which has nothing above it
+            }
+            const above = kickoff.footer.tabBar ?? kickoff.contentArea?.view.footerItem
+            if (above) {
+                above.forceActiveFocus(Qt.BacktabFocusReason)
+            } else if (kickoff.contentArea?.count > 0) {
+                kickoff.contentArea.focusLast()
+            }
+        }
     }
 
     Keys.onTabPressed: event => {
@@ -63,13 +80,21 @@ PlasmaExtras.SearchField {
         }
     }
     Keys.onLeftPressed: event => {
-        if (activeFocus) {
+        if (kickoff.searchAtBottom) {
+            if (activeFocus) {
+                kickoff.footer.leaveField(false)
+            }
+        } else if (activeFocus) {
             (kickoff.sideBarOnRight ? kickoff.header.configureButton : kickoff.header.avatar).forceActiveFocus(
                 Application.layoutDirection === Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
         }
     }
     Keys.onRightPressed: event => {
-        if (activeFocus) {
+        if (kickoff.searchAtBottom) {
+            if (activeFocus) {
+                kickoff.footer.leaveField(true)
+            }
+        } else if (activeFocus) {
             (kickoff.sideBarOnRight ? kickoff.header.avatar : kickoff.header.configureButton).forceActiveFocus(
                 Application.layoutDirection === Qt.RightToLeft ? Qt.BacktabFocusReason : Qt.TabFocusReason)
         }
