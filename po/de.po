@@ -364,6 +364,21 @@ msgid "Search"
 msgstr "Suche"
 
 #, kde-format
+msgctxt "@label where the search field is"
+msgid "Position:"
+msgstr "Position:"
+
+#, kde-format
+msgctxt "@option:radio search position"
+msgid "Top"
+msgstr "Oben"
+
+#, kde-format
+msgctxt "@option:radio search position"
+msgid "Bottom"
+msgstr "Unten"
+
+#, kde-format
 msgctxt "@option:check"
 msgid "Offer a web search entry"
 msgstr "Eintrag für die Websuche anbieten"

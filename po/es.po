@@ -445,6 +445,24 @@ msgstr "Búsqueda"
 
 #. machine-drafted
 #, kde-format
+msgctxt "@label where the search field is"
+msgid "Position:"
+msgstr "Posición:"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio search position"
+msgid "Top"
+msgstr "Arriba"
+
+#. machine-drafted
+#, kde-format
+msgctxt "@option:radio search position"
+msgid "Bottom"
+msgstr "Abajo"
+
+#. machine-drafted
+#, kde-format
 msgctxt "@option:check"
 msgid "Offer a web search entry"
 msgstr "Ofrecer una búsqueda en la web"
