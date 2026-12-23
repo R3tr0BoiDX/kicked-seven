@@ -113,6 +113,10 @@
             <label>Kicked Seven: smaller search result icons</label>
             <default>false</default>
         </entry>
+        <entry name="searchBottom" type="Bool">
+            <label>Kicked Seven: put the search field at the bottom, next to the power buttons</label>
+            <default>false</default>
+        </entry>
         <entry name="allProgramsStyle" type="Int">
             <label>Kicked Seven: All Programs style: 0 = replace the home view, 1 = three columns, 2 = tree</label>
             <default>0</default>

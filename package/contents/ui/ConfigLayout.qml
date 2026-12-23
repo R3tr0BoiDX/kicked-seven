@@ -28,6 +28,7 @@ KCM.SimpleKCM {
     property bool cfg_recentApps
     property bool cfg_recentFiles
     property int cfg_recentOrdering
+    property bool cfg_searchBottom
     property bool cfg_searchCompact
     property bool cfg_webSearchEntry
 
@@ -42,7 +43,7 @@ KCM.SimpleKCM {
     readonly property string favKind: cfg_favoritesGrid ? "grid" : "list"
     readonly property string appsKind: cfg_applicationsGrid ? "grid" : "list"
 
-    // a row of cards, one per option ({text, columns, value})
+    // a row of cards, one per option ({text, columns, value}, and searchBottom or sidebarLeft where the option sets it)
     component Choice: RowLayout {
         id: choice
         property var options: []
@@ -57,6 +58,8 @@ KCM.SimpleKCM {
                 text: modelData.text
                 columns: modelData.columns
                 compact: choice.compact
+                searchBottom: modelData.searchBottom ?? root.cfg_searchBottom
+                sidebarLeft: modelData.sidebarLeft ?? root.cfg_sidebarLeft
                 checked: choice.value === modelData.value
                 onClicked: choice.picked(modelData.value)
             }
@@ -83,8 +86,8 @@ KCM.SimpleKCM {
             compact: root.cfg_favoritesCompact
             value: root.cfg_sidebarLeft
             options: [
-                {text: i18nc("@option:radio sidebar position", "Left"), value: true, columns: root.pair(root.favKind, "side", true)},
-                {text: i18nc("@option:radio sidebar position", "Right"), value: false, columns: root.pair(root.favKind, "side", false)},
+                {text: i18nc("@option:radio sidebar position", "Left"), value: true, sidebarLeft: true, columns: root.pair(root.favKind, "side", true)},
+                {text: i18nc("@option:radio sidebar position", "Right"), value: false, sidebarLeft: false, columns: root.pair(root.favKind, "side", false)},
             ]
             onPicked: value => root.cfg_sidebarLeft = value
         }
@@ -178,6 +181,17 @@ KCM.SimpleKCM {
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
             Kirigami.FormData.label: i18nc("@title:group", "Search")
+        }
+        Choice {
+            Kirigami.FormData.label: i18nc("@label where the search field is", "Position:")
+            enabled: false // not built yet
+            compact: root.cfg_favoritesCompact
+            value: root.cfg_searchBottom
+            options: [
+                {text: i18nc("@option:radio search position", "Top"), value: false, searchBottom: false, columns: root.pair(root.favKind, "side", root.cfg_sidebarLeft)},
+                {text: i18nc("@option:radio search position", "Bottom"), value: true, searchBottom: true, columns: root.pair(root.favKind, "side", root.cfg_sidebarLeft)},
+            ]
+            onPicked: value => root.cfg_searchBottom = value
         }
         CompactBox {
             value: root.cfg_searchCompact

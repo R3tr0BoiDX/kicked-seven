@@ -18,6 +18,8 @@ QQC2.AbstractButton {
 
     property var columns: []
     property bool compact: false // smaller icons in "list" and "grid"
+    property bool searchBottom: false // the search field sits in the footer bar instead of the header bar
+    property bool sidebarLeft: false // the footer bar mirrors with the sidebar
 
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
@@ -57,6 +59,14 @@ QQC2.AbstractButton {
             // header and footer bars
             Rectangle { x: frame.u; y: frame.u; width: frame.width - 2 * x; height: frame.u * 2; radius: frame.u / 2; color: frame.faint }
             Rectangle { x: frame.u; y: frame.height - frame.u * 3; width: frame.width - 2 * x; height: frame.u * 2; radius: frame.u / 2; color: frame.faint }
+            Rectangle { // the search field: after the pin and gear, or in the footer under the favourites
+                x: !root.searchBottom ? frame.u * 5 : root.sidebarLeft ? frame.width - width - frame.u * 1.5 : frame.u * 1.5
+                y: root.searchBottom ? frame.height - frame.u * 2.5 : frame.u * 1.5
+                width: frame.u * (root.searchBottom ? 13 : 10)
+                height: frame.u
+                radius: height / 2
+                color: frame.ink
+            }
 
             Row {
                 id: body
