@@ -12,4 +12,6 @@ PC3.ToolButton {
     text: kickoff.allPrograms ? i18n("Back") : i18n("All Programs")
     icon.name: kickoff.allPrograms ? "go-previous" : "go-next"
     onClicked: kickoff.allPrograms = !kickoff.allPrograms
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
 }

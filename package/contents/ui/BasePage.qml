@@ -187,8 +187,6 @@ FocusScope {
                 // to the pane next to it; at the edge nowhere, or the key would end up in the list
                 Keys.onLeftPressed: event => { root.arrow(contentAreaLoader, event, false); event.accepted = true; }
                 Keys.onRightPressed: event => { root.arrow(contentAreaLoader, event, true); event.accepted = true; }
-                Keys.onReturnPressed: clicked()
-                Keys.onEnterPressed: clicked()
             }
         }
     }

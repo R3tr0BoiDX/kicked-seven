@@ -24,7 +24,7 @@ bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --tm
     --tmpfs /home --dir /home/sam --bind "$tmp/config" /home/sam/.config \
     --ro-bind "$tmp/passwd" /etc/passwd --ro-bind "$tmp/apps" /usr/share/applications \
     --ro-bind "$root" "$root" --bind "$out" "$out" --chdir "$root" \
-    --clearenv --setenv PATH /usr/bin:/bin --setenv HOME /home/sam --setenv USER sam --setenv XDG_RUNTIME_DIR "/run/user/$uid" --setenv XDG_CONFIG_DIRS /etc/xdg \
+    --clearenv --setenv PATH /usr/bin:/bin:/usr/games --setenv HOME /home/sam --setenv USER sam --setenv XDG_RUNTIME_DIR "/run/user/$uid" --setenv XDG_CONFIG_DIRS /etc/xdg \
     --setenv XDG_DATA_DIRS /usr/share --setenv LANG en_US.UTF-8 \
     --setenv XDG_CURRENT_DESKTOP KDE --setenv XDG_MENU_PREFIX plasma- --setenv KDE_FULL_SESSION true --setenv KDE_SESSION_VERSION 6 \
     --setenv SHOT_JS "$SHOT_JS" --setenv SHOT_JS2 "$SHOT_JS2" --setenv SHOT_JS3 "$SHOT_JS3" \
