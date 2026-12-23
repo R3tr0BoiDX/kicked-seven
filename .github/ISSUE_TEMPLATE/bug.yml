@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Kicked Seven contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: Bug report
+description: Something in the menu or its settings doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: What you did, what you expected and what you got. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kicked Seven version
+      placeholder: "0.9"
+    validations:
+      required: true
+  - type: input
+    id: plasma
+    attributes:
+      label: Plasma version
+      description: System Settings → About this System
+      placeholder: 6.6.7
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution
+      placeholder: Kubuntu 26.04
+    validations:
+      required: true
+  - type: dropdown
+    id: style
+    attributes:
+      label: All Programs style
+      options: [Replace (default), Three columns, Tree]
+    validations:
+      required: true
+  - type: dropdown
+    id: search
+    attributes:
+      label: Search position
+      options: [Top (default), Bottom]
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Other changed settings, or log output
+      description: "For the log: `journalctl --user -b -t plasmashell | grep kickedseven`"
