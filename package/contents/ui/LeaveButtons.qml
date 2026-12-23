@@ -46,6 +46,10 @@ RowLayout {
         }
         return all.sort((a, b) => a.position - b.position);
     }
+    // Kicked Seven: with search at the bottom, a tight row drops the captions before the buttons fold into the menu
+    property bool dropCaptions: false
+    readonly property bool captions: Plasmoid.configuration.showActionButtonCaptions
+        && !(dropCaptions && captionedRow.implicitWidth + (buttonActions.length < actions.length ? overflowMenuButtonIconOnly.implicitWidth + spacing : 0) > maximumWidth)
     readonly property var buttonActions: actions.filter(a => a.button)
     readonly property var menuActions: __layout.collapseActionButtons ? actions : actions.filter(a => !a.button)
 
@@ -85,6 +89,22 @@ RowLayout {
 
     Item {
         Layout.fillWidth: true // Kicked Seven: keep the buttons together on the right
+        // Kicked Seven: an unseen copy of the buttons that always has its captions, to know how wide they'd be
+        RowLayout {
+            id: captionedRow
+            enabled: false
+            opacity: 0 // not visible: false, or the layout wouldn't update its size
+            spacing: root.spacing
+            Repeater {
+                model: root.dropCaptions ? root.buttonActions : []
+                delegate: PC3.ToolButton {
+                    required property var modelData
+                    text: modelData.display
+                    icon.name: modelData.decoration
+                    Accessible.ignored: true
+                }
+            }
+        }
     }
 
     RowLayout {
@@ -95,6 +115,8 @@ RowLayout {
         enabled: !root.__layout.collapseActionButtons
         opacity: !root.__layout.collapseActionButtons ? 1 : 0
         spacing: parent.spacing
+        Layout.minimumWidth: 0
+        Layout.maximumWidth: root.__layout.collapseActionButtons ? 0 : Infinity // Kicked Seven: folded, it takes no space
         Repeater {
             id: buttonRepeater
 
@@ -106,7 +128,7 @@ RowLayout {
                 text: modelData.display
                 icon.name: modelData.decoration
                 onClicked: root.trigger(modelData)
-                display: Plasmoid.configuration.showActionButtonCaptions ? PC3.AbstractButton.TextBesideIcon : PC3.AbstractButton.IconOnly;
+                display: root.captions ? PC3.AbstractButton.TextBesideIcon : PC3.AbstractButton.IconOnly;
 
                 PC3.ToolTip.text: text
                 PC3.ToolTip.delay: Kirigami.Units.toolTipDelay

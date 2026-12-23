@@ -42,6 +42,7 @@ PlasmaExtras.PlasmoidHeading {
         LeaveButtons {
             id: powerRow
             Layout.fillWidth: false
+            dropCaptions: true
             maximumWidth: root.availableWidth - field.Layout.minimumWidth - parent.spacing
             Keys.onUpPressed: event => kickoff.outerPane.forceActiveFocus(Qt.BacktabFocusReason)
             Keys.onDownPressed: event => {} // there's nothing below
