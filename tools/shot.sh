@@ -59,7 +59,7 @@ env=$(cat "/proc/$(pgrep -u "$(id -u)" -x plasmashell | head -1)/environ" 2>/dev
 rm -f "$out"
 kpackagetool6 -t Plasma/Applet -r "$shotid" >/dev/null 2>&1 || true
 kpackagetool6 -t Plasma/Applet -i "$tmp/package" >/dev/null
-env $env ${SHOT_LANG:+LANGUAGE=$SHOT_LANG} QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$shotid" -f horizontal -l bottomedge -s "$size" \
+env $env ${SHOT_LANG:+LANGUAGE=$SHOT_LANG} QT_FORCE_STDERR_LOGGING=1 QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$shotid" -f horizontal -l bottomedge -s "$size" \
     </dev/null >"$tmp/pv.log" 2>&1 &
 viewer=$! # it ignores Qt.quit(), so stop it once the picture is there
 while kill -0 $viewer 2>/dev/null && ! grep -q "SHOT saved" "$tmp/pv.log"; do sleep 0.2; done
