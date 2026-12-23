@@ -184,7 +184,6 @@ KCM.SimpleKCM {
         }
         Choice {
             Kirigami.FormData.label: i18nc("@label where the search field is", "Position:")
-            enabled: false // not built yet
             compact: root.cfg_favoritesCompact
             value: root.cfg_searchBottom
             options: [

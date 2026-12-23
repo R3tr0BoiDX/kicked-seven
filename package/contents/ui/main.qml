@@ -165,7 +165,7 @@ PlasmoidItem {
     // Set in FullRepresentation.qml
     property Item header: null
 
-    // Set in Header.qml
+    // Set in MenuSearchField.qml
     // QTBUG Using PC3.TextField as type makes assignment fail
     // "Cannot assign QObject* to TextField_QMLTYPE_8*"
     property Item searchField: null
@@ -175,7 +175,7 @@ PlasmoidItem {
     property Item contentArea: null // is searchView when searching
     property BasePage page: null // Kicked Seven: the page shown, null when searching
 
-    // Set in NormalPage.qml
+    // Set in NormalPage.qml, or in FullRepresentation.qml with search at the bottom
     property Item footer: null
 
     // True when the header's LayoutMirroring diverges from global LayoutMirroring.
@@ -187,6 +187,16 @@ PlasmoidItem {
         if (!kickoff.expanded) {
             kickoff.allPrograms = false
         }
+    }
+    // Kicked Seven: where the search field is. When the setting changes, both are false until everything has settled, so
+    // the old field and footer go before the new ones load. With both there for a moment, the menu's minimum height
+    // would jump up and back, and Plasma's popup then keeps resizing between the two forever.
+    readonly property bool searchOnTop: !Plasmoid.configuration.searchBottom && !settledSearchBottom
+    readonly property bool searchAtBottom: Plasmoid.configuration.searchBottom && settledSearchBottom
+    property bool settledSearchBottom: false
+    Binding on settledSearchBottom {
+        value: Plasmoid.configuration.searchBottom
+        delayed: true
     }
     readonly property SidebarConfig sidebarConfig: SidebarConfig {}
     property var sidebarEntry: null // set by Sidebar.qml: the entry ({icon, label}) under the mouse or keyboard

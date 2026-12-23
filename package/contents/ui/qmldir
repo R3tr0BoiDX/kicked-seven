@@ -32,3 +32,5 @@ SidebarConfig 1.0 SidebarConfig.qml
 LayoutPictogram 1.0 LayoutPictogram.qml
 AppsTree 1.0 AppsTree.qml
 MenuSearchField 1.0 MenuSearchField.qml
+SearchFooter 1.0 SearchFooter.qml
+AllProgramsButton 1.0 AllProgramsButton.qml

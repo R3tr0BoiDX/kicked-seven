@@ -55,7 +55,7 @@ PlasmaExtras.PlasmoidHeading {
         Item {
             id: layoutContainer
 
-            height: Math.max(searchLoader.implicitHeight, configureButton.implicitHeight)
+            height: Math.max(searchLoader.item?.implicitHeight ?? 0, configureButton.implicitHeight)
             anchors {
                 verticalCenter: parent.verticalCenter
                 left: parent.left
@@ -225,7 +225,7 @@ PlasmaExtras.PlasmoidHeading {
                     Layout.fillWidth: true
                     Layout.leftMargin: kickoff.backgroundMetrics.leftPadding
                     focus: true
-                    active: !Plasmoid.configuration.searchBottom
+                    active: kickoff.searchOnTop
                     sourceComponent: MenuSearchField {}
                 }
 

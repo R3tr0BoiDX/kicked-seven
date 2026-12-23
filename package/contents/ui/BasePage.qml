@@ -13,6 +13,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
+import org.kde.kirigami as Kirigami
 import org.kde.ksvg as KSvg
 import org.kde.plasma.plasmoid
 import org.kde.plasma.workspace.trianglemousefilter
@@ -37,6 +38,7 @@ FocusScope {
     property alias contentAreaItem: contentAreaLoader.item
     property alias extraComponent: extraLoader.sourceComponent
     property alias extraItem: extraLoader.item
+    readonly property alias allProgramsButton: allProgramsButton // shown with search at the bottom
 
     property alias implicitSideBarWidth: sideBarLoader.implicitWidth
     property alias implicitSideBarHeight: sideBarLoader.implicitHeight
@@ -131,24 +133,45 @@ FocusScope {
             elementId: "vertical-line"
             svg: KickoffSingleton.lineSvg
         }
-        Loader {
-            id: contentAreaLoader
-            focus: true
+        ColumnLayout {
+            spacing: 0
             Layout.fillWidth: true
             Layout.preferredWidth: root.preferredContentWidth
             Layout.fillHeight: true
-            Keys.onTabPressed: event => root.tab(contentAreaLoader, false)
-            Keys.onBacktabPressed: event => root.tab(contentAreaLoader, true)
-            Keys.onLeftPressed: event => root.arrow(contentAreaLoader, event, false)
-            Keys.onRightPressed: event => {
-                if (root.rightOpensAllPrograms) {
-                    kickoff.allPrograms = true;
-                } else {
-                    root.arrow(contentAreaLoader, event, true);
+            Loader {
+                id: contentAreaLoader
+                focus: true
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Keys.onTabPressed: event => root.tab(contentAreaLoader, false)
+                Keys.onBacktabPressed: event => root.tab(contentAreaLoader, true)
+                Keys.onLeftPressed: event => root.arrow(contentAreaLoader, event, false)
+                Keys.onRightPressed: event => {
+                    if (root.rightOpensAllPrograms) {
+                        kickoff.allPrograms = true;
+                    } else {
+                        root.arrow(contentAreaLoader, event, true);
+                    }
                 }
+                Keys.onUpPressed: event => kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
+                Keys.onDownPressed: event => root.down(contentAreaLoader)
             }
-            Keys.onUpPressed: event => kickoff.searchField.forceActiveFocus(Qt.BacktabFocusReason)
-            Keys.onDownPressed: event => root.down(contentAreaLoader)
+            // Kicked Seven: with search at the bottom, All Programs / Back moves up here from the footer
+            KSvg.SvgItem {
+                visible: allProgramsButton.visible
+                Layout.fillWidth: true
+                implicitHeight: KickoffSingleton.lineSvg.horLineHeight
+                elementId: "horizontal-line"
+                svg: KickoffSingleton.lineSvg
+            }
+            AllProgramsButton {
+                id: allProgramsButton
+                visible: kickoff.searchAtBottom
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                Layout.bottomMargin: Kirigami.Units.smallSpacing
+                Layout.leftMargin: kickoff.backgroundMetrics.leftPadding
+                Layout.rightMargin: kickoff.backgroundMetrics.rightPadding
+            }
         }
     }
 }

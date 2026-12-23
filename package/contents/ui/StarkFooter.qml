@@ -35,11 +35,8 @@ PlasmaExtras.PlasmoidHeading {
         spacing: kickoff.backgroundMetrics.spacing
         LayoutMirroring.enabled: Plasmoid.configuration.sidebarLeft
 
-        PC3.ToolButton {
+        AllProgramsButton {
             id: allProgramsButton
-            text: kickoff.allPrograms ? i18n("Back") : i18n("All Programs")
-            icon.name: kickoff.allPrograms ? "go-previous" : "go-next"
-            onClicked: kickoff.allPrograms = !kickoff.allPrograms
             Keys.onUpPressed: event => kickoff.contentArea.forceActiveFocus(Qt.BacktabFocusReason)
             Keys.onBacktabPressed: event => kickoff.lastCentralPane.forceActiveFocus(Qt.BacktabFocusReason)
             Keys.onTabPressed: event => {

@@ -27,7 +27,7 @@ EmptyPage {
     leftPadding: -kickoff.backgroundMetrics.leftPadding
     rightPadding: -kickoff.backgroundMetrics.rightPadding
     topPadding: 0
-    bottomPadding: -kickoff.backgroundMetrics.bottomPadding
+    bottomPadding: kickoff.searchAtBottom ? 0 : -kickoff.backgroundMetrics.bottomPadding // the bottom row covers it itself
     readonly property var appletInterface: kickoff
 
     Layout.minimumWidth: implicitWidth
@@ -245,6 +245,29 @@ EmptyPage {
                     root.interceptedPosition = null
                     contentItem.currentIndex = 0
                 }
+            }
+        }
+    }
+
+    // Kicked Seven: when the setting moves the field, don't leave the focus on the row that went away
+    Connections {
+        target: kickoff
+        function onSearchFieldChanged() {
+            (kickoff.contentArea ?? contentItemStackView).forceActiveFocus();
+        }
+    }
+
+    // Kicked Seven: search at the bottom; the row stays while the results replace NormalPage
+    footer: Loader {
+        height: item?.implicitHeight ?? 0 // an emptied Loader would keep its last height
+        active: kickoff.searchAtBottom
+        sourceComponent: SearchFooter {
+            id: searchFooter
+            Binding {
+                target: kickoff
+                property: "footer"
+                value: searchFooter
+                restoreMode: Binding.RestoreNone
             }
         }
     }

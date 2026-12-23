@@ -18,7 +18,8 @@ T.Page {
     property real implicitHeaderWidth2: header ? header.implicitWidth : 0
     property real implicitHeaderHeight2: header ? header.implicitHeight : 0
     property real implicitFooterWidth2: footer ? footer.implicitWidth : 0
-    property real implicitFooterHeight2: footer ? footer.implicitHeight : 0
+    // Kicked Seven: a footer that comes and goes sits in a Loader, which sets its height
+    property real implicitFooterHeight2: !footer ? 0 : footer instanceof Loader ? footer.height : footer.implicitHeight
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             contentWidth + leftPadding + rightPadding,
                             implicitHeaderWidth2,

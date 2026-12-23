@@ -53,16 +53,21 @@ EmptyPage {
         }
     }
 
-    footer: StarkFooter {
-        id: footer
-        sideBarWidth: root.preferredSideBarWidth
-        Binding {
-            target: kickoff
-            property: "footer"
-            value: footer
-            restoreMode: Binding.RestoreBinding
+    // with search at the bottom, FullRepresentation has the footer (SearchFooter)
+    footer: Loader {
+        height: item?.implicitHeight ?? 0 // an emptied Loader would keep its last height
+        active: kickoff.searchOnTop
+        sourceComponent: StarkFooter {
+            id: footer
+            sideBarWidth: root.preferredSideBarWidth
+            Binding {
+                target: kickoff
+                property: "footer"
+                value: footer
+                restoreMode: Binding.RestoreBinding
+            }
+            // Eat down events to prevent them from reaching the contentArea or searchField
+            Keys.onDownPressed: event => {}
         }
-        // Eat down events to prevent them from reaching the contentArea or searchField
-        Keys.onDownPressed: event => {}
     }
 }
