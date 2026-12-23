@@ -40,6 +40,14 @@ Every step ends with a check through `tools/shot.sh` and one commit.
 6. **Translations**: the new strings in the `.pot`, `de.po` complete, the 7 drafts extended with `#. machine-drafted`. Check: the Layout page in German and one draft language.
 7. **Real use** on your panels with Bottom switched on: key presses, hover, drag and drop into the favourites, and the ↪ menu.
 
+## Status (2026-12-23)
+
+Steps 1–6 are done, one commit each. Step 7 (real use) is open. All checks so far ran in the offscreen viewer.
+
+- The Tab order at the bottom is one list, `tab()` in `SearchFooter.qml`.
+- At the minimum size in German, two power buttons keep their captions; three or more lose them.
+- Enter on All Programs / Back works with search at the bottom. With search on top it still does nothing, as before.
+
 ## After MS4
 
 MS5 is the release, as listed in [PLAN-MS3.md](PLAN-MS3.md).
