@@ -5,7 +5,7 @@ MS5 is the first public release: **0.9 on GitHub and the KDE Store**. It adds no
 ## Decisions (from the grilling, 2026-12-24)
 
 1. **Version 0.9**, with fixes as 0.9.1, 0.9.2 and so on. The user decides when it becomes 1.0; there's no fixed rule.
-2. **Full history goes public** as it is. `db75ba3` (Kickoff 6.6.7 unchanged) lets anyone diff the changes.
+2. **Full history goes public** as it is. `f954cb3` (Kickoff 6.6.7 unchanged) lets anyone diff the changes.
 3. **Plans and prototype leave the root**: `PLAN*.md` to `docs/plans/`, `prototype/` to `docs/prototype/`, with the links fixed.
 4. **Plasma 6.6 and later.** `metadata.json` claims 6.0 today, but only 6.6.7 was ever tested. The newest Plasma gets a load test in a container.
 5. **Cleanup removes only what's provably dead.** Kickoff files still in use stay close to the original, so later Kickoff fixes are easy to pull in.
