@@ -4,7 +4,7 @@
 #
 # Screenshot the open menu: plasmoidviewer runs offscreen and the popup grabs itself (your desktop is not touched).
 # usage: [SHOT_JS="kickoff.allPrograms = true"] [SHOT_JS2=...] [SHOT_JS3=...] tools/shot.sh OUT.png [WIDTHxHEIGHT]
-# SHOT_LANG=fr shows another language. SHOT_PAGE=ConfigSidebar.qml shoots that settings page instead (as kickoff.shotPage, its cfg_ values loaded).
+# SHOT_AT=12000 takes the picture later than after 8 s. SHOT_LANG=fr shows another language. SHOT_PAGE=ConfigSidebar.qml shoots that settings page instead (as kickoff.shotPage, its cfg_ values loaded).
 # SHOT_JS can then edit the page, and "Plasmoid.configuration.sidebar = kickoff.shotPage.cfg_sidebar" plays Apply.
 set -e
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -24,7 +24,19 @@ for mo in "$tmp"/package/contents/locale/*/LC_MESSAGES/plasma_applet_"$id".mo; d
 # open the popup by itself, run the SHOT_JS steps, then grab the popup window and quit
 SIZE="$size" OUT="$out" SHOT_PAGE="${SHOT_PAGE:-}" SHOT_JS="${SHOT_JS:-}" SHOT_JS2="${SHOT_JS2:-}" SHOT_JS3="${SHOT_JS3:-}" python3 - "$tmp/package/contents/ui/main.qml" <<'EOP'
 import os, sys; p = sys.argv[1]; s = open(p).read(); i = s.rfind('}')
-t = "    property var shotPage: null\n"
+t = """    property var shotPage: null
+    property Item shotItem: null
+    function shotFrame() { // what to grab: the settings page, or the popup with its padding, which the menu's own item leaves out
+        if (shotPage || shotItem) return shotPage || shotItem
+        let item = kickoff.fullRepresentationItem // up to the popup's background, below the window's root item
+        while (item.parent && item.parent.parent) item = item.parent
+        const window = item.Window.window, x = item.x, y = item.y
+        shotItem = Qt.createQmlObject('import QtQuick; Item {}', item.parent)
+        shotItem.width = window.width; shotItem.height = window.height
+        item.parent = shotItem; item.x = x; item.y = y
+        return shotItem
+    }
+"""
 page = os.environ["SHOT_PAGE"]
 if page:
     w, h = os.environ["SIZE"].split("x")
@@ -42,24 +54,25 @@ else:
 for n, key in enumerate(["SHOT_JS", "SHOT_JS2", "SHOT_JS3"]):  # each runs after the previous one settled
     if os.environ[key]:
         t += "    Timer { running: true; interval: %d; onTriggered: { %s } }\n" % (3000 + 1500 * n, os.environ[key])
-t += """    Timer { running: true; interval: 8000; onTriggered: {
-        let item = kickoff.shotPage || kickoff.fullRepresentationItem // up to the popup's background, below the window's root item
-        while (!kickoff.shotPage && item.parent && item.parent.parent) item = item.parent
+t += """    Timer { running: true; interval: %d; onTriggered: {
+        const item = kickoff.shotFrame()
         // the popup frame is drawn outside QML, so put the theme's background colour behind the content
         Qt.createQmlObject('import QtQuick; import org.kde.kirigami as K; Rectangle { anchors.fill: parent; z: -100; color: K.Theme.backgroundColor }', item)
         item.grabToImage(r => { console.log("SHOT saved", r.saveToFile(%s)); Qt.quit() })
     } }
-    Timer { running: true; interval: 10000; onTriggered: Qt.quit() }
-""" % repr(os.environ["OUT"]).replace("'", '"')
+    Timer { running: true; interval: 15000; onTriggered: Qt.quit() }
+""" % (int(os.environ.get("SHOT_AT") or 8000), repr(os.environ["OUT"]).replace("'", '"'))
 open(p, 'w').write(s[:i] + t + s[i:])
 EOP
 # the desktop session's menu and theme settings, so favourites and colours match the real menu
 env=$(cat "/proc/$(pgrep -u "$(id -u)" -x plasmashell | head -1)/environ" 2>/dev/null | tr '\0' '\n' \
     | grep -E '^(XDG_(MENU_PREFIX|CURRENT_DESKTOP|CONFIG_DIRS|DATA_DIRS)|KDE_FULL_SESSION|KDE_SESSION_VERSION|LANG|LANGUAGE)=' || true)
 rm -f "$out"
+# the offscreen platform's own screen is only 800x800
+echo '{"screens": [{"name": "shot", "x": 0, "y": 0, "width": 3840, "height": 2160, "logicalDpi": 96, "logicalBaseDpi": 96, "dpr": 1}]}' > "$tmp/screen.json"
 kpackagetool6 -t Plasma/Applet -r "$shotid" >/dev/null 2>&1 || true
 kpackagetool6 -t Plasma/Applet -i "$tmp/package" >/dev/null
-env $env ${SHOT_LANG:+LANGUAGE=$SHOT_LANG} QT_FORCE_STDERR_LOGGING=1 QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM=offscreen timeout 30 plasmoidviewer -a "$shotid" -f horizontal -l bottomedge -s "$size" \
+env $env ${SHOT_LANG:+LANGUAGE=$SHOT_LANG} QT_FORCE_STDERR_LOGGING=1 QT_QUICK_CONTROLS_STYLE=org.kde.desktop QT_QPA_PLATFORM="offscreen:configfile=$tmp/screen.json" timeout 30 plasmoidviewer -a "$shotid" -f horizontal -l bottomedge -s "$size" \
     </dev/null >"$tmp/pv.log" 2>&1 &
 viewer=$! # it ignores Qt.quit(), so stop it once the picture is there
 while kill -0 $viewer 2>/dev/null && ! grep -q "SHOT saved" "$tmp/pv.log"; do sleep 0.2; done

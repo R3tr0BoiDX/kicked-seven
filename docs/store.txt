@@ -1,0 +1,23 @@
+A start menu for KDE Plasma, laid out like the one in Windows 7: your favourites on one side, your folders and system settings on the other, and All Programs one click away. It's built on Kickoff, Plasma's own launcher, so search, favourites, drag and drop and the context menus work the way you know them.
+
+- Favourites as a list or a grid, with or without descriptions
+- A sidebar you can fill yourself: folders, URLs, programs or shell commands, in any order
+- Three styles for All Programs: over the whole menu, in three columns next to the sidebar, or as a tree of folders
+- The search field at the top, or at the bottom next to the power buttons
+- Your choice of power buttons
+- Sidebar and categories on either side
+- Optional categories for recent or frequently used apps and files, and an optional web search entry
+- Everything works from the keyboard, and the menu can be resized
+
+It needs Plasma 6.6 or later. To replace your current launcher, right-click it, choose "Show Alternatives" and pick Kicked Seven. If you come from Kickoff, your favourites, icon and label carry over.
+
+Known issues
+- Before Plasma 6.7, the green dots on newly installed apps turn off while the recent categories are on.
+- The menu uses Plasma's private launcher code, so a Plasma update can break it until there's a new version.
+
+Translations
+The texts that Kicked Seven adds come in German and as machine-translated drafts in Brazilian Portuguese, Dutch, French, Italian, Polish, Russian and Spanish. No native speaker has checked the drafts. Corrections are welcome on GitHub.
+
+Source, bug reports and translations: https://github.com/R3tr0BoiDX/kicked-seven
+
+Based on Kickoff by Martin Gräßlin, Marco Martin, Eike Hein, Mikel Johnson, Noah Davis and other KDE contributors. Licensed under the GPL-2.0-or-later, the icon under the LGPL-3.0-or-later. This is an independent project and isn't affiliated with KDE or Microsoft.

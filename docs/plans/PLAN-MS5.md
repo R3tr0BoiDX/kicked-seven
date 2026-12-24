@@ -50,3 +50,14 @@ Every step ends with a check. Steps 2–8 get one commit each.
 9. **Private test**: the user creates the empty private repo, and I push after their OK. Check: the README looks right on GitHub, both forms work, and a throwaway tag produces a draft release whose `.plasmoid` installs and shows German. Delete the tag and the draft.
 10. **Release**: tag `v0.9` after the user's OK. The user makes the repo public, publishes the draft, and uploads the `.plasmoid`, text and pictures to the KDE Store. Check: installing through "Get New Widgets" works, and the README links to the store page.
 11. **Old package**: once the user has swapped the widget on their third panel, delete `io.github.local.kickedseven` and `~/.config/kicked-seven/`. This doesn't hold up the release.
+
+## Status (2026-12-24)
+
+Steps 1–8 are done. Steps 9–11 wait for the user. Where the build differs from the plan, or found something:
+
+- **Cleanup**: `recentUsageModel` and `frequentUsageModel` in `main.qml` went too, because only `PlacesPage.qml` used them.
+- **Icon**: a dark tile, in the package as `contents/icon.svg`. The widget list takes it through `"Icon": "/icon.svg"` (checked in Plasma's source for 6.6 and 6.8, and with its model on 6.6.7).
+- **Newest Plasma**: 6.8.4 on Arch opens everything without QML errors. The drag handles on the Sidebar and Power pages show "R…r" there. That's a bug in KDE Frameworks 6.33: a bare Kirigami handle does the same.
+- **Pictures**: `tools/pictures.sh` takes them all again, as the made-up user from `tools/neutral.sh`. The store text is in `docs/store.txt`.
+- **Release build**: `tools/ci-build.sh` in an Ubuntu 26.04 container gives the same files as a build here, with 62 languages.
+- **Step 10** still has to add the link to the store page to the README.
