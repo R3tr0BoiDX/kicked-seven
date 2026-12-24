@@ -48,7 +48,7 @@ Tree swaps only the favourites for folders that open in place:
 
 You need Plasma 6.6 or later.
 
-Right-click the desktop or a panel, choose *Add or Manage Widgets*, then *Get New Widgets*, and search for "Kicked Seven".
+Right-click the desktop or a panel, choose *Add or Manage Widgets*, then *Get New Widgets*, and search for "Kicked Seven". It's also on the [KDE Store](https://www.opendesktop.org/p/2385169/).
 
 Or download the `.plasmoid` file from the [releases page](https://github.com/R3tr0BoiDX/kicked-seven/releases) and install it with:
 
