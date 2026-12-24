@@ -7,6 +7,8 @@
 
 A start menu for KDE Plasma, laid out like the one in Windows 7: your favourites on one side, your folders and system settings on the other, and All Programs one click away. It's built on Kickoff, Plasma's own launcher, so search, favourites, drag and drop and the context menus work the way you know them.
 
+[![Get it on the KDE Store](https://img.shields.io/badge/Get_it_on_the-KDE_Store-1d99f3?style=for-the-badge&logo=kde&logoColor=white)](https://www.opendesktop.org/p/2385169/)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/home-dark.png">
   <img src="docs/pictures/home-light.png" width="565" alt="The menu with favourites on the left and the sidebar with folders and settings on the right">
