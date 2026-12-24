@@ -53,7 +53,7 @@ Every step ends with a check. Steps 2–8 get one commit each.
 
 ## Status (2026-12-24)
 
-Steps 1–8 are done. Steps 9–11 wait for the user. Where the build differs from the plan, or found something:
+Steps 1–8 are done, and so are the checks of step 9: the `v0.9` test tag built a draft release whose `.plasmoid` matches a local build, installs and shows German. Steps 10 and 11 wait for the user. Where the build differs from the plan, or found something:
 
 - **Cleanup**: `recentUsageModel` and `frequentUsageModel` in `main.qml` went too, because only `PlacesPage.qml` used them.
 - **Icon**: a dark tile, in the package as `contents/icon.svg`. The widget list takes it through `"Icon": "/icon.svg"` (checked in Plasma's source for 6.6 and 6.8, and with its model on 6.6.7).

@@ -1,6 +1,4 @@
-<img src="package/contents/icon.svg" width="96" align="right" alt="">
-
-# Kicked Seven
+# <img src="package/contents/icon.svg" width="48" align="absmiddle" alt=""> Kicked Seven
 
 [![Release](https://img.shields.io/github/v/release/R3tr0BoiDX/kicked-seven)](https://github.com/R3tr0BoiDX/kicked-seven/releases)
 [![Licence: GPL-2.0-or-later](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue)](LICENSE)
